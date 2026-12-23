@@ -1,0 +1,7197 @@
+{
+  "sourceAttribution": "Mission block geometry adapted from QuirkyCort/gears (GPL-3.0)",
+  "world": {
+    "fixedTimestepSec": 0.008333333333333333,
+    "gravityMmPerS2": -9810,
+    "matFriction": 0.58,
+    "matRestitution": 0.04,
+    "wallFriction": 0.35,
+    "wallRestitution": 0.05
+  },
+  "robot": {
+    "id": "robot",
+    "label": "WRO Robot",
+    "startPose": {
+      "xMm": 486,
+      "yMm": 0,
+      "zMm": 570,
+      "yawDeg": 0
+    },
+    "massGrams": 700,
+    "friction": 0.85,
+    "restitution": 0.02,
+    "drive": {
+      "maxLinearSpeedMmPerS": 550,
+      "defaultTestSpeedMmPerS": 220,
+      "maxAngularSpeedDegPerS": 260
+    }
+  },
+  "missions": [
+    {
+      "id": "j26_01_blue",
+      "label": "Mission Block #1 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 544.2,
+        "yMm": 0,
+        "zMm": 1066.7,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1.6,
+            0
+          ],
+          "sizeMm": [
+            64,
+            3.2,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            32
+          ],
+          "color": "#0150C6"
+        },
+        {
+          "posMm": [
+            0,
+            17.6,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            32
+          ],
+          "color": "#0150C6"
+        },
+        {
+          "posMm": [
+            0,
+            27.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#0150C6"
+        },
+        {
+          "posMm": [
+            0,
+            36.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            32
+          ],
+          "color": "#0150C6"
+        },
+        {
+          "posMm": [
+            0,
+            46.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#0150C6"
+        },
+        {
+          "posMm": [
+            0,
+            60.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            32
+          ],
+          "color": "#0150C6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            1.6,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            1.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            17.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            24,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            46.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            36.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            36.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            -12,
+            60.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            12,
+            60.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_02",
+      "label": "Mission Block #2",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 313.3,
+        "yMm": 0,
+        "zMm": 1066.7,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1.6,
+            0
+          ],
+          "sizeMm": [
+            64,
+            3.2,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            32
+          ],
+          "color": "#D20E00"
+        },
+        {
+          "posMm": [
+            0,
+            17.6,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            32
+          ],
+          "color": "#D20E00"
+        },
+        {
+          "posMm": [
+            0,
+            27.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#D20E00"
+        },
+        {
+          "posMm": [
+            0,
+            36.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            32
+          ],
+          "color": "#D20E00"
+        },
+        {
+          "posMm": [
+            0,
+            46.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#D20E00"
+        },
+        {
+          "posMm": [
+            0,
+            60.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            32
+          ],
+          "color": "#D20E00"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            1.6,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            1.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            17.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            24,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            46.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            36.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            36.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            -12,
+            60.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            12,
+            60.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_03",
+      "label": "Mission Block #3",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 428.1,
+        "yMm": 0,
+        "zMm": 1066.7,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1.6,
+            0
+          ],
+          "sizeMm": [
+            64,
+            3.2,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            16,
+            8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            17.6,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            27.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            36.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            46.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            60.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            -16,
+            8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1A7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            1.6,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            1.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            17.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            24,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            46.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            36.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            36.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            -12,
+            60.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            12,
+            60.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_04",
+      "label": "Mission Block #4",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 659.2,
+        "yMm": 0,
+        "zMm": 1066.7,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1.6,
+            0
+          ],
+          "sizeMm": [
+            64,
+            3.2,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            16,
+            8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            17.6,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            32
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            27.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            36.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            32
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            46.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            60.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            32
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            -16,
+            8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            1.6,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            1.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            17.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            24,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            46.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            36.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            36.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            -12,
+            60.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            12,
+            60.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_05",
+      "label": "Mission Block #5",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 68,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 84,
+        "yMm": 0,
+        "zMm": 355.9,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            9.6,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            48
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            86.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            86.4,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            86.4,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            -24,
+            110.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            100.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            48
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            67.2,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            48
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            43.2,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            48
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            52.8,
+            0
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            64
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            110.4,
+            24
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            110.4,
+            -24
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            120,
+            28
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            24,
+            110.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            28,
+            120,
+            0
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            48
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            -28,
+            120,
+            0
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            48
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            120,
+            -28
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            9.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            43.2,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            62.4,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            43.2,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            62.4,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            48,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            67.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            48,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            67.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            57.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            57.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            27.6
+          ],
+          "offsetMm": [
+            -28,
+            52.8,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            27.6
+          ],
+          "offsetMm": [
+            28,
+            52.8,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            105.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            105.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            110.4,
+            -24
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -24,
+            110.4,
+            -12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            24,
+            110.4,
+            -12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            19.6
+          ],
+          "offsetMm": [
+            -28,
+            110.4,
+            12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            19.6
+          ],
+          "offsetMm": [
+            28,
+            110.4,
+            12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            110.4,
+            24
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            -20,
+            115.2,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            20,
+            115.2,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            120,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            -28,
+            120,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            28,
+            120,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            120,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_06",
+      "label": "Mission Block #6",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 230.3,
+        "yMm": 0,
+        "zMm": 62.2,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            9.6,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            48
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            52.8,
+            -24
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -16,
+            28.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            16
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            16,
+            28.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            43.2,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            48
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -24,
+            52.8,
+            0
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            16
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            24,
+            52.8,
+            0
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            16
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -28,
+            62.4,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            52.8,
+            24
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            62.4,
+            28
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            48
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            62.4,
+            -28
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            48
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            28,
+            62.4,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            9.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            23.6
+          ],
+          "offsetMm": [
+            -16,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            23.6
+          ],
+          "offsetMm": [
+            16,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            48,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            48,
+            20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            11.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -20,
+            52.8,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            11.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            20,
+            52.8,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            -24,
+            52.8,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            24,
+            52.8,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            -12,
+            52.8,
+            24
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            12,
+            52.8,
+            24
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            57.6,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            62.4,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            -28,
+            62.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            28,
+            62.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -16,
+            62.4,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            16,
+            62.4,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_07",
+      "label": "Mission Block #7",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1804.2,
+        "yMm": 0,
+        "zMm": 231.8,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            9.6,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            48
+          ],
+          "color": "#FFD630"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#FFD630"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#FFD630"
+        },
+        {
+          "posMm": [
+            0,
+            43.2,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            48
+          ],
+          "color": "#FFD630"
+        },
+        {
+          "posMm": [
+            -16,
+            57.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            3.2,
+            48
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            52.8,
+            0
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            64
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            57.6,
+            -16
+          ],
+          "sizeMm": [
+            16,
+            3.2,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            16,
+            57.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            3.2,
+            48
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            57.6,
+            16
+          ],
+          "sizeMm": [
+            16,
+            3.2,
+            16
+          ],
+          "color": "#000612"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            9.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            20,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            39.2,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            19.2,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            38.4,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            20,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            39.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            20,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            39.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            10.4,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            48.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            10.4,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            48.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            27.6
+          ],
+          "offsetMm": [
+            -28,
+            52.8,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            27.6
+          ],
+          "offsetMm": [
+            28,
+            52.8,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            0.8,
+            15.6
+          ],
+          "offsetMm": [
+            -12,
+            58.4,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            0.8,
+            15.6
+          ],
+          "offsetMm": [
+            12,
+            58.4,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            0.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            58.4,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_08",
+      "label": "Mission Block #8",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1804.2,
+        "yMm": 0,
+        "zMm": 911.2,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            9.6,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            48
+          ],
+          "color": "#FFD630"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#FFD630"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#FFD630"
+        },
+        {
+          "posMm": [
+            0,
+            43.2,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            48
+          ],
+          "color": "#FFD630"
+        },
+        {
+          "posMm": [
+            -16,
+            57.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            3.2,
+            48
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            52.8,
+            0
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            64
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            57.6,
+            -16
+          ],
+          "sizeMm": [
+            16,
+            3.2,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            16,
+            57.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            3.2,
+            48
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            57.6,
+            16
+          ],
+          "sizeMm": [
+            16,
+            3.2,
+            16
+          ],
+          "color": "#000612"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            9.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            20,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            39.2,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            19.2,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            38.4,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            20,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            39.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            20,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            39.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            10.4,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            48.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            10.4,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            48.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            27.6
+          ],
+          "offsetMm": [
+            -28,
+            52.8,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            27.6
+          ],
+          "offsetMm": [
+            28,
+            52.8,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            0.8,
+            15.6
+          ],
+          "offsetMm": [
+            -12,
+            58.4,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            0.8,
+            15.6
+          ],
+          "offsetMm": [
+            12,
+            58.4,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            0.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            58.4,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_09",
+      "label": "Mission Block #9",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 68,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 84,
+        "yMm": 0,
+        "zMm": 208.4,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            9.6,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            48
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            86.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            86.4,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            86.4,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            -24,
+            110.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            100.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            48
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            67.2,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            48
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            43.2,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            48
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            52.8,
+            0
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            64
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            110.4,
+            24
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            110.4,
+            -24
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            120,
+            28
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            24,
+            110.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            28,
+            120,
+            0
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            48
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            -28,
+            120,
+            0
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            48
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            120,
+            -28
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            9.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            43.2,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            62.4,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            43.2,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            62.4,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            48,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            67.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            48,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            67.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            57.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            57.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            27.6
+          ],
+          "offsetMm": [
+            -28,
+            52.8,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            27.6
+          ],
+          "offsetMm": [
+            28,
+            52.8,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            105.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            105.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            110.4,
+            -24
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -24,
+            110.4,
+            -12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            24,
+            110.4,
+            -12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            19.6
+          ],
+          "offsetMm": [
+            -28,
+            110.4,
+            12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            19.6
+          ],
+          "offsetMm": [
+            28,
+            110.4,
+            12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            110.4,
+            24
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            -20,
+            115.2,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            20,
+            115.2,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            120,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            -28,
+            120,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            28,
+            120,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            120,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_10",
+      "label": "Mission Block #10",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 376.7,
+        "yMm": 0,
+        "zMm": 62.2,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            9.6,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            48
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            52.8,
+            -24
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -16,
+            28.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            28.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            16
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            16,
+            28.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            43.2,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            48
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -24,
+            52.8,
+            0
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            16
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            24,
+            52.8,
+            0
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            16
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -28,
+            62.4,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            52.8,
+            24
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            62.4,
+            28
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            48
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            0,
+            62.4,
+            -28
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            48
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            28,
+            62.4,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            9.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            23.6
+          ],
+          "offsetMm": [
+            -16,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            23.6
+          ],
+          "offsetMm": [
+            16,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            48,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            48,
+            20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            11.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -20,
+            52.8,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            11.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            20,
+            52.8,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            -24,
+            52.8,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            24,
+            52.8,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            -12,
+            52.8,
+            24
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            12,
+            52.8,
+            24
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            57.6,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            62.4,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            -28,
+            62.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            28,
+            62.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -16,
+            62.4,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            16,
+            62.4,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_11",
+      "label": "Mission Block #11",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 68,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2104.9,
+        "yMm": 0,
+        "zMm": 68.9,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            192,
+            9.6,
+            8
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            104,
+            6.4,
+            -12
+          ],
+          "sizeMm": [
+            16,
+            12.8,
+            48
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            -104,
+            6.4,
+            -12
+          ],
+          "sizeMm": [
+            16,
+            12.8,
+            48
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            -8,
+            62.4,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            240,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            24,
+            0
+          ],
+          "sizeMm": [
+            192,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            8,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            192,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            8,
+            43.2,
+            0
+          ],
+          "sizeMm": [
+            144,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            52.8,
+            0
+          ],
+          "sizeMm": [
+            96,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            6.4,
+            23.6
+          ],
+          "offsetMm": [
+            -104,
+            6.4,
+            -12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            6.4,
+            23.6
+          ],
+          "offsetMm": [
+            104,
+            6.4,
+            -12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            95.6,
+            14.4,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -116,
+            14.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            116,
+            14.4,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            3.2,
+            3.6
+          ],
+          "offsetMm": [
+            -104,
+            16,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            3.2,
+            3.6
+          ],
+          "offsetMm": [
+            104,
+            16,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            95.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            8,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            71.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            8,
+            43.2,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            47.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -8,
+            62.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_12",
+      "label": "Mission Block #12",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 68,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2298.7,
+        "yMm": 0,
+        "zMm": 571.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            192
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            12,
+            6.4,
+            104
+          ],
+          "sizeMm": [
+            48,
+            12.8,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            12,
+            6.4,
+            -104
+          ],
+          "sizeMm": [
+            48,
+            12.8,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            24,
+            0
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            224
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            72,
+            -24
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            256
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            256
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            43.2,
+            -8
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            160
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            52.8,
+            -16
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            128
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            62.4,
+            -16
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            48
+          ],
+          "color": "#d20e00"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            6.4,
+            7.6
+          ],
+          "offsetMm": [
+            12,
+            6.4,
+            -104
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            103.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            6.4,
+            7.6
+          ],
+          "offsetMm": [
+            -8,
+            6.4,
+            104
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            6.4,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            6.4,
+            104
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            -120
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            120
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            12.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            25.6,
+            -104
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            -120
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            120
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            79.6
+          ],
+          "offsetMm": [
+            0,
+            43.2,
+            -8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            63.6
+          ],
+          "offsetMm": [
+            0,
+            52.8,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            62.4,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            72,
+            -24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_13_blue",
+      "label": "Mission Block #13 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 68,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1949.5,
+        "yMm": 0,
+        "zMm": 887.2,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            9.6,
+            0
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            16
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            0,
+            9.6,
+            32
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            24,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            16
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            16,
+            43.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            -16,
+            43.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            64,
+            9.6,
+            16
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            0,
+            57.6,
+            8
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            38.4,
+            32
+          ],
+          "sizeMm": [
+            32,
+            38.4,
+            16
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            72,
+            8
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            48
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            -32,
+            62.4,
+            32
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            0,
+            91.2,
+            4
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            32,
+            62.4,
+            32
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            -24,
+            72,
+            24
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            24,
+            72,
+            24
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            0,
+            62.4,
+            32
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            16
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            86.4,
+            -8
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            16
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            16,
+            110.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            81.6,
+            24
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            16
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            81.6,
+            8
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            16
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            0,
+            91.2,
+            20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            24
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            100.8,
+            4
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            40
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            139.2,
+            -24
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            16
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            -16,
+            110.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            110.4,
+            -8
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            124.8,
+            -8
+          ],
+          "sizeMm": [
+            32,
+            19.2,
+            32
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            129.6,
+            -40
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            139.2,
+            -8
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            16
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            148.8,
+            -16
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            16
+          ],
+          "color": "#1A7935"
+        },
+        {
+          "posMm": [
+            0,
+            148.8,
+            -28
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            8
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            120,
+            -32
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            139.2,
+            -40
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            19.2,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            33.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            32
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            24,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            43.2,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            24,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            43.2,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            7.6
+          ],
+          "offsetMm": [
+            -12,
+            38.4,
+            32
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            7.6
+          ],
+          "offsetMm": [
+            12,
+            38.4,
+            32
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            -28,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            28,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -16,
+            43.2,
+            -12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            16,
+            43.2,
+            -12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            38.4,
+            11.6
+          ],
+          "offsetMm": [
+            -12,
+            76.8,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            38.4,
+            11.6
+          ],
+          "offsetMm": [
+            12,
+            76.8,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            38.4,
+            3.6
+          ],
+          "offsetMm": [
+            -20,
+            76.8,
+            12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            38.4,
+            3.6
+          ],
+          "offsetMm": [
+            20,
+            76.8,
+            12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            28.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            76.8,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            28.8,
+            3.6
+          ],
+          "offsetMm": [
+            -16,
+            76.8,
+            20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            28.8,
+            3.6
+          ],
+          "offsetMm": [
+            16,
+            76.8,
+            20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -32,
+            62.4,
+            32
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            32,
+            62.4,
+            32
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            43.2,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            110.4,
+            -12
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -28,
+            72,
+            24
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            28,
+            72,
+            24
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            14.4,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            81.6,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -20,
+            72,
+            36
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            20,
+            72,
+            36
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            3.6
+          ],
+          "offsetMm": [
+            -20,
+            96,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            3.6
+          ],
+          "offsetMm": [
+            20,
+            96,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            105.6,
+            -8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            105.6,
+            -8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            24,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            129.6,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            120,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            129.6,
+            -32
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            3.6
+          ],
+          "offsetMm": [
+            -12,
+            134.4,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            19.2,
+            3.6
+          ],
+          "offsetMm": [
+            12,
+            134.4,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            -12,
+            124.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            12,
+            124.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            129.6,
+            -48
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            139.2,
+            -44
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            -12,
+            144,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            9.6,
+            3.6
+          ],
+          "offsetMm": [
+            12,
+            144,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            139.2,
+            -4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            148.8,
+            -28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_shuffle_01",
+      "label": "Artifact Marker #1",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1075.5,
+        "yMm": 0,
+        "zMm": 1077,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            32
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            16,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            0,
+            19.2,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            0,
+            19.2,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            -20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            -16,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            -24,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            24,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffd630"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -24,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            24,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_shuffle_02",
+      "label": "Artifact Marker #2",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1207.5,
+        "yMm": 0,
+        "zMm": 1077,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            32
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            16,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            19.2,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            19.2,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            -20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            -16,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            -24,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            24,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#d20e00"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -24,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            24,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_shuffle_03",
+      "label": "Artifact Marker #3",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1339.3,
+        "yMm": 0,
+        "zMm": 1077,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            32
+          ],
+          "color": "#1a7935"
+        },
+        {
+          "posMm": [
+            16,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#1a7935"
+        },
+        {
+          "posMm": [
+            0,
+            19.2,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#1a7935"
+        },
+        {
+          "posMm": [
+            0,
+            19.2,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#1a7935"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            -20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935"
+        },
+        {
+          "posMm": [
+            -16,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#1a7935"
+        },
+        {
+          "posMm": [
+            -24,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1a7935"
+        },
+        {
+          "posMm": [
+            24,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1a7935"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -24,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            24,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_shuffle_04_blue",
+      "label": "Artifact Marker #4 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1471.3,
+        "yMm": 0,
+        "zMm": 1077,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            32
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            16,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            0,
+            19.2,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            0,
+            19.2,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            -20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            -16,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            -24,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            24,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#0150c6"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -24,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            24,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_shuffle_05_black",
+      "label": "Artifact Marker #5 (Black)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": -1000,
+        "yMm": -500,
+        "zMm": -1000,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            32
+          ],
+          "color": "#1e2228"
+        },
+        {
+          "posMm": [
+            16,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#1e2228"
+        },
+        {
+          "posMm": [
+            0,
+            19.2,
+            16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#1e2228"
+        },
+        {
+          "posMm": [
+            0,
+            19.2,
+            -16
+          ],
+          "sizeMm": [
+            48,
+            19.2,
+            16
+          ],
+          "color": "#1e2228"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            -20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1e2228"
+        },
+        {
+          "posMm": [
+            -16,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#1e2228"
+        },
+        {
+          "posMm": [
+            -24,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1e2228"
+        },
+        {
+          "posMm": [
+            24,
+            33.6,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#1e2228"
+        },
+        {
+          "posMm": [
+            0,
+            33.6,
+            20
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1e2228"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            19.2,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            9.6,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            19.2,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -24,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            24,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_peg_02",
+      "label": "Dig Site Peg #2",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2168,
+        "yMm": 0,
+        "zMm": 412.6,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_peg_03",
+      "label": "Dig Site Peg #3",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1981.3,
+        "yMm": 0,
+        "zMm": 433,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_peg_04",
+      "label": "Dig Site Peg #4",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2188.2,
+        "yMm": 0,
+        "zMm": 514.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_peg_05",
+      "label": "Dig Site Peg #5",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2117.5,
+        "yMm": 0,
+        "zMm": 504.3,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_peg_06",
+      "label": "Dig Site Peg #6",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2046.9,
+        "yMm": 0,
+        "zMm": 524.6,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_peg_07",
+      "label": "Dig Site Peg #7",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1966.2,
+        "yMm": 0,
+        "zMm": 514.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_peg_08",
+      "label": "Dig Site Peg #8",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2168,
+        "yMm": 0,
+        "zMm": 626.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_peg_09",
+      "label": "Dig Site Peg #9",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2087.3,
+        "yMm": 0,
+        "zMm": 636.7,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_peg_10",
+      "label": "Dig Site Peg #10",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1996.4,
+        "yMm": 0,
+        "zMm": 626.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "j26_peg_11",
+      "label": "Dig Site Peg #11",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2077.2,
+        "yMm": 0,
+        "zMm": 402.4,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

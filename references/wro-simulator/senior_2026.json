@@ -1,0 +1,6234 @@
+{
+  "sourceAttribution": "Mission block geometry adapted from QuirkyCort/gears (GPL-3.0)",
+  "world": {
+    "fixedTimestepSec": 0.008333333333333333,
+    "gravityMmPerS2": -9810,
+    "matFriction": 0.58,
+    "matRestitution": 0.04,
+    "wallFriction": 0.35,
+    "wallRestitution": 0.05
+  },
+  "robot": {
+    "id": "robot",
+    "label": "WRO Robot",
+    "startPose": {
+      "xMm": 186.5,
+      "yMm": 0,
+      "zMm": 956.2,
+      "yawDeg": 0
+    },
+    "massGrams": 700,
+    "friction": 0.85,
+    "restitution": 0.02,
+    "drive": {
+      "maxLinearSpeedMmPerS": 550,
+      "defaultTestSpeedMmPerS": 220,
+      "maxAngularSpeedDegPerS": 260
+    }
+  },
+  "missions": [
+    {
+      "id": "s26_01",
+      "label": "Mission Block #1",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 131.5,
+        "yMm": 0,
+        "zMm": 716,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFD630"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_02",
+      "label": "Mission Block #2",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 195,
+        "yMm": 0,
+        "zMm": 716,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFD630"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_03",
+      "label": "Mission Block #3",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 258.5,
+        "yMm": 0,
+        "zMm": 716,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFD630"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_04",
+      "label": "Mission Block #4",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 131.5,
+        "yMm": 0,
+        "zMm": 653,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFD630"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_05",
+      "label": "Mission Block #5",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 195,
+        "yMm": 0,
+        "zMm": 653,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFD630"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_06",
+      "label": "Mission Block #6",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 258.5,
+        "yMm": 0,
+        "zMm": 653,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFD630"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_07_blue",
+      "label": "Mission Block #7 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 131.5,
+        "yMm": 0,
+        "zMm": 556,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#0150C6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_08_blue",
+      "label": "Mission Block #8 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 195,
+        "yMm": 0,
+        "zMm": 556,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#0150C6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_09_blue",
+      "label": "Mission Block #9 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 258.5,
+        "yMm": 0,
+        "zMm": 556,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#0150C6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_10_blue",
+      "label": "Mission Block #10 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 131.5,
+        "yMm": 0,
+        "zMm": 493,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#0150C6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_11_blue",
+      "label": "Mission Block #11 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 195,
+        "yMm": 0,
+        "zMm": 493,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#0150C6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_12_blue",
+      "label": "Mission Block #12 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 258.5,
+        "yMm": 0,
+        "zMm": 493,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#0150C6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_13",
+      "label": "Mission Block #13",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 131.5,
+        "yMm": 0,
+        "zMm": 400.9,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#1A7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_14",
+      "label": "Mission Block #14",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 195,
+        "yMm": 0,
+        "zMm": 400.9,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#1A7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_15",
+      "label": "Mission Block #15",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 258.5,
+        "yMm": 0,
+        "zMm": 400.9,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#1A7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_16",
+      "label": "Mission Block #16",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 131.5,
+        "yMm": 0,
+        "zMm": 337.9,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#1A7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_17",
+      "label": "Mission Block #17",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 195,
+        "yMm": 0,
+        "zMm": 337.9,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#1A7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_18",
+      "label": "Mission Block #18",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 258.5,
+        "yMm": 0,
+        "zMm": 337.9,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#1A7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_19",
+      "label": "Mission Block #19",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 131.5,
+        "yMm": 0,
+        "zMm": 243.4,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFFFFF"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_20",
+      "label": "Mission Block #20",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 195,
+        "yMm": 0,
+        "zMm": 243.4,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFFFFF"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_21",
+      "label": "Mission Block #21",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 258.5,
+        "yMm": 0,
+        "zMm": 243.4,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFFFFF"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_22",
+      "label": "Mission Block #22",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 131.5,
+        "yMm": 0,
+        "zMm": 180.4,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFFFFF"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_23",
+      "label": "Mission Block #23",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 195,
+        "yMm": 0,
+        "zMm": 180.4,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFFFFF"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_24",
+      "label": "Mission Block #24",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 258.5,
+        "yMm": 0,
+        "zMm": 180.4,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            28.8,
+            32
+          ],
+          "color": "#FFFFFF"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            14.4,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            14.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_25",
+      "label": "Mission Block #25",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 90,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 872,
+        "yMm": 0,
+        "zMm": 167.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            38.4,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            56,
+            14.4,
+            -16
+          ],
+          "sizeMm": [
+            96,
+            28.8,
+            16
+          ],
+          "color": "#D20E00"
+        },
+        {
+          "posMm": [
+            -8,
+            33.6,
+            -8
+          ],
+          "sizeMm": [
+            32,
+            67.2,
+            32
+          ],
+          "color": "#D20E00"
+        },
+        {
+          "posMm": [
+            -16,
+            14.4,
+            56
+          ],
+          "sizeMm": [
+            16,
+            28.8,
+            96
+          ],
+          "color": "#D20E00"
+        },
+        {
+          "posMm": [
+            -20,
+            72,
+            -8
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            -8,
+            72,
+            4
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            -8,
+            72,
+            -20
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            8
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            4,
+            72,
+            -8
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            63.6,
+            14.4,
+            7.6
+          ],
+          "offsetMm": [
+            40,
+            14.4,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            33.6,
+            7.6
+          ],
+          "offsetMm": [
+            -8,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            47.6
+          ],
+          "offsetMm": [
+            -16,
+            14.4,
+            56
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            19.2,
+            7.6
+          ],
+          "offsetMm": [
+            -8,
+            48,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -8,
+            72,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            72,
+            -8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            4,
+            72,
+            -8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -8,
+            72,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_26",
+      "label": "Mission Block #26",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 90,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1490,
+        "yMm": 0,
+        "zMm": 730.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            38.4,
+            16
+          ],
+          "color": "#d20e00",
+          "rotDeg": [
+            0,
+            -180,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -56,
+            14.4,
+            16
+          ],
+          "sizeMm": [
+            96,
+            28.8,
+            16
+          ],
+          "color": "#D20E00",
+          "rotDeg": [
+            0,
+            -180,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            8,
+            33.6,
+            8
+          ],
+          "sizeMm": [
+            32,
+            67.2,
+            32
+          ],
+          "color": "#D20E00",
+          "rotDeg": [
+            0,
+            -180,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            16,
+            14.4,
+            -56
+          ],
+          "sizeMm": [
+            16,
+            28.8,
+            96
+          ],
+          "color": "#D20E00",
+          "rotDeg": [
+            0,
+            -180,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            20,
+            72,
+            8
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            16
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -180,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            8,
+            72,
+            -4
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -180,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            8,
+            72,
+            20
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -180,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -4,
+            72,
+            8
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            16
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -180,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            63.6
+          ],
+          "offsetMm": [
+            16,
+            14.4,
+            -40
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            33.6,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            47.6,
+            14.4,
+            7.6
+          ],
+          "offsetMm": [
+            -56,
+            14.4,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            19.2,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            48,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            8,
+            72,
+            -4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            -4,
+            72,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            72,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            8,
+            72,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_27",
+      "label": "Mission Block #27",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 90,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1490,
+        "yMm": 0,
+        "zMm": 167.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            38.4,
+            16
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            16,
+            14.4,
+            56
+          ],
+          "sizeMm": [
+            96,
+            28.8,
+            16
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            8,
+            33.6,
+            -8
+          ],
+          "sizeMm": [
+            32,
+            67.2,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -56,
+            14.4,
+            -16
+          ],
+          "sizeMm": [
+            16,
+            28.8,
+            96
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            8,
+            72,
+            -20
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            16
+          ],
+          "color": "#FFD630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -4,
+            72,
+            -8
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            8
+          ],
+          "color": "#FFD630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            20,
+            72,
+            -8
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            8
+          ],
+          "color": "#FFD630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            8,
+            72,
+            4
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            16
+          ],
+          "color": "#FFD630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            63.6,
+            14.4,
+            7.6
+          ],
+          "offsetMm": [
+            -40,
+            14.4,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            33.6,
+            7.6
+          ],
+          "offsetMm": [
+            8,
+            33.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            47.6
+          ],
+          "offsetMm": [
+            16,
+            14.4,
+            56
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            19.2,
+            7.6
+          ],
+          "offsetMm": [
+            8,
+            48,
+            -16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            8,
+            72,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            -4,
+            72,
+            -8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            20,
+            72,
+            -8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            8,
+            72,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_28",
+      "label": "Mission Block #28",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 90,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 872,
+        "yMm": 0,
+        "zMm": 730.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            19.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            38.4,
+            16
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -16,
+            14.4,
+            -56
+          ],
+          "sizeMm": [
+            96,
+            28.8,
+            16
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -8,
+            33.6,
+            8
+          ],
+          "sizeMm": [
+            32,
+            67.2,
+            32
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            56,
+            14.4,
+            16
+          ],
+          "sizeMm": [
+            16,
+            28.8,
+            96
+          ],
+          "color": "#000612",
+          "rotDeg": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -8,
+            72,
+            20
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            16
+          ],
+          "color": "#FFD630",
+          "rotDeg": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            4,
+            72,
+            8
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            8
+          ],
+          "color": "#FFD630",
+          "rotDeg": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -20,
+            72,
+            8
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            8
+          ],
+          "color": "#FFD630",
+          "rotDeg": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "posMm": [
+            -8,
+            72,
+            -4
+          ],
+          "sizeMm": [
+            8,
+            9.6,
+            16
+          ],
+          "color": "#FFD630",
+          "rotDeg": [
+            0,
+            90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            63.6
+          ],
+          "offsetMm": [
+            -16,
+            14.4,
+            -40
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            33.6,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            33.6,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            47.6,
+            14.4,
+            7.6
+          ],
+          "offsetMm": [
+            56,
+            14.4,
+            16
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            19.2,
+            15.6
+          ],
+          "offsetMm": [
+            -16,
+            48,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -8,
+            72,
+            -4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            -20,
+            72,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            4,
+            72,
+            8
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -8,
+            72,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_29_blue",
+      "label": "Mission Block #29 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 864,
+        "yMm": 74.8,
+        "zMm": 159.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            26,
+            0
+          ],
+          "sizeMm": [
+            52,
+            52,
+            52
+          ],
+          "color": "#0150c6",
+          "shape": "sphere"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            25.6,
+            26,
+            25.6
+          ],
+          "offsetMm": [
+            0,
+            26,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_30",
+      "label": "Mission Block #30",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1498,
+        "yMm": 74.8,
+        "zMm": 159.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            26,
+            0
+          ],
+          "sizeMm": [
+            52,
+            52,
+            52
+          ],
+          "color": "#d20e00",
+          "shape": "sphere"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            25.6,
+            26,
+            25.6
+          ],
+          "offsetMm": [
+            0,
+            26,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_31",
+      "label": "Mission Block #31",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 864,
+        "yMm": 74.8,
+        "zMm": 738.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            26,
+            0
+          ],
+          "sizeMm": [
+            52,
+            52,
+            52
+          ],
+          "color": "#d20e00",
+          "shape": "sphere"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            25.6,
+            26,
+            25.6
+          ],
+          "offsetMm": [
+            0,
+            26,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_32_blue",
+      "label": "Mission Block #32 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 22,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1498,
+        "yMm": 74.8,
+        "zMm": 738.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            26,
+            0
+          ],
+          "sizeMm": [
+            52,
+            52,
+            52
+          ],
+          "color": "#0150c6",
+          "shape": "sphere"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            25.6,
+            26,
+            25.6
+          ],
+          "offsetMm": [
+            0,
+            26,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_33",
+      "label": "Mission Block #33",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 68,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1493.1,
+        "yMm": 0,
+        "zMm": 1060.8,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            28.8,
+            80
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "posMm": [
+            16,
+            8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            3.2,
+            32
+          ],
+          "color": "#A4A8B1",
+          "rotDeg": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "posMm": [
+            -28.8,
+            8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            28.8,
+            64
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "posMm": [
+            -57.6,
+            8,
+            0
+          ],
+          "sizeMm": [
+            16,
+            28.8,
+            48
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "posMm": [
+            9.6,
+            32,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            16
+          ],
+          "color": "#d20e00",
+          "rotDeg": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "posMm": [
+            38.4,
+            40,
+            0
+          ],
+          "sizeMm": [
+            16,
+            48,
+            16
+          ],
+          "color": "#d20e00",
+          "rotDeg": [
+            0,
+            0,
+            90
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            14,
+            8,
+            39.6
+          ],
+          "offsetMm": [
+            0,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            14,
+            8,
+            31.6
+          ],
+          "offsetMm": [
+            -28.8,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            14,
+            8,
+            23.6
+          ],
+          "offsetMm": [
+            -57.6,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            1.2,
+            8,
+            15.6
+          ],
+          "offsetMm": [
+            16,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            4.4,
+            16,
+            7.6
+          ],
+          "offsetMm": [
+            9.6,
+            32,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            8,
+            7.6
+          ],
+          "offsetMm": [
+            38.4,
+            40,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_34",
+      "label": "Mission Block #34",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 889.8,
+        "yMm": 0,
+        "zMm": 1067.2,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            8,
+            0
+          ],
+          "sizeMm": [
+            80,
+            9.6,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            8,
+            36.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            -8,
+            22.4,
+            0
+          ],
+          "sizeMm": [
+            16,
+            19.2,
+            16
+          ],
+          "color": "#d20e00"
+        },
+        {
+          "posMm": [
+            16,
+            30.4,
+            0
+          ],
+          "sizeMm": [
+            32,
+            3.2,
+            16
+          ],
+          "color": "#a4a8b1"
+        },
+        {
+          "posMm": [
+            0,
+            1.6,
+            0
+          ],
+          "sizeMm": [
+            128,
+            3.2,
+            64
+          ],
+          "color": "#ffffff"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            63.6,
+            1.6,
+            31.6
+          ],
+          "offsetMm": [
+            0,
+            1.6,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            39.6,
+            4.8,
+            7.6
+          ],
+          "offsetMm": [
+            0,
+            8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            7.6,
+            14.4,
+            7.6
+          ],
+          "offsetMm": [
+            -8,
+            27.2,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            6.4,
+            7.6
+          ],
+          "offsetMm": [
+            16,
+            35.2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_35",
+      "label": "Mission Block #35",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 45,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1178.1,
+        "yMm": 0,
+        "zMm": 1060.8,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            14.4,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            48
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            -24,
+            27.2,
+            24
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            24,
+            0
+          ],
+          "sizeMm": [
+            32,
+            3.2,
+            32
+          ],
+          "color": "#a4a8b1"
+        },
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            27.2,
+            32
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            27.2,
+            -32
+          ],
+          "sizeMm": [
+            32,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            32,
+            27.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            -32,
+            27.2,
+            0
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            32
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            -24,
+            27.2,
+            -24
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            24,
+            27.2,
+            -24
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            24,
+            27.2,
+            24
+          ],
+          "sizeMm": [
+            16,
+            9.6,
+            16
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "posMm": [
+            0,
+            20.8,
+            0
+          ],
+          "sizeMm": [
+            64,
+            3.2,
+            64
+          ],
+          "color": "#ffffff"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            12.8,
+            15.6
+          ],
+          "offsetMm": [
+            0,
+            12.8,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            6.4,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            16,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            6.4,
+            19.6
+          ],
+          "offsetMm": [
+            -20,
+            16,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            6.4,
+            19.6
+          ],
+          "offsetMm": [
+            20,
+            16,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            6.4,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            16,
+            20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            31.6,
+            6.4,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            25.6,
+            -28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            6.4,
+            27.6
+          ],
+          "offsetMm": [
+            -28,
+            25.6,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            6.4,
+            27.6
+          ],
+          "offsetMm": [
+            28,
+            25.6,
+            4
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            23.6,
+            6.4,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            25.6,
+            28
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            27.2,
+            -36
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -20,
+            27.2,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            20,
+            27.2,
+            -20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            -36,
+            27.2,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            15.6
+          ],
+          "offsetMm": [
+            36,
+            27.2,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            -20,
+            27.2,
+            20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            20,
+            27.2,
+            20
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            15.6,
+            4.8,
+            3.6
+          ],
+          "offsetMm": [
+            0,
+            27.2,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_36",
+      "label": "Mission Block #36",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1181,
+        "yMm": 0,
+        "zMm": 374.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            3,
+            0
+          ],
+          "sizeMm": [
+            216,
+            6,
+            14
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            3,
+            152
+          ],
+          "sizeMm": [
+            216,
+            6,
+            14
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            3,
+            51
+          ],
+          "sizeMm": [
+            216,
+            6,
+            12
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            3,
+            101
+          ],
+          "sizeMm": [
+            216,
+            6,
+            12
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            0,
+            3,
+            76
+          ],
+          "sizeMm": [
+            12,
+            6,
+            166
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            50,
+            3,
+            76
+          ],
+          "sizeMm": [
+            12,
+            6,
+            166
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            -50,
+            3,
+            76
+          ],
+          "sizeMm": [
+            12,
+            6,
+            166
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            -101,
+            3,
+            76
+          ],
+          "sizeMm": [
+            14,
+            6,
+            166
+          ],
+          "color": "#000612"
+        },
+        {
+          "posMm": [
+            101,
+            3,
+            76
+          ],
+          "sizeMm": [
+            14,
+            6,
+            166
+          ],
+          "color": "#000612"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            107.6,
+            3,
+            6.6
+          ],
+          "offsetMm": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            6.6,
+            3,
+            75.6
+          ],
+          "offsetMm": [
+            -101,
+            3,
+            83
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            5.6,
+            3,
+            75.6
+          ],
+          "offsetMm": [
+            -50,
+            3,
+            83
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            5.6,
+            3,
+            75.6
+          ],
+          "offsetMm": [
+            0,
+            3,
+            83
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            5.6,
+            3,
+            75.6
+          ],
+          "offsetMm": [
+            50,
+            3,
+            83
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            6.6,
+            3,
+            75.6
+          ],
+          "offsetMm": [
+            101,
+            3,
+            83
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            5.6
+          ],
+          "offsetMm": [
+            -75,
+            3,
+            51
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            5.6
+          ],
+          "offsetMm": [
+            -25,
+            3,
+            51
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            5.6
+          ],
+          "offsetMm": [
+            25,
+            3,
+            51
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            5.6
+          ],
+          "offsetMm": [
+            75,
+            3,
+            51
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            5.6
+          ],
+          "offsetMm": [
+            -75,
+            3,
+            101
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            5.6
+          ],
+          "offsetMm": [
+            -25,
+            3,
+            101
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            5.6
+          ],
+          "offsetMm": [
+            25,
+            3,
+            101
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            5.6
+          ],
+          "offsetMm": [
+            75,
+            3,
+            101
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            6.6
+          ],
+          "offsetMm": [
+            -75,
+            3,
+            152
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            6.6
+          ],
+          "offsetMm": [
+            -25,
+            3,
+            152
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            6.6
+          ],
+          "offsetMm": [
+            25,
+            3,
+            152
+          ]
+        },
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            18.6,
+            3,
+            6.6
+          ],
+          "offsetMm": [
+            75,
+            3,
+            152
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_01",
+      "label": "Senior Marker #1",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1105,
+        "yMm": 0,
+        "zMm": 399.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#ffffff"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_02",
+      "label": "Senior Marker #2",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1155,
+        "yMm": 0,
+        "zMm": 399.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#1a7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_03_blue",
+      "label": "Senior Marker #3 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1205,
+        "yMm": 0,
+        "zMm": 399.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#0150c6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_04",
+      "label": "Senior Marker #4",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1255,
+        "yMm": 0,
+        "zMm": 399.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#ffd630"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_05",
+      "label": "Senior Marker #5",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1105,
+        "yMm": 0,
+        "zMm": 449.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#ffffff"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_06",
+      "label": "Senior Marker #6",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1155,
+        "yMm": 0,
+        "zMm": 449.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#1a7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_07_blue",
+      "label": "Senior Marker #7 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1205,
+        "yMm": 0,
+        "zMm": 449.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#0150c6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_08",
+      "label": "Senior Marker #8",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1255,
+        "yMm": 0,
+        "zMm": 449.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#ffd630"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_09",
+      "label": "Senior Marker #9",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1105,
+        "yMm": 0,
+        "zMm": 499.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#ffffff"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_10",
+      "label": "Senior Marker #10",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1155,
+        "yMm": 0,
+        "zMm": 499.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#1a7935"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_11_blue",
+      "label": "Senior Marker #11 (Blue)",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1205,
+        "yMm": 0,
+        "zMm": 499.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#0150c6"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_shuffle_12",
+      "label": "Senior Marker #12",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "fixed",
+      "massGrams": 0,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 1255,
+        "yMm": 0,
+        "zMm": 499.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            1,
+            0
+          ],
+          "sizeMm": [
+            40,
+            2,
+            40
+          ],
+          "color": "#ffd630"
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            19.6,
+            1,
+            19.6
+          ],
+          "offsetMm": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_01",
+      "label": "Zone Piece #1",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 145.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_02",
+      "label": "Zone Piece #2",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 393.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_03",
+      "label": "Zone Piece #3",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 637.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_04",
+      "label": "Zone Piece #4",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 885.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_05",
+      "label": "Zone Piece #5",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 145.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_06",
+      "label": "Zone Piece #6",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 393.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_07",
+      "label": "Zone Piece #7",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 637.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_08",
+      "label": "Zone Piece #8",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 885.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_09",
+      "label": "Zone Piece #9",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 173.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_10",
+      "label": "Zone Piece #10",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 421.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_11",
+      "label": "Zone Piece #11",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 665.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_12",
+      "label": "Zone Piece #12",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 913.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_13",
+      "label": "Zone Piece #13",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 173.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_14",
+      "label": "Zone Piece #14",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 421.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_15",
+      "label": "Zone Piece #15",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 665.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_16",
+      "label": "Zone Piece #16",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 913.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_17",
+      "label": "Zone Piece #17",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 201.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_18",
+      "label": "Zone Piece #18",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 449.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_19",
+      "label": "Zone Piece #19",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 693.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_20",
+      "label": "Zone Piece #20",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 941.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_21",
+      "label": "Zone Piece #21",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 201.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_22",
+      "label": "Zone Piece #22",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 449.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_23",
+      "label": "Zone Piece #23",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 693.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_24",
+      "label": "Zone Piece #24",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 941.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_25",
+      "label": "Zone Piece #25",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 229.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_26",
+      "label": "Zone Piece #26",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 477.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_27",
+      "label": "Zone Piece #27",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 721.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_28",
+      "label": "Zone Piece #28",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 969.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_29",
+      "label": "Zone Piece #29",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 229.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_30",
+      "label": "Zone Piece #30",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 477.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_31",
+      "label": "Zone Piece #31",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 721.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_32",
+      "label": "Zone Piece #32",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 969.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_33",
+      "label": "Zone Piece #33",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 257.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_34",
+      "label": "Zone Piece #34",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 505.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_35",
+      "label": "Zone Piece #35",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 749.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_36",
+      "label": "Zone Piece #36",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2207,
+        "yMm": 0,
+        "zMm": 997.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_37",
+      "label": "Zone Piece #37",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 257.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffd630",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_38",
+      "label": "Zone Piece #38",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 505.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#1a7935",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_39",
+      "label": "Zone Piece #39",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 749.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#0150c6",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_scatter_40",
+      "label": "Zone Piece #40",
+      "objFile": "",
+      "mtlFile": null,
+      "unit": "mm",
+      "unitScaleToMm": 1,
+      "type": "dynamic",
+      "massGrams": 9,
+      "friction": 0.48,
+      "restitution": 0.05,
+      "startPose": {
+        "xMm": 2251,
+        "yMm": 0,
+        "zMm": 997.5,
+        "yawDeg": 0
+      },
+      "blocks": [
+        {
+          "posMm": [
+            0,
+            4.8,
+            0
+          ],
+          "sizeMm": [
+            48,
+            9.6,
+            8
+          ],
+          "color": "#ffffff",
+          "rotDeg": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "halfExtentsMm": [
+            3.6,
+            4.8,
+            23.6
+          ],
+          "offsetMm": [
+            0,
+            4.8,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
