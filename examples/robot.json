@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "kind": "robot",
+  "id": "demo-robot",
+  "revision": 1,
+  "name": "合成デモ robot",
+  "dataStatus": "synthetic",
+  "assets": [],
+  "track_mm": {
+    "value": 170,
+    "status": "synthetic",
+    "evidence": "合成デモのみ・実測ではない",
+    "uncertainty": null
+  },
+  "mass_kg": {
+    "value": 0.8,
+    "status": "synthetic",
+    "evidence": "合成デモのみ・実測ではない",
+    "uncertainty": null
+  },
+  "centerOfMass_mm": [
+    0,
+    0,
+    45
+  ],
+  "parts": [
+    {
+      "id": "chassis",
+      "pose": [
+        0,
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          180,
+          140,
+          55
+        ]
+      },
+      "mass_kg": {
+        "value": 0.5,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "arm0",
+      "pose": [
+        70,
+        -52.5,
+        60,
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          50,
+          15,
+          15
+        ]
+      },
+      "mass_kg": {
+        "value": 0.03,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "arm1",
+      "pose": [
+        70,
+        -17.5,
+        60,
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          50,
+          15,
+          15
+        ]
+      },
+      "mass_kg": {
+        "value": 0.03,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "arm2",
+      "pose": [
+        70,
+        17.5,
+        60,
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          50,
+          15,
+          15
+        ]
+      },
+      "mass_kg": {
+        "value": 0.03,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "arm3",
+      "pose": [
+        70,
+        52.5,
+        60,
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          50,
+          15,
+          15
+        ]
+      },
+      "mass_kg": {
+        "value": 0.03,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    }
+  ],
+  "wheels": [
+    {
+      "id": "wheel-left",
+      "side": "left",
+      "pose": [
+        0,
+        85,
+        31,
+        0,
+        0,
+        0
+      ],
+      "diameter_mm": {
+        "value": 62,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "width_mm": {
+        "value": 25,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "counts_per_rev": {
+        "value": 420,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "wheel-right",
+      "side": "right",
+      "pose": [
+        0,
+        -85,
+        31,
+        0,
+        0,
+        0
+      ],
+      "diameter_mm": {
+        "value": 62,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "width_mm": {
+        "value": 25,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "counts_per_rev": {
+        "value": 420,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    }
+  ],
+  "lineSensors": [
+    {
+      "id": "s0",
+      "channel": 0,
+      "pose": [
+        70,
+        37.5,
+        5,
+        0,
+        0,
+        0
+      ],
+      "spot_mm": {
+        "value": 8,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "height_mm": {
+        "value": 5,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "adc_max": {
+        "value": 4095,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "s1",
+      "channel": 1,
+      "pose": [
+        70,
+        12.5,
+        5,
+        0,
+        0,
+        0
+      ],
+      "spot_mm": {
+        "value": 8,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "height_mm": {
+        "value": 5,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "adc_max": {
+        "value": 4095,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "s2",
+      "channel": 2,
+      "pose": [
+        70,
+        -12.5,
+        5,
+        0,
+        0,
+        0
+      ],
+      "spot_mm": {
+        "value": 8,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "height_mm": {
+        "value": 5,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "adc_max": {
+        "value": 4095,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "s3",
+      "channel": 3,
+      "pose": [
+        70,
+        -37.5,
+        5,
+        0,
+        0,
+        0
+      ],
+      "spot_mm": {
+        "value": 8,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "height_mm": {
+        "value": 5,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "adc_max": {
+        "value": 4095,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    }
+  ],
+  "imu": {
+    "pose": [
+      0,
+      0,
+      50,
+      0,
+      0,
+      0
+    ],
+    "bias_rad_s": {
+      "value": 0,
+      "status": "synthetic",
+      "evidence": "合成デモのみ・実測ではない",
+      "uncertainty": null
+    }
+  },
+  "servos": [
+    {
+      "id": "servo0",
+      "partId": "arm0",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "anchor_mm": [
+        60,
+        -52.5,
+        60
+      ],
+      "mode": "position",
+      "limits_rad": [
+        -1.57,
+        1.57
+      ],
+      "speed_rad_s": {
+        "value": 2,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "servo1",
+      "partId": "arm1",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "anchor_mm": [
+        60,
+        -17.5,
+        60
+      ],
+      "mode": "position",
+      "limits_rad": [
+        -1.57,
+        1.57
+      ],
+      "speed_rad_s": {
+        "value": 2,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "servo2",
+      "partId": "arm2",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "anchor_mm": [
+        60,
+        17.5,
+        60
+      ],
+      "mode": "position",
+      "limits_rad": [
+        -1.57,
+        1.57
+      ],
+      "speed_rad_s": {
+        "value": 2,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    },
+    {
+      "id": "servo3",
+      "partId": "arm3",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "anchor_mm": [
+        60,
+        52.5,
+        60
+      ],
+      "mode": "position",
+      "limits_rad": [
+        -1.57,
+        1.57
+      ],
+      "speed_rad_s": {
+        "value": 2,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    }
+  ],
+  "motorParameters": {
+    "time_constant_s": {
+      "value": 0.08,
+      "status": "synthetic",
+      "evidence": "合成デモのみ・実測ではない",
+      "uncertainty": null
+    },
+    "max_speed_mm_s": {
+      "value": 400,
+      "status": "synthetic",
+      "evidence": "合成デモのみ・実測ではない",
+      "uncertainty": null
+    },
+    "friction": {
+      "value": 0.6,
+      "status": "synthetic",
+      "evidence": "合成デモのみ・実測ではない",
+      "uncertainty": null
+    },
+    "deadzone_duty": {
+      "value": 0.08,
+      "status": "synthetic",
+      "evidence": "合成デモのみ・実測ではない",
+      "uncertainty": null
+    }
+  }
+}

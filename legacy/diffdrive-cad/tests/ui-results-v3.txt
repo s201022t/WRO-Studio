@@ -1,0 +1,8 @@
+56 graph dots + 24 printed slots
+1spin(59.317931, 140);
+2tank(174.416169, 100, 1);
+3spin(30.682069, 140);
+4line(167.3, 166, 1);
+5line(666.7, 166, 1);
+Fixed point profile: edited coordinates, visibility, save and switch/restore PASS
+Isolated Chromium PASS: offset clicks snap exactly, line commands, copy, undo/redo, setup, playback; test doubles for workers/storage/clipboard.

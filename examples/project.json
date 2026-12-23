@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "project",
+  "id": "demo-project",
+  "revision": 1,
+  "name": "合成デモ project",
+  "dataStatus": "synthetic",
+  "assets": [
+    {
+      "path": "demo.wrobot",
+      "sha256": "db4787c5bb7956e6dc9dd9091dd448428e30b128c1f861a815b3c0e2d3a57f9a"
+    },
+    {
+      "path": "demo.wfield",
+      "sha256": "aaab0cb38cfd34137839ec67fa1b787ae31fe356c15a684b4ba307f3001ef6a9"
+    },
+    {
+      "path": "demo.wcal",
+      "sha256": "cee5935a1756898206e19ddae327b32578af95bf646b0581ca3d6c8d14cd33b1"
+    },
+    {
+      "path": "synthetic_host_test.cpp",
+      "sha256": "0237fe885db472a7a062e8d97b4db6e4b53821ce4135e5fea473e8b9dc89ae3c"
+    }
+  ],
+  "robot": {
+    "id": "demo-robot",
+    "revision": 1,
+    "path": "demo.wrobot"
+  },
+  "field": {
+    "id": "demo-field",
+    "revision": 1,
+    "path": "demo.wfield"
+  },
+  "calibration": {
+    "id": "demo-calibration",
+    "revision": 1,
+    "path": "demo.wcal"
+  },
+  "source": {
+    "path": "synthetic_host_test.cpp",
+    "sha256": "0237fe885db472a7a062e8d97b4db6e4b53821ce4135e5fea473e8b9dc89ae3c",
+    "apiProfile": "synthetic-host-test-NOT-MOTION"
+  },
+  "seed": 42,
+  "view": "3d",
+  "targets": [
+    {
+      "id": "goal-1",
+      "xy_mm": [
+        450,
+        250
+      ],
+      "yaw_rad": 0,
+      "mode": "auto",
+      "stop": true
+    },
+    {
+      "id": "goal-2",
+      "xy_mm": [
+        450,
+        700
+      ],
+      "yaw_rad": 1.5707963267948966,
+      "mode": "auto",
+      "stop": true
+    }
+  ]
+}

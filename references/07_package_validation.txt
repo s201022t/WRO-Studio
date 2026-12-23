@@ -1,0 +1,6 @@
+PASS demo.wrobot
+PASS demo.wfield
+PASS demo.wcal
+PASS demo.wrun
+PASS demo.wproject
+5/5 synthetic package validations passed; application tests not run

@@ -1,0 +1,138 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataStatus": {
+      "enum": [
+        "synthetic",
+        "provisional",
+        "measured",
+        "specified"
+      ]
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\])[^\\x00]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "kind": {
+      "const": "run"
+    },
+    "robotId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "robotRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fieldId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fieldRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "finished",
+        "stopped",
+        "error"
+      ]
+    },
+    "origin": {
+      "enum": [
+        "simulated",
+        "video",
+        "synthetic"
+      ]
+    },
+    "duration_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "collisions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "endPose": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "trajectory": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\])[^\\x00]+$"
+    },
+    "calibrationId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "name",
+    "dataStatus",
+    "assets",
+    "kind",
+    "robotId",
+    "robotRevision",
+    "fieldId",
+    "fieldRevision",
+    "sourceSha256",
+    "seed",
+    "status",
+    "origin",
+    "duration_s",
+    "collisions",
+    "endPose",
+    "trajectory"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "run manifest v1"
+}

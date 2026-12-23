@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: direct movement; code and pose
+ok 1 - direct movement; code and pose
+  ---
+  duration_ms: 5.656002
+  type: 'test'
+  ...
+# Subtest: obstacle detour; carry and place continuity
+ok 2 - obstacle detour; carry and place continuity
+  ---
+  duration_ms: 530.51851
+  type: 'test'
+  ...
+# Subtest: confirmed line uses line API, disabled line uses tank
+ok 3 - confirmed line uses line API, disabled line uses tank
+  ---
+  duration_ms: 0.782688
+  type: 'test'
+  ...
+# Subtest: via edit and fixed segment mismatch
+ok 4 - via edit and fixed segment mismatch
+  ---
+  duration_ms: 1.611945
+  type: 'test'
+  ...
+# Subtest: invalid placement and unconfigured arm block copy
+ok 5 - invalid placement and unconfigured arm block copy
+  ---
+  duration_ms: 7.304743
+  type: 'test'
+  ...
+# Subtest: concave polygon preserves gap
+ok 6 - concave polygon preserves gap
+  ---
+  duration_ms: 0.418109
+  type: 'test'
+  ...
+# Subtest: failed path clears downstream code
+ok 7 - failed path clears downstream code
+  ---
+  duration_ms: 0.485831
+  type: 'test'
+  ...
+# Subtest: Senior actual map: two fixed intersections use line commands, continuous state
+ok 8 - Senior actual map: two fixed intersections use line commands, continuous state
+  ---
+  duration_ms: 8.325619
+  type: 'test'
+  ...
+# Subtest: line terminal: sensor stays on black path, then axle completes last 29 mm
+ok 9 - line terminal: sensor stays on black path, then axle completes last 29 mm
+  ---
+  duration_ms: 0.548535
+  type: 'test'
+  ...
+# Subtest: Senior turn between fixed nodes uses graph with no micro-spin on straight
+ok 10 - Senior turn between fixed nodes uses graph with no micro-spin on straight
+  ---
+  duration_ms: 15.245919
+  type: 'test'
+  ...
+# Subtest: event stop L: gate, PWM, axle correction, next pose
+ok 11 - event stop L: gate, PWM, axle correction, next pose
+  ---
+  duration_ms: 1.397242
+  type: 'test'
+  ...
+# Subtest: event stop R: gate, PWM, axle correction, next pose
+ok 12 - event stop R: gate, PWM, axle correction, next pose
+  ---
+  duration_ms: 0.754486
+  type: 'test'
+  ...
+# Subtest: event stop LR: gate, PWM, axle correction, next pose
+ok 13 - event stop LR: gate, PWM, axle correction, next pose
+  ---
+  duration_ms: 0.779473
+  type: 'test'
+  ...
+# Subtest: unconfirmed or disabled event uses distance line; percent legacy keeps two args
+ok 14 - unconfirmed or disabled event uses distance line; percent legacy keeps two args
+  ---
+  duration_ms: 5.63544
+  type: 'test'
+  ...
+# Subtest: no transverse line: no unbounded sensor command
+ok 15 - no transverse line: no unbounded sensor command
+  ---
+  duration_ms: 0.74409
+  type: 'test'
+  ...
+# Subtest: actual Senior map: calibrated event stop for both example fixed points
+ok 16 - actual Senior map: calibrated event stop for both example fixed points
+  ---
+  duration_ms: 8.650568
+  type: 'test'
+  ...
+# Subtest: locked interval detects API change instead of silently changing emitted code
+ok 17 - locked interval detects API change instead of silently changing emitted code
+  ---
+  duration_ms: 0.266761
+  type: 'test'
+  ...
+# Subtest: earlier crossing in detection gate rejects ambiguous sensor stop
+ok 18 - earlier crossing in detection gate rejects ambiguous sensor stop
+  ---
+  duration_ms: 0.292911
+  type: 'test'
+  ...
+# Subtest: screenshot 4→5: retreat backward before following the line network
+ok 19 - screenshot 4→5: retreat backward before following the line network
+  ---
+  duration_ms: 103.61727
+  type: 'test'
+  ...
+# Subtest: timeout returns a failure, never a complete route
+ok 20 - timeout returns a failure, never a complete route
+  ---
+  duration_ms: 0.548956
+  type: 'test'
+  ...
+# Subtest: progress snapshots preserve completed prefix and do not enable copy
+ok 21 - progress snapshots preserve completed prefix and do not enable copy
+  ---
+  duration_ms: 95.129522
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 857.040722

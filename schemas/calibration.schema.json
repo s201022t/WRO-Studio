@@ -1,0 +1,245 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataStatus": {
+      "enum": [
+        "synthetic",
+        "provisional",
+        "measured",
+        "specified"
+      ]
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\])[^\\x00]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "kind": {
+      "const": "calibration"
+    },
+    "robotId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "robotRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "surfaceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conditions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "fitRunIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "holdoutRunIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "measured",
+              "specified",
+              "estimated",
+              "synthetic",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uncertainty": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "value",
+          "status",
+          "evidence",
+          "uncertainty"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "unknown"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "properties": {
+        "rmse_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "endpoint_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "endpoint_rad": {
+          "type": "number",
+          "minimum": 0
+        },
+        "time_error_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "rmse_mm",
+        "endpoint_mm",
+        "endpoint_rad",
+        "time_error_s"
+      ],
+      "additionalProperties": false
+    },
+    "corrected": {
+      "type": "object",
+      "properties": {
+        "rmse_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "endpoint_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "endpoint_rad": {
+          "type": "number",
+          "minimum": 0
+        },
+        "time_error_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "rmse_mm",
+        "endpoint_mm",
+        "endpoint_rad",
+        "time_error_s"
+      ],
+      "additionalProperties": false
+    },
+    "trace": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\])[^\\x00]+$"
+    },
+    "adoption": {
+      "enum": [
+        "candidate",
+        "validated",
+        "rejected"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "name",
+    "dataStatus",
+    "assets",
+    "kind",
+    "robotId",
+    "robotRevision",
+    "sourceSha256",
+    "surfaceId",
+    "conditions",
+    "fitRunIds",
+    "holdoutRunIds",
+    "parameters",
+    "baseline",
+    "corrected",
+    "adoption"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "calibration manifest v1"
+}

@@ -1,0 +1,45 @@
+{
+  "_howToUse": "画像を public/maps/ フォルダに入れ、下の maps 配列に項目を追加して \"enabled\": true にするとコース選択メニューに表示されます。",
+  "maps": [
+    {
+      "id": "wro2026_senior",
+      "label": "WRO2026Senior",
+      "subtitle": "RoboMission Senior 2026 (Mosaic Masters)",
+      "image": "/assets/aistudio/WRO2026Senior_ed8a2918.png",
+      "widthMm": 2362,
+      "heightMm": 1143,
+      "startPose": { "xMm": 195, "yMm": 190, "headingDeg": 0 },
+      "enabled": true
+    },
+    {
+      "id": "wro2026_junior",
+      "label": "WRO2026Junior",
+      "subtitle": "RoboMission Junior 2026 (Heritage Heroes)",
+      "image": "/assets/aistudio/WRO2026Junior_19082739.png",
+      "widthMm": 2362,
+      "heightMm": 1143,
+      "startPose": { "xMm": 492, "yMm": 571.5, "headingDeg": 90 },
+      "enabled": true
+    },
+    {
+      "id": "wro2026_elementary",
+      "label": "WRO2026Elementary",
+      "subtitle": "RoboMission Elementary 2026 (Robot Rockstars)",
+      "image": "/assets/aistudio/WRO2026Elementary_7894771f.png",
+      "widthMm": 2362,
+      "heightMm": 1143,
+      "startPose": { "xMm": 2167, "yMm": 571.5, "headingDeg": -90 },
+      "enabled": true
+    },
+    {
+      "id": "custom_map_template",
+      "label": "新規カスタムマップ",
+      "subtitle": "public/maps/ に画像を入れて enabled を true にすると有効化",
+      "image": "custom_map.png",
+      "widthMm": 2362,
+      "heightMm": 1143,
+      "startPose": { "xMm": 200, "yMm": 200, "headingDeg": 0 },
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "DiffDrive CAD",
+  "description": "CADデータから上面2D図を高速生成し、差動二輪ロボットをtank/spin/pivot関数でシミュレーションするブラウザ環境",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

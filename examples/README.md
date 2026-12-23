@@ -1,0 +1,2 @@
+# 合成サンプル
+demo.wrobot/wfield/wcal/wrun/wprojectと対応manifest JSON。数値・評価結果はすべて人工例であり実測ではない。sourceは標準C++の起動/出力だけのfixtureでMOTIONを制御できない。実MOTIONのホストビルド検証は取得した現行ソースで行う。fieldマットは生成した簡単な白黒線で公式WROマットではない。補正adoption=candidateであり、数値の採用は未検証。projectはネストされたパッケージを含む。

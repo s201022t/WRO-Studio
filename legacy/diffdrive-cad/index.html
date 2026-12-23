@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DiffDrive CAD — 差動二輪ロボット 2D CADシミュレーター</title>
+    <meta name="description" content="CADデータ（STEP/IGES/STL/OBJ）から上面2D図を高速生成し、差動二輪ロボットをtank・spin・pivot関数でブラウザ上でシミュレーションできるエンジニアリングツール。" />
+    <meta property="og:title" content="DiffDrive CAD — 差動二輪ロボット 2D CADシミュレーター" />
+    <meta property="og:description" content="CADデータから上面2D図を高速生成し、ブラウザ上で速度・回転やtank/spin/pivot制御をシミュレーション。" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600/15 selection:text-blue-700">
+    <div id="root"></div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('root').innerHTML =
+          '<div style="max-width:640px;margin:48px auto;padding:24px;font-family:sans-serif;line-height:1.7;border:1px solid #cbd5e1;border-radius:12px;background:#ffffff;color:#0f172a;">' +
+          '<h2 style="margin:0 0 12px;font-size:18px;">ローカルサーバーから起動してください</h2>' +
+          '<p style="margin:0 0 12px;font-size:14px;color:#475569;">HTMLファイルを直接ダブルクリック（<code>file://</code>）で開くと、ブラウザの制限によりスクリプトが実行されず画面が真っ白になります。</p>' +
+          '<p style="margin:0 0 8px;font-size:14px;color:#0f172a;font-weight:600;">起動手順（フォルダ内でターミナル / コマンドプロンプトを実行）：</p>' +
+          '<pre style="background:#0f172a;color:#f8fafc;padding:12px 16px;border-radius:8px;font-size:13px;overflow:auto;margin:0 0 12px;">npm install\nnpm run dev</pre>' +
+          '<p style="margin:0;font-size:14px;color:#475569;">起動後、ブラウザで <strong>http://localhost:3000</strong> を開いてください。</p>' +
+          '</div>';
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

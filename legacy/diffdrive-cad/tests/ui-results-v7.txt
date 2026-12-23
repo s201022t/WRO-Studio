@@ -1,0 +1,14 @@
+56 graph dots + 24 printed slots
+1// 01 移動 → 交差点 (X=512.3 Y=279 mm)
+2spin(59.317931, 140);
+3tank(174.416169, 100, 1);
+4spin(30.682069, 140);
+5line(167.3, 166, 1);
+6
+7// 02 移動 → 交差点 (X=1179 Y=279 mm)
+8line(666.7, 166, 1);
+Motion settings add/delete/toggle/alias persistence PASS
+Fixed point profile: edited coordinates, visibility, save and switch/restore PASS
+Watchdog: stalled worker → error, prefix playback, copy blocked, Undo recovery PASS
+Curve drawing, playback, uncalibrated copy guard PASS
+Isolated Chromium PASS: offset clicks snap exactly, line commands, copy, undo/redo, setup, playback; test doubles for workers/storage/clipboard.

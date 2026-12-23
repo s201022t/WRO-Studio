@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "kind": "field",
+  "id": "demo-field",
+  "revision": 1,
+  "name": "合成デモ field",
+  "dataStatus": "synthetic",
+  "assets": [
+    {
+      "path": "mat.png",
+      "sha256": "c7bf212318e8e1c52a75e9405b1de140ad08d64f7c36ae2ab41c932df94ef604"
+    }
+  ],
+  "size_mm": [
+    2362,
+    1143
+  ],
+  "origin": "bottom-left",
+  "startPose": [
+    250,
+    250,
+    0,
+    0,
+    0,
+    0
+  ],
+  "objects": [
+    {
+      "id": "block",
+      "pose": [
+        1000,
+        500,
+        30,
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "kind": "box",
+        "size_mm": [
+          60,
+          60,
+          60
+        ]
+      },
+      "dynamic": true,
+      "mass_kg": {
+        "value": 0.08,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      },
+      "friction": {
+        "value": 0.5,
+        "status": "synthetic",
+        "evidence": "合成デモのみ・実測ではない",
+        "uncertainty": null
+      }
+    }
+  ],
+  "surfaceId": "synthetic-mat",
+  "reflectance": {
+    "black": 0,
+    "white": 1
+  },
+  "shuffle": {
+    "seed": 42,
+    "movableIds": [
+      "block"
+    ]
+  },
+  "scoreRules": [],
+  "mat": "mat.png"
+}

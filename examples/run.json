@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "run",
+  "id": "demo-run",
+  "revision": 1,
+  "name": "合成デモ run",
+  "dataStatus": "synthetic",
+  "assets": [
+    {
+      "path": "trace.csv",
+      "sha256": "2c64b3676a5b30e10b96554badd5317286eee88454e6b90de2e8b66358eb3b2c"
+    }
+  ],
+  "robotId": "demo-robot",
+  "robotRevision": 1,
+  "fieldId": "demo-field",
+  "fieldRevision": 1,
+  "sourceSha256": "0237fe885db472a7a062e8d97b4db6e4b53821ce4135e5fea473e8b9dc89ae3c",
+  "seed": 42,
+  "status": "finished",
+  "origin": "synthetic",
+  "duration_s": 2,
+  "collisions": 0,
+  "endPose": [
+    450,
+    250,
+    0,
+    0,
+    0,
+    0
+  ],
+  "trajectory": "trace.csv"
+}

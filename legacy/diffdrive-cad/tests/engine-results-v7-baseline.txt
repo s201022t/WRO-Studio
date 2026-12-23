@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: direct movement; code and pose
+ok 1 - direct movement; code and pose
+  ---
+  duration_ms: 5.979448
+  type: 'test'
+  ...
+# Subtest: obstacle detour; carry and place continuity
+ok 2 - obstacle detour; carry and place continuity
+  ---
+  duration_ms: 529.025094
+  type: 'test'
+  ...
+# Subtest: confirmed line uses line API, disabled line uses tank
+ok 3 - confirmed line uses line API, disabled line uses tank
+  ---
+  duration_ms: 0.948945
+  type: 'test'
+  ...
+# Subtest: via edit and fixed segment mismatch
+ok 4 - via edit and fixed segment mismatch
+  ---
+  duration_ms: 1.766022
+  type: 'test'
+  ...
+# Subtest: invalid placement and unconfigured arm block copy
+ok 5 - invalid placement and unconfigured arm block copy
+  ---
+  duration_ms: 7.51978
+  type: 'test'
+  ...
+# Subtest: concave polygon preserves gap
+ok 6 - concave polygon preserves gap
+  ---
+  duration_ms: 0.379931
+  type: 'test'
+  ...
+# Subtest: failed path clears downstream code
+ok 7 - failed path clears downstream code
+  ---
+  duration_ms: 1.464109
+  type: 'test'
+  ...
+# Subtest: Senior actual map: two fixed intersections use line commands, continuous state
+ok 8 - Senior actual map: two fixed intersections use line commands, continuous state
+  ---
+  duration_ms: 13.212607
+  type: 'test'
+  ...
+# Subtest: line terminal: sensor stays on black path, then axle completes last 29 mm
+ok 9 - line terminal: sensor stays on black path, then axle completes last 29 mm
+  ---
+  duration_ms: 1.022726
+  type: 'test'
+  ...
+# Subtest: Senior turn between fixed nodes uses graph with no micro-spin on straight
+ok 10 - Senior turn between fixed nodes uses graph with no micro-spin on straight
+  ---
+  duration_ms: 16.260884
+  type: 'test'
+  ...
+# Subtest: event stop L: gate, PWM, axle correction, next pose
+ok 11 - event stop L: gate, PWM, axle correction, next pose
+  ---
+  duration_ms: 1.194183
+  type: 'test'
+  ...
+# Subtest: event stop R: gate, PWM, axle correction, next pose
+ok 12 - event stop R: gate, PWM, axle correction, next pose
+  ---
+  duration_ms: 0.37326
+  type: 'test'
+  ...
+# Subtest: event stop LR: gate, PWM, axle correction, next pose
+ok 13 - event stop LR: gate, PWM, axle correction, next pose
+  ---
+  duration_ms: 0.357467
+  type: 'test'
+  ...
+# Subtest: unconfirmed or disabled event uses distance line; percent legacy keeps two args
+ok 14 - unconfirmed or disabled event uses distance line; percent legacy keeps two args
+  ---
+  duration_ms: 13.075662
+  type: 'test'
+  ...
+# Subtest: no transverse line: no unbounded sensor command
+ok 15 - no transverse line: no unbounded sensor command
+  ---
+  duration_ms: 0.537897
+  type: 'test'
+  ...
+# Subtest: actual Senior map: calibrated event stop for both example fixed points
+ok 16 - actual Senior map: calibrated event stop for both example fixed points
+  ---
+  duration_ms: 9.831371
+  type: 'test'
+  ...
+# Subtest: locked interval detects API change instead of silently changing emitted code
+ok 17 - locked interval detects API change instead of silently changing emitted code
+  ---
+  duration_ms: 1.012169
+  type: 'test'
+  ...
+# Subtest: earlier crossing in detection gate rejects ambiguous sensor stop
+ok 18 - earlier crossing in detection gate rejects ambiguous sensor stop
+  ---
+  duration_ms: 0.677447
+  type: 'test'
+  ...
+# Subtest: screenshot 4→5: retreat backward before following the line network
+ok 19 - screenshot 4→5: retreat backward before following the line network
+  ---
+  duration_ms: 88.697893
+  type: 'test'
+  ...
+# Subtest: timeout returns a failure, never a complete route
+ok 20 - timeout returns a failure, never a complete route
+  ---
+  duration_ms: 0.554232
+  type: 'test'
+  ...
+# Subtest: progress snapshots preserve completed prefix and do not enable copy
+ok 21 - progress snapshots preserve completed prefix and do not enable copy
+  ---
+  duration_ms: 89.416191
+  type: 'test'
+  ...
+# Subtest: screenshot: pass through intermediate graph nodes and detect only the final left branch
+ok 22 - screenshot: pass through intermediate graph nodes and detect only the final left branch
+  ---
+  duration_ms: 9.214745
+  type: 'test'
+  ...
+# Subtest: explicit intermediate action remains a stop; distance-only graph traversal coalesces
+ok 23 - explicit intermediate action remains a stop; distance-only graph traversal coalesces
+  ---
+  duration_ms: 14.537697
+  type: 'test'
+  ...
+# Subtest: screenshot return: short retreat, safe half-turn, then trace to intersection
+ok 24 - screenshot return: short retreat, safe half-turn, then trace to intersection
+  ---
+  duration_ms: 139.20837
+  type: 'test'
+  ...
+# Subtest: clear turn uses direct forward trace; explicit backward overrides preference
+ok 25 - clear turn uses direct forward trace; explicit backward overrides preference
+  ---
+  duration_ms: 1.741144
+  type: 'test'
+  ...
+# Subtest: auto comments: fixed names, destination, order, progress and lock signature
+ok 26 - auto comments: fixed names, destination, order, progress and lock signature
+  ---
+  duration_ms: 0.54614
+  type: 'test'
+  ...
+# Subtest: automatic action comments identify arm and actual arrival pose
+ok 27 - automatic action comments identify arm and actual arrival pose
+  ---
+  duration_ms: 8.780123
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1040.118935
