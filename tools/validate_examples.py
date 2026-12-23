@@ -14,7 +14,7 @@ def check(z,kind,depth=0):
   assert not path.is_absolute() and ".." not in path.parts and ":" not in name and "\\" not in name
  assert z.testzip() is None
  m=json.loads(z.read("manifest.json"))
- s=json.loads((root/"schemas"/(kind+".schema.json")).read_text())
+ s=json.loads((root/"schemas"/(kind+".schema.json")).read_text(encoding='utf-8'))
  Draft202012Validator.check_schema(s);Draft202012Validator(s).validate(m)
  for a in m["assets"]:
   b=z.read(a["path"]);assert hashlib.sha256(b).hexdigest()==a["sha256"]
@@ -35,6 +35,6 @@ def check(z,kind,depth=0):
 for ext,kind in types.items():
  f=root/"examples"/("demo."+ext)
  with zipfile.ZipFile(f) as z:m=check(z,kind)
- assert m==json.loads((root/"examples"/(kind+".json")).read_text())
+ assert m==json.loads((root/"examples"/(kind+".json")).read_text(encoding='utf-8'))
  print("PASS",f.name)
 print("5/5 synthetic package validations passed; application tests not run")

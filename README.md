@@ -15,3 +15,5 @@
 
 ## 自律進行と再開
 AGENTS.md末尾の規約に従い、トークン消費を抑え、TASKS.md / SESSION_HANDOFF.md / TEST_RESULTS.mdを定期更新。通常の判断は自律進行。余計なブランチ・PRは作らない。制限に達して停止した場合、Codexの自動再起動/自動解除は保証できないが、再開時に同一作業を続ける。再開指示例：「SESSION_HANDOFF.mdとTASKS.mdを読み、未完の作業を続行。追加の指示待ちをせず全必須機能と試験を完了してください。」
+
+開発中のアプリは [Windows 操作手順](docs/09_USAGE.md) を参照してください。現在の試験状況は TEST_RESULTS.md にあります。

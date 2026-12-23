@@ -1,0 +1,4 @@
+# 003 立体接触とCAD
+002の平面押出はMuJoCoに置換。基部は平面3自由度で左右速度から各周期の初速を指定し、物体は自由6軸で重力・接触を積分する。車輪の残余質量は本体総質量から部品合計を引いて等分。駆動トルクやスリップの実測モデルは未実装。関節は合成位置制御、仮想ターゲット限定で1〜4を配列順、1000〜2000μsを関節角範囲に線形対応。実機電源や設定値に影響しない。実機の取り付け関係は未確認。
+CADは外接箱中心を既存の車体中心に合わせ、表示GLBと接触箱を分離する。1200面超は投影外形を表示。STLは単位を指定、GLBはm/Y上、STEPはOCCTのmm変換。権利未確認CADは同梱しない。
+requirements.txt の版を使用。MuJoCo・absl-py・etils・cadquery-ocp-novtk同梱LICENSEはApache-2.0。OCCT本体のLGPL例外等は配布前に要確認。trimesh・glfw・zippはMIT、NumPy・fsspec・PyOpenGLはBSD系。Windows向けPyBullet 3.2.7バイナリとnpmが利用できず、MuJoCoとOCCTを使用。依存実体は配布対象外。

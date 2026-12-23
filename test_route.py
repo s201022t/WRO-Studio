@@ -1,0 +1,54 @@
+import unittest
+from test_world import demo
+from route import search
+from threading import Event
+
+
+class Routes(unittest.TestCase):
+    def setUp(self):
+        self.world=demo()
+
+    def route(self,x,y,mode='auto'):
+        return search(self.world.robot,self.world.field,
+                      [dict(xy_mm=[x,y],yaw_rad=0,mode=mode,stop=True)],Event())
+
+    def test_reverse(self):
+        result=self.route(150,250,'reverse')
+        self.assertEqual(result[0]['value'],-100)
+
+    def test_obstacle(self):
+        with self.assertRaises(ValueError): self.route(1000,500)
+        with self.assertRaises(ValueError): self.route(300,300,'line')
+
+    def test_signed_angle(self):
+        commands=self.route(250,650,'straight')
+        self.assertEqual([c['value'] for c in commands],[-90,400,90])
+
+    def test_valid_line(self):
+        goal=dict(xy_mm=[350,250],yaw_rad=0,mode='line',stop=True)
+        cmds=search(self.world.robot,self.world.field,[goal],Event(),lambda x,y:1 if abs(y-250)>20 else .5)
+        self.assertEqual(cmds[0]['kind'],'line')
+        with self.assertRaises(ValueError):
+            search(self.world.robot,self.world.field,[goal],Event(),lambda x,y:1)
+
+    def test_limit_and_cancel(self):
+        targets=[dict(xy_mm=[350 if i%2==0 else 250,250],yaw_rad=0,mode='auto',stop=True) for i in range(33)]
+        with self.assertRaisesRegex(ValueError,'32'):
+            search(self.world.robot,self.world.field,targets,Event())
+        stop=Event()
+        stop.set()
+        with self.assertRaises(InterruptedError):
+            search(self.world.robot,self.world.field,targets,stop)
+
+    def test_detour(self):
+        targets=[dict(xy_mm=pt,yaw_rad=0,mode='auto',stop=True) for pt in [[450,500],[1450,500],[1700,500]]]
+        cmds=search(self.world.robot,self.world.field,targets,Event())
+        self.assertTrue(any(abs(c['y']-500)>100 and c['x']>450 for c in cmds))
+        self.assertAlmostEqual(cmds[-1]['x'],1700)
+
+    def test_rotation_only(self):
+        # 前後左右に収まるが斜めの外接角が壁に当たる。
+        self.world.field['startPose'][:2]=[111,250]
+        targets=[dict(xy_mm=[111,250],yaw_rad=1.57079632679,mode='auto',stop=True)]
+        with self.assertRaises(ValueError):
+            search(self.world.robot,self.world.field,targets,Event())
