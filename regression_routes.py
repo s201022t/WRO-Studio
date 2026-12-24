@@ -20,6 +20,7 @@ def angled_release(robot,field,targets):
     # 押しと最初の30 mm後退は低速のまま。離脱旋回以降だけ速度を変える。
     reentry=round(x-last['xy_mm'][0]-227)
     for trim,retreat,turn,extension,speed in (
+            (4,105,17.77,.5,10),
             (3,105,17.8,.3,10),(3,106,17.6,1.5,10),
             (0,105,18,0,5),(0,106,18,0,5)):
         percent=5

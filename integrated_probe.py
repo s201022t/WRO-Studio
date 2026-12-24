@@ -111,5 +111,9 @@ try:
                 print(report,flush=True)
                 assert report['chassisError_mm']<5
                 assert report['objectError_mm']<52.6657 and s.world.seq<29369
+                if '--timing' in sys.argv:
+                    assert report['chassisTarget_mm']==[628,145] and report['target_mm']==[600,85]
+                    assert report['chassisError_mm']<4.91935 and report['objectError_mm']<50.50739
+                    assert s.world.seq<24155 and not s.world.touching
             assert scores['total']==(43 if name.endswith('delivery') else 28)
 finally: root.destroy()

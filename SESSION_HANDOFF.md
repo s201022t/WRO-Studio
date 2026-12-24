@@ -1,4 +1,10 @@
-# セッション引継ぎ（初期状態）
+# 最新の再開位置
+
+main。git rev-parse --show-toplevel、git status -sb、git ls-remote origin refs/heads/main で照合する。以下の旧記録は時系列の履歴。最新の受入判定は docs/10_ACCEPTANCE_STATUS.md の「統合改修の受入再判定」。
+
+13ab9c9のアプリとZIP 28efa573c204946bを検証済み。続く回帰試験の変更は配布対象外。Windowsで ./python.cmd integrated_probe.py --live --delivery --timing を実行。17.77度の回帰専用案で暫定43点、24.140秒、車体4.8901mm、工具50.1923mm、終了時非接触。次は6480msの描画54.98msをGPU読戻し・Tk転送・スレッド待ちに分けて計測。物体搬送の汎用探索と固定回帰例を混ぜない。./python.cmd course_ui_probe.py と --changed で両部門を再検証する。22の再現資料・動画・別PCは未入手。比較画像は .build/comparison、配布物は dist に限定。
+
+## 初期状態（履歴）
 更新日：2026-12-23 JST
 現在：仕様ZIPを作成。アプリ実装未着手。
 次の1手：T01。作業ツリー・利用可能な既存資産・技術選定を確認して進める。

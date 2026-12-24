@@ -122,3 +122,5 @@ ac64992からMSVC検出を両ProgramFilesで比較。2019実検出、18系併設
 ## 統合改修
 
 f492cfdから機体プレビューに投影影を追加。./python.cmd -m unittest test_ui 7件成功、display_probe.pyで両部門の影を確認し90度20.27/20.93ms。integrated_probe.py --live --delivery --timing は24.155秒、暫定43点、平均124.86 FPS、最長15.847ms、60未満0回（単発）。build_release.py --test は75件中13件資料なしで除外、release_probe.py で28efa573c204946b版再ビルド一致と展開走行10.090秒。次は回帰経路の調整検証。
+
+13ab9c9からWindowsで ./python.cmd integrated_probe.py --delivery --timing と --live 併用を実行。押し込み266mm、再進入17.80/17.81度は再接触で不採用。17.78度は24.133秒・4.9098mm。17.77度を車体余裕で採用、24.140秒、車体4.89012mm、工具50.19227mm、1.29度、暫定43点、接触2回・終了時非接触PASS。工具目標600,85・半径60、車体628,145を維持。平均124.45 FPS、下位5% 110.53、60未満1回で常時達成FAIL。6480msで区間57.11ms、生成間隔7.75ms、待ち1.58ms、描画54.98ms、idle 1.61ms。帯不変で部分描画135×126。全画面再転送ではなく描画区間での遅延。GPUかOS待ちかは未分離。
