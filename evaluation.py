@@ -63,7 +63,9 @@ def evaluate(folder,world,goal,inputs,stop):
                 if commands[0].get('compensated'):
                     commands=[dict(c) for c in commands]
                     commands[0]['trialPath']=[row[1:3] for row in trial.samples[::80]]+[(trial.x,trial.y)]
-                ranks[id(commands)]=(-(score or 0),body_error,mm,seconds)
+                # 同点のSenior工具搬送では5 mm以内を同じ許容範囲として扱う。
+                qualified=world.field.get('profile')=='senior-2026' and body_error<=5
+                ranks[id(commands)]=(-(score or 0),0 if qualified else body_error,mm,seconds,body_error)
                 points='' if score is None else f'暫定 {score} 点・'
                 warning='・指定座標では干渉 '+','.join(info['targetOverlaps']) if info['targetOverlaps'] else ''
                 name=commands[0].get('approach','')

@@ -31,6 +31,7 @@ results=[]
 for view in (False,True):
     s.view.set(view)
     s.reset()
+    s.running=True
     root.update()
     start=last=perf_counter()
     cpu=process_time()
@@ -55,6 +56,7 @@ for view in (False,True):
         frame.append(1/(now-last))
         last=now
     print("p95 ms physics/draw/tk",np.percentile(phases,95,axis=0),"slow %",round(100*np.mean(np.array(frame)<60),2),"worst ms",round(1000/min(frame),2))
+    s.running=False
     digest=sha256(np.asarray(w.samples).tobytes()).hexdigest()
     results.append(digest)
     print('3D' if view else '2D','fps p5/50/95',np.percentile(frame,[5,50,95]),

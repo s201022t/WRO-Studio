@@ -165,7 +165,9 @@ class Season(unittest.TestCase):
         self.assertTrue(all(cmds[0].get('compensated') and any(c['kind']=='tank' and c['value']<0 for c in cmds) for cmds in result[1:]))
         self.assertTrue(any(cmds[0]['value']==520 for cmds in result))
         angled=[cs for cs in result if cs[0].get('approach')]
-        self.assertEqual(len(angled),2)
+        self.assertEqual(len(angled),4)
+        self.assertEqual([c.get('percent',5) for c in angled[0]], [5]*7+[10]*4)
+        self.assertTrue(all('percent' not in c for c in angled[-1]))
         self.assertTrue(all(cs[1]['second']==1500 for cs in angled))
 
     def test_delivery_interference(self):

@@ -39,3 +39,5 @@ from math import hypot
 error=hypot(w.x-targets[-1]['xy_mm'][0],w.y-targets[-1]['xy_mm'][1])
 print('body error',error)
 assert error<5 and w.score()==43
+
+assert w.seq*w.dt<29.369 and assess(w,targets)[0]<52.6657

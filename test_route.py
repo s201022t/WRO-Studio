@@ -65,3 +65,10 @@ class Routes(unittest.TestCase):
         plan=search(c[m['robot']['path']],c[m['field']['path']],m['targets'],Event())
         self.assertEqual([k['kind'] for k in plan],['tank','arm','tank','arm','tank'])
         self.assertEqual(generate(plan).read_bytes().replace(b'\r\n',b'\n'),a[m['source']['path']].replace(b'\r\n',b'\n'))
+
+    def test_release_speed(self):
+        from route import generate
+        release=dict(kind='tank',value=180.3,percent=10)
+        self.assertIn('tank(180.30000000, 10); stop();',generate([release]).read_text())
+        for invalid in (dict(release,percent=15),dict(release,kind='line')):
+            with self.assertRaises(ValueError): generate([invalid])

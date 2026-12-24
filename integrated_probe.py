@@ -16,10 +16,23 @@ if not live:
 else:
     root.geometry('1280x800')
     frames=[]
+    ready={}
+    phases={}
+    patches={}
+    state=s.state
+    def timed_state():
+        pose=state()
+        ready[pose[3]]=perf_counter()
+        return pose
+    s.state=timed_state
     draw=s.draw
     def timed_draw(*args):
+        old=getattr(s.renderer,'band',None)
+        before=perf_counter()
         draw(*args)
         if s.running and s.pose[3]>0:
+            phases[s.pose[3]]=(before,perf_counter())
+            if s.renderer: patches[s.pose[3]]=(old,s.renderer.band,s.renderer.patch)
             root.after_idle(lambda seq=s.pose[3]: frames.append((seq,perf_counter())))
     s.draw=timed_draw
 
@@ -48,7 +61,7 @@ try:
             from evaluation import evaluate
             inputs=[]
             for commands in s.results:
-                if '--timing' in sys.argv and not (commands[0].get('approach') and any(c['kind']=='tank' and c['value']==-105 for c in commands)): continue
+                if '--timing' in sys.argv and not (commands[-1].get('percent')==10 and any(c['kind']=='tank' and c['value']==-105 for c in commands)): continue
                 source=generate(commands).read_bytes()
                 key,checked=snapshot(folder,source)
                 if any(checked[k]!=v for k,v in original.items() if k!='program.h'): raise PermissionError
@@ -72,8 +85,18 @@ try:
         if name=='local-data/delivery':
             if live:
                 import numpy as np
+                assert frames[-1][0]==s.world.seq
+                print("final display to test return ms",1000*(perf_counter()-frames[-1][1]))
                 intervals=np.diff([t for _,t in frames])
-                print('live FPS avg/p5',1/intervals.mean(),1/np.percentile(intervals,95),'slow %',100*np.mean(intervals>1/60),flush=True)
+                # 物理状態の到着間隔は描画と重なる。後3列は当該状態の遅延内訳。
+                print('seq / interval / producer interval / queue / draw / idle (ms)')
+                for i in np.where(intervals>1/60)[0][:15]:
+                    prev=frames[i][0]
+                    seq,end=frames[i+1]
+                    begin,drawn=phases[seq]
+                    print(seq,patches.get(seq),*(round(float(v)*1000,2) for v in
+                        (intervals[i],ready[seq]-ready[prev],begin-ready[seq],drawn-begin,end-drawn)))
+                print('live FPS avg/p5',1/intervals.mean(),1/np.percentile(intervals,95),'slow %',100*np.mean(intervals>1/60),'worst ms',intervals.max()*1000,'slow frames',sum(intervals>1/60),flush=True)
             from math import hypot
             assert hypot(s.world.x-628,s.world.y-145)<5
         run,assets,_=read_package(BytesIO(s.record),'run')
@@ -84,5 +107,6 @@ try:
                 report=json.loads(assets['conditions.json'])['delivery']
                 print(report,flush=True)
                 assert report['chassisError_mm']<5
+                assert report['objectError_mm']<52.6657 and s.world.seq<29369
             assert scores['total']==(43 if name.endswith('delivery') else 28)
 finally: root.destroy()

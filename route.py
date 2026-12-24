@@ -61,13 +61,18 @@ def angled_release(robot,field,targets):
     entry=200
     stroke=round((x-first['xy_mm'][0])/10)*10-entry
     if not 260<=stroke<=280: return
-    for retreat in (105,106):
+    # 押しと最初の30 mm後退は低速のまま。離脱旋回以降だけ速度を変える。
+    reentry=round(x-last['xy_mm'][0]-227)
+    for trim,retreat,turn,extension,speed in (
+            (3,105,17.8,.3,10),(3,106,17.6,1.5,10),
+            (0,105,18,0,5),(0,106,18,0,5)):
+        percent=5
         px,py,yaw=x,y,a
         cmds=[]
         for kind,value,extra in [('arm',3,(1000,.8)),('arm',3,(1500,.06)),
                 ('spin',-8.5,None),('tank',entry,None),('spin',8.5,None),
-                ('tank',stroke,None),('tank',-30,None),('spin',-19,None),
-                ('tank',-retreat,None),('spin',18,None),('tank',round(x-last['xy_mm'][0]-227),None)]:
+                ('tank',stroke-trim,None),('tank',-30,None),('spin',-19,None),
+                ('tank',-retreat,None),('spin',turn,None),('tank',reentry+extension,None)]:
             if kind=='arm':
                 pulse,seconds=extra
             else:
@@ -78,11 +83,13 @@ def angled_release(robot,field,targets):
                     length=abs(value)
                     px+=value*cos(yaw)
                     py+=value*sin(yaw)
-                seconds=max(.2,1.875*length/60,sqrt(5.774*length/2500),(60*length/30000)**(1/3))+.07
+                if kind=='spin' and value==-19: percent=speed
+                seconds=max(.2,1.875*length/(12*percent),sqrt(5.774*length/2500),(60*length/30000)**(1/3))+.07
             cmd=dict(kind=kind,value=value,seconds=seconds,x=px,y=py)
             if kind=='arm': cmd['second']=pulse
+            if percent!=5: cmd['percent']=percent
             cmds.append(cmd)
-        cmds[0].update(compensated=True,approach='斜め後退・再進入')
+        cmds[0].update(compensated=True,approach='短縮・再進入' if trim else '斜め後退・再進入')
         yield cmds
 
 
@@ -154,7 +161,10 @@ def generate(commands):
             continue
         if c['kind'] not in ('spin','tank','line'):
             raise ValueError('未確認の制御命令')
-        lines.append("        %s(%.8f, 5); stop();" % (c['kind'],c['value']))
+        percent=c.get('percent',5)
+        if percent!=5 and (percent!=10 or c['kind']=='line'):
+            raise ValueError('未確認の速度指令')
+        lines.append("        %s(%.8f, %d); stop();" % (c['kind'],c['value'],percent))
     lines.extend(['    }','};',''])
     path = ROOT/'generated'/uuid4().hex/'program.h'
     path.parent.mkdir(parents=True)

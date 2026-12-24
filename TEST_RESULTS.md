@@ -62,3 +62,15 @@ Windows Intel UHD Graphics、./python.cmd visible_benchmark.py --senior、各60�
 ## 2026-12-24　画面更新と配布確認
 
 ./python.cmd integrated_probe.py --live 高分解能時計で4例成功（fork、工具43点、Senior 28点、Junior）。1280×800、工具搬送のTkアイドル到達間隔で平均89.27 FPS、p5 38.70、60未満19.06%。タイマーとイベント処理調整後 ./python.cmd integrated_probe.py --live --delivery --timing で105 mm案を再生成・実行、29.369秒、43点、3.9797 mm、平均97.81 FPS、p5 85.57、60未満0.44%。最終 ./python.cmd -m unittest 58件成功。./python.cmd build_release.py --test は48件成功、ローカル資料等に依存する10件スキップ。./python.cmd release_probe.py dist/WRO-Studio-41586657c64a1904.zip は同じPCの別フォルダー、既存依存でfork走行10.090秒、車体差0.19 mm。別PC未検証。
+
+## Senior 搬送短縮
+
+Windows、MuJoCo 3.8.1、WRO2027 d43dae1、./python.cmd mission_probe.py で全88物体、9候補。再生成後24.155秒、暫定43点、車体 (631.943,147.942) mm、差4.91935 mm、角度差1.7004°。工具 (556.869,58.719) mm、差50.50739 mm、接触2回、s26_34のみ、終了時離脱。予測23.062秒。106 mm後退案24.254秒・50.577 mm・車体4.63 mm。./python.cmd -m unittest test_ui test_season 17件成功。
+
+./python.cmd integrated_probe.py --live --delivery --timing（短縮105 mm案、1280×800）。10 ms更新で平均98.14 FPS、60未満0.50%。8 ms更新で平均121.80、最大448.72 ms。最終姿勢を先に送って最大100.15 ms、走行前のGC追加後は平均124.64、p5 108.73、60未満9回（0.299%）、最大21.06 ms。最終姿勢の表示から試験復帰まで492.87 ms（記録作成と試験側待機を含む）。24.155秒・43点・車体4.919 mmを維持。Tkの更新間隔でありパネル表示周期は未測定。
+./python.cmd visible_benchmark.py --senior --short Intel UHD Graphics 各10秒、2D/3D平均177.04/178.27 FPS、60未満0.17/0%、最大21.97/16.18 ms。物理ログ69697da32494一致。旧60秒試験と区別。
+./python.cmd -m unittest 59件、tools/validate_examples.py 5件、node --test legacy/diffdrive-cad/tests/v7.test.mjs 14件成功。./python.cmd build_release.py --test 49件成功・10件スキップ。./python.cmd release_probe.py dist/WRO-Studio-b64e1b69db1dc139.zip 同一PCの別フォルダーでfork 10.090秒、車体差0.19 mm。
+
+## 9区間の再現と切り分け
+
+./python.cmd integrated_probe.py --live --delivery --timing。旧短縮経路の3552、4064、4664、5304、8160、12416、13784、13816、13848 msで幅1047画素、帯高375〜380画素を毎回全転送。高さ±1画素、描画14 ms超。上下16画素余白導入後は該当区間0回、別の2736 msで状態到着間隔21.45 ms、描画5.96 ms、更新間隔23.94 msの1回。平均124.89 FPS、60未満0.033%。./python.cmd -m unittest test_ui 5件成功。

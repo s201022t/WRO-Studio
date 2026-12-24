@@ -801,19 +801,26 @@ class Studio:
         self.stop.clear()
         self.running = True
         self.status.set('ビルド中')
+        # 候補比較で作った循環参照を走行中にまとめて回収しない。
+        import gc
+        gc.collect()
         cal_id = self.cal['id'] if self.correct.get() else None
         threading.Thread(target=self.worker,args=(digest,program,cal_id,external)).start()
 
     def worker(self,digest,program,cal_id=None,external=False):
+        final_pose=None
         try:
             with launch(self.folder,digest,self.stop,True,program) as p, playback_timer():
                 start = time.perf_counter()
+                frame_ms=8
                 while not self.world.tick(p):
                     # 物理は1 ms刻みを維持し、描画には最新の完了状態を渡す。
-                    if self.world.seq%10==0:
+                    if self.world.seq%frame_ms==0:
                         self.events.put((self.state(),None))
                         delay=start+self.world.seq*.001-time.perf_counter()
-                        if delay>0: time.sleep(min(.010,delay))
+                        if delay>0: time.sleep(min(.001*frame_ms,delay))
+                final_pose=self.state()
+                self.events.put((final_pose,'recording'))
                 if p.wait(timeout=1): raise RuntimeError('異常終了')
             result = '完了'
             if program and not external and self.m['targets']:
@@ -836,7 +843,7 @@ class Studio:
                 if score is not None: result+=f'  暫定 {score:g} 点'
             except Exception as e:
                 result += ' 記録失敗 '+str(e)
-        self.events.put((self.state(),result))
+        self.events.put((final_pose or self.state(),result))
 
     def close(self):
         if self.running:
@@ -886,11 +893,15 @@ class Studio:
                 self.status.set(f'経路探索 {self.search_seconds:.3f} 秒')
                 self.draw()
                 continue
-            self.pose = pose
-            self.trail.append(self.pose[:2])
-            if msg is None and not self.events.empty():
-                continue
-            self.draw()
+            if pose is not self.pose:
+                self.pose = pose
+                self.trail.append(self.pose[:2])
+                if msg is None and not self.events.empty():
+                    continue
+                self.draw()
+            if msg=='recording':
+                self.status.set(f'{self.pose[3]/1000:.3f} 秒  走行記録を作成中')
+                break
             self.status.set(f'{self.pose[3]/1000:.3f} 秒  '+(msg or '走行中')[:80])
             if msg is None: break
             if msg:
@@ -904,7 +915,10 @@ class Studio:
 
     def draw(self,*_):
         canvas = self.canvas
-        canvas.delete('all')
+        reuse=False
+        if not self.renderer:
+            canvas.delete('all')
+            self.overlay_key=None
         width,height = canvas.winfo_width(),canvas.winfo_height()
         w,h = self.world.field['size_mm']
         tilted = self.view.get()
@@ -943,7 +957,15 @@ class Studio:
                 else:
                     patch=ImageTk.PhotoImage(frame)
                     self.root.tk.call(str(self.texture),'copy',str(patch),'-to',left,offset-top)
-            canvas.create_image(0,top,image=self.texture,anchor='nw')
+            # 走行中の経路・目標は固定。カメラや候補が変われば作り直す。
+            key=(str(self.texture),top,v.tobytes(),id(self.commands)) if self.running else None
+            reuse=key is not None and key==getattr(self,'overlay_key',None)
+            self.overlay_key=key
+            if reuse:
+                canvas.delete('moving')
+            else:
+                canvas.delete('all')
+                canvas.create_image(0,top,image=self.texture,anchor='nw')
         else:
             self.project_point=point
             canvas.create_rectangle(*point(0,0),*point(w,h),fill='white',outline='#778899')
@@ -962,22 +984,23 @@ class Studio:
                 self.cached = mw,mh
             canvas.create_image(cx,cy,image=self.texture)
         self.project_point=point
-        for rule in self.world.field['scoreRules']:
-            x1,y1,x2,y2=rule['zone_mm']
-            canvas.create_rectangle(*point(x1,y1),*point(x2,y2),outline='#45945a',dash=(5,3))
-        if self.commands and self.commands[0].get('trialPath'):
-            canvas.create_line([point(*xy) for xy in self.commands[0]['trialPath']],fill='#315b96',dash=(6,4),width=2)
-        elif self.commands and not self.commands[0].get('approach'):
-            points = [point(*self.world.field['startPose'][:2])]+[point(*xy) for c in self.commands for xy in c.get('samples',[(c['x'],c['y'])])]
-            canvas.create_line(points,fill='#315b96',dash=(6,4),width=2)
-        for i,t in enumerate(self.m['targets']):
-            if 'delivery' in t:
-                d=t['delivery']
-                canvas.create_text(*point(*d['xy']),text='搬送先 '+d['id'],fill='#a33917')
-            canvas.create_text(*point(*t['xy_mm']),text='◎ '+str(i+1)+{'straight':' 前','reverse':' 後','line':' 線'}.get(t['mode'],'')+(' 押 '+t['pushId'] if t.get('pushId') else '')+(f" 腕{t['arm'][0]}" if 'arm' in t else ''),fill='#095b56')
+        if not reuse:
+            for rule in self.world.field['scoreRules']:
+                x1,y1,x2,y2=rule['zone_mm']
+                canvas.create_rectangle(*point(x1,y1),*point(x2,y2),outline='#45945a',dash=(5,3))
+            if self.commands and self.commands[0].get('trialPath'):
+                canvas.create_line([point(*xy) for xy in self.commands[0]['trialPath']],fill='#315b96',dash=(6,4),width=2)
+            elif self.commands and not self.commands[0].get('approach'):
+                points = [point(*self.world.field['startPose'][:2])]+[point(*xy) for c in self.commands for xy in c.get('samples',[(c['x'],c['y'])])]
+                canvas.create_line(points,fill='#315b96',dash=(6,4),width=2)
+            for i,t in enumerate(self.m['targets']):
+                if 'delivery' in t:
+                    d=t['delivery']
+                    canvas.create_text(*point(*d['xy']),text='搬送先 '+d['id'],fill='#a33917')
+                canvas.create_text(*point(*t['xy_mm']),text='◎ '+str(i+1)+{'straight':' 前','reverse':' 後','line':' 線'}.get(t['mode'],'')+(' 押 '+t['pushId'] if t.get('pushId') else '')+(f" 腕{t['arm'][0]}" if 'arm' in t else ''),fill='#095b56')
         if len(self.trail)>1:
             step=max(1,len(self.trail)//300)
-            canvas.create_line([point(*v) for v in self.trail[:-1:step]]+[point(*self.trail[-1])],fill='#108e87',width=2)
+            canvas.create_line([point(*v) for v in self.trail[:-1:step]]+[point(*self.trail[-1])],fill='#108e87',width=2,tags='moving')
         x,y,yaw,_,_,shapes = self.pose
         faces = []
         for name,center,rotation,size in ([] if self.renderer else shapes):
@@ -1011,9 +1034,9 @@ class Studio:
         for sensor in self.world.sensors:
             u,v = sensor['pose'][:2]
             px,py = point(x+u*cos(yaw)-v*sin(yaw),y+u*sin(yaw)+v*cos(yaw),5)
-            canvas.create_oval(px-2,py-2,px+2,py+2,fill='#f9db83',outline='')
+            canvas.create_oval(px-2,py-2,px+2,py+2,fill='#f9db83',outline='',tags='moving')
         canvas.create_line(*point(x,y,60),*point(x+80*cos(yaw),y+80*sin(yaw),60),
-                           arrow='last',width=3,fill='white')
+                           arrow='last',width=3,fill='white',tags='moving')
 
 
 if __name__ == '__main__':

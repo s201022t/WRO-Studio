@@ -128,10 +128,19 @@ class Renderer:
         first=max(0,int((1-high)*height/2)-2)
         last=min(height,int((1-low)*height/2)+3)
         if first>=last: first,last=0,height
+        # 1画素の変動で全幅を転送しない。視点固定中は余白込みの帯を
+        # 保持し、はみ出す側だけ拡張する。カメラ・サイズ変更時は再計算。
+        view=(pixels,m.tobytes(),names)
+        if self.previous is not None and self.previous[0][:3]==view:
+            top,rows=self.band
+            first=top if top<=first else max(0,first-16)
+            last=top+rows if last<=top+rows else min(height,last+16)
+        else:
+            first,last=max(0,first-16),min(height,last+16)
         self.band=(first,last-first)
         # 前回と今回の外接球の投影を両方含む部分を再描画する。
         # 奥に隠れていた物体も同じ深度テストで描き直す。
-        key=(pixels,m.tobytes(),names,self.band)
+        key=(*view,self.band)
         rect=(0,first,width,last-first)
         visible=None
         if shapes:

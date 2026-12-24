@@ -44,3 +44,9 @@ mainで差分維持、試験プロセス終了。旧配布物より dist/WRO-Stu
 ## 2026-12-24　画面更新と配布確認
 
 main、最新 dist/WRO-Studio-41586657c64a1904.zip。工具43点、車体差3.98 mm。実行中平均97.81 FPS、常時60未達。全試験終了。再開は ./python.cmd integrated_probe.py --live --delivery --timing で下位フレームの計測、./python.cmd visible_benchmark.py --senior は単独で実行。実機・別PC・公開に関する制限は受入表参照。
+
+短縮案を実装。./python.cmd mission_probe.py 合格。次に integrated_probe.py --live --delivery --timing と配布物を確認。
+
+main、最新 dist/WRO-Studio-b64e1b69db1dc139.zip。短縮案24.155秒、43点、工具50.507 mm、車体4.919 mm。試験終了。./python.cmd mission_probe.py で9案を再比較。./python.cmd integrated_probe.py --live --delivery --timing は短縮105 mm案のみ。次は60 FPSを下回った9区間の再計測と別PCでの確認。実機未検証。
+
+viewport.py の帯高変化対策、test_ui、integrated_probe.py の区間別計測を実装。工具の新経路を探索中。

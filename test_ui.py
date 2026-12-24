@@ -48,11 +48,14 @@ class Window(unittest.TestCase):
         if not s.renderer: self.skipTest('OpenGL非対応')
         s.canvas.winfo_width=lambda:800
         s.canvas.winfo_height=lambda:650
+        s.running=True
         for tilt,pan in [(0,(0,0)),(.7,(0,80)),(.4,(0,-180))]:
             s.view.set(bool(tilt))
             s.tilt=tilt
             s.pan=pan
             s.draw()
+            background=s.canvas.find_all()[0]
+            count=len(s.canvas.find_all())
             top,rows=s.renderer.band
             full=s.renderer.fbo.read(components=4,alignment=1)
             import numpy as np
@@ -64,11 +67,38 @@ class Window(unittest.TestCase):
             for _ in range(150): s.world.step(.12,.15)
             s.pose=s.state()
             s.draw()
+            self.assertEqual(s.canvas.find_all()[0],background)
+            self.assertEqual(len(s.canvas.find_all()),count)
             self.assertLess(s.renderer.patch[2],800)
             partial=np.asarray(ImageTk.getimage(s.texture))
             s.renderer.previous=None
             s.draw()
             np.testing.assert_array_equal(partial,np.asarray(ImageTk.getimage(s.texture)))
+
+    def test_band_margin(self):
+        import numpy as np
+        from viewport import matrix
+        root=tk.Tk()
+        root.withdraw()
+        self.addCleanup(root.destroy)
+        renderer=Studio(root,restore=False).renderer
+        if not renderer: self.skipTest('OpenGL非対応')
+        size=(800,650)
+        field=(1000,300)
+        camera,scale=matrix(*field,*size,1,(0,0),0,0)
+        def render(offset):
+            part=('item_probe',np.array([500,-40-offset/scale,10]),np.eye(3),np.ones(3)*10)
+            renderer.render(size,field,camera,[part])
+            return renderer.band
+        initial=render(0)
+        for offset in (1,2,1,5,0):
+            self.assertEqual(render(offset),initial)
+            self.assertLess(renderer.patch[2],size[0])
+        self.assertGreater(render(24)[1],initial[1])
+        partial=renderer.fbo.read(components=4)
+        renderer.previous=None
+        render(24)
+        self.assertEqual(partial,renderer.fbo.read(components=4))
 
     @unittest.skipUnless(__import__('sys').platform=='win32','Windows専用')
     def test_timer_cleanup(self):
