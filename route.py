@@ -146,7 +146,7 @@ def candidates(robot,field,targets,stop,sample=None):
     return original+list(push_trials(robot,field,targets,stop,sample,original[0]))
 
 
-def generate(commands):
+def cpp(commands):
     lines = ['#pragma once','#include "motion.h"','struct MyProgram : ml::Program {',
              '    void runMyProgram() {']
     for c in commands:
@@ -166,7 +166,12 @@ def generate(commands):
             raise ValueError('未確認の速度指令')
         lines.append("        %s(%.8f, %d); stop();" % (c['kind'],c['value'],percent))
     lines.extend(['    }','};',''])
+    return '\n'.join(lines)
+
+
+def generate(commands):
+    source=cpp(commands)
     path = ROOT/'generated'/uuid4().hex/'program.h'
     path.parent.mkdir(parents=True)
-    path.write_text('\n'.join(lines),encoding='utf8')
+    path.write_text(source,encoding='utf8')
     return path

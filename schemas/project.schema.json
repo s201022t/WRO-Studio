@@ -150,6 +150,13 @@
         "3d"
       ]
     },
+    "fixedPoints": {
+      "type":"array","maxItems":5000,
+      "items":{"type":"object","additionalProperties":false,
+        "properties":{"id":{"type":"string","minLength":1},"name":{"type":"string","minLength":1,"maxLength":100},
+        "source":{"enum":["manual","line","slot"]},"x":{"type":"number"},"y":{"type":"number"},"hidden":{"type":"boolean"}},
+        "required":["id","name","source","x","y"]}
+    },
     "targets": {
       "type": "array",
       "items": {
@@ -159,6 +166,7 @@
             "type": "string",
             "minLength": 1
           },
+          "pointId":{"type":"string","minLength":1},
           "xy_mm": {
             "type": "array",
             "items": {

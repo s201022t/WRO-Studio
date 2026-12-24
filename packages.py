@@ -103,6 +103,9 @@ def read_package(source, expected=None, depth=0, budget=None):
                 child = children[ref['path']]
                 if child['kind'] != key or any(child[k] != ref[k] for k in ('id','revision')):
                     raise ValueError("参照先が一致しません")
+        if m.get('fixedPoints') or any('pointId' in t for t in m['targets']):
+            from dots import validate
+            validate(m.get('fixedPoints',[]),children[m['field']['path']],m['targets'])
         movable={o['id'] for o in children[m['field']['path']]['objects'] if o['dynamic']}
         if any(t.get('pushId') and (t['pushId'] not in movable or t['mode']!='straight') for t in m['targets']):
             raise ValueError('押し搬送には可動物体と前進指定が必要です')

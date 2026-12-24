@@ -1,4 +1,5 @@
 import environment
+import dots
 from contextlib import contextmanager
 import base64
 from evaluation import evaluate,assess
@@ -125,12 +126,17 @@ class Studio:
         button(sim,'採点の内訳',self.show_score)
         ttk.Checkbutton(routebar,text='クリックで目標追加',variable=self.edit).pack(anchor='w')
         ttk.Label(routebar,text='右クリックで点を編集',foreground='#587384').pack(anchor='w',pady=5)
+        self.place_dot=False
+        self.drag_target=None
+        button(routebar,'固定ドット一覧',lambda:dots.manager(self))
+        button(routebar,'固定ドットを置く',self.place_marker)
         button(routebar,'最後の点を削除',self.remove)
         button(routebar,'経路検索',self.search_route,True)
         self.choice=ttk.Combobox(routebar,width=17,state='readonly')
         self.choice.pack(fill='x',pady=(12,3))
         self.choice.bind('<<ComboboxSelected>>',self.select_candidate)
         ttk.Label(routebar,textvariable=self.estimate,wraplength=165).pack(anchor='w',pady=4)
+        button(routebar,'動作と生成コード',self.preview_route)
         button(routebar,'候補の走行比較',self.compare_routes)
         button(routebar,'生成して実行',self.generated_run,True)
         button(robot,'機体を開く',lambda:self.import_file('robot','wrobot'))
@@ -181,6 +187,8 @@ class Studio:
         root.bind('<Control-s>',lambda e:self.save())
         root.bind('<Home>',lambda e:self.home())
         self.canvas.bind('<Button-1>',self.add)
+        self.canvas.bind('<B1-Motion>',self.move_target)
+        self.canvas.bind('<ButtonRelease-1>',lambda e:setattr(self,'drag_target',None))
         self.canvas.bind('<Configure>',self.draw)
         root.protocol('WM_DELETE_WINDOW',self.close)
         root.after(20,self.poll)
@@ -189,7 +197,10 @@ class Studio:
         for panel in self.panels.values(): panel.pack_forget()
         self.panels[self.mode.get()].pack()
         self.options.yview_moveto(0)
+        self.place_dot=False
+        self.drag_target=None
         if self.mode.get()!='経路': self.edit.set(False)
+        if hasattr(self,'world'): self.draw()
 
     def load(self,path):
         m,a,children = read_package(path,'project')
@@ -214,6 +225,7 @@ class Studio:
                 if m['targets'] and not messagebox.askokcancel('経路点の初期化','別のフィールドに切り替えるため、現在の経路点を外します。'):
                     return
                 m['targets']=[]
+                m.pop('fixedPoints',None)
                 m['seed']=read_package(BytesIO(a[m['field']['path']]))[0]['shuffle']['seed']
             if key=='robot' and any('arm' in t for t in m['targets']):
                 if not messagebox.askokcancel('機体の変更','別の機体で誤った指令を出さないよう、経路点のアーム指定を外します。'):
@@ -708,12 +720,31 @@ class Studio:
         menu.add_command(label='車体の位置で判定',command=lambda:(target.pop('delivery',None),self.invalidate(),self.draw()))
         menu.add_command(label='向きの指定',command=heading)
         menu.add_command(label='向きを自由にする',command=lambda:(target.update(yaw_rad=None),self.invalidate(),self.draw()))
+        def reorder(delta):
+            targets=self.m['targets']
+            index=targets.index(target)
+            if 0<=index+delta<len(targets):
+                targets.insert(index+delta,targets.pop(index))
+                self.invalidate()
+                self.draw()
+        menu.add_command(label='一つ前へ',command=lambda:reorder(-1))
+        menu.add_command(label='一つ後ろへ',command=lambda:reorder(1))
+        menu.add_command(label='固定ドットとして登録',command=lambda:dots.marker(self,*target['xy_mm']))
         menu.add_command(label='この点を削除',command=lambda:(self.m['targets'].remove(target),self.invalidate(),self.draw()))
         menu.tk_popup(event.x_root,event.y_root)
 
-    def add(self,event):
-        if not self.edit.get() or self.running: return
-        from uuid import uuid4
+    def preview_route(self):
+        if not self.commands: return self.status.set('経路検索後に候補を選択してください')
+        from route import cpp
+        report=self.ranked[self.choice.current()][4] if self.ranked else self.estimate.get()
+        self.show_text('候補の動作と生成コード（読み取り専用）',report+'\n\n'+cpp(self.commands))
+
+    def place_marker(self):
+        self.place_dot=True
+        self.edit.set(True)
+        self.status.set('固定ドットを置く場所をクリック')
+
+    def coordinate(self,event):
         w,h = self.world.field['size_mm']
         x = w/2+(event.x-self.canvas.winfo_width()/2-self.pan[0])/self.scale
         y = h/2-(event.y-self.canvas.winfo_height()/2-self.pan[1])/self.scale/(.72 if self.view.get() else 1)
@@ -722,9 +753,29 @@ class Studio:
             pixel=[event.x*2/self.canvas.winfo_width()-1,1-event.y*2/self.canvas.winfo_height()]
             x,y=map(float,np.linalg.solve(v[:2,:2],pixel-v[:2,3]))
         if 0<=x<=w and 0<=y<=h:
-            self.m['targets'].append(dict(id='g'+uuid4().hex,xy_mm=[x,y],yaw_rad=None,mode='auto',stop=True))
-            self.invalidate()
-            self.draw()
+            return [x,y]
+
+    def add(self,event):
+        if not self.edit.get() or self.running: return
+        xy=self.coordinate(event)
+        if not xy: return
+        if self.place_dot:
+            self.place_dot=False
+            return dots.marker(self,*xy)
+        self.drag_target=dots.nearest(self,event.x,event.y,self.m['targets'],lambda t:t['xy_mm'])
+        if self.drag_target is None: dots.target_at(self,*xy,dots.snap(self,event))
+
+    def move_target(self,event):
+        if self.drag_target is None or not self.edit.get() or self.running: return
+        xy=self.coordinate(event)
+        if not xy: return
+        p=dots.snap(self,event)
+        t=self.drag_target
+        t.pop('pointId',None)
+        t['xy_mm']=xy
+        if p: t.update(pointId=p['id'],xy_mm=[p['x'],p['y']])
+        self.invalidate()
+        self.draw()
 
     def remove(self):
         if not self.running and self.m['targets']:
@@ -1029,11 +1080,25 @@ class Studio:
             elif self.commands and not self.commands[0].get('approach'):
                 points = [point(*self.world.field['startPose'][:2])]+[point(*xy) for c in self.commands for xy in c.get('samples',[(c['x'],c['y'])])]
                 canvas.create_line(points,fill='#315b96',dash=(6,4),width=2)
+            if self.mode.get()=='経路':
+                for dot in self.m.get('fixedPoints',[]):
+                    if dot.get('hidden'): continue
+                    u,vv=point(dot['x'],dot['y'])
+                    canvas.create_oval(u-4,vv-4,u+4,vv+4,fill='#8756bd' if dot['source']=='manual' else '#e4bc31',outline='white')
+            labels=[]
             for i,t in enumerate(self.m['targets']):
                 if 'delivery' in t:
                     d=t['delivery']
                     canvas.create_text(*point(*d['xy']),text='搬送先 '+d['id'],fill='#a33917')
-                canvas.create_text(*point(*t['xy_mm']),text='◎ '+str(i+1)+{'straight':' 前','reverse':' 後','line':' 線'}.get(t['mode'],'')+(' 押 '+t['pushId'] if t.get('pushId') else '')+(f" 腕{t['arm'][0]}" if 'arm' in t else ''),fill='#095b56')
+                u,vv=point(*t['xy_mm'])
+                canvas.create_oval(u-4,vv-4,u+4,vv+4,fill='#095b56',outline='white')
+                lx=max(8,min(u+8,width-100))
+                ly=max(12,min(vv-12,height-12))
+                while any(abs(lx-x)<100 and abs(ly-y)<19 for x,y in labels):
+                    ly+=20
+                    if ly>height-10: ly=10; lx+=101
+                labels.append((lx,ly))
+                canvas.create_text(lx,ly,anchor='w',text=str(i+1)+{'straight':' 前','reverse':' 後','line':' 線'}.get(t['mode'],'')+(' 押 '+t['pushId'] if t.get('pushId') else '')+(f" 腕{t['arm'][0]}" if 'arm' in t else ''),fill='#095b56')
         if len(self.trail)>1:
             step=max(1,len(self.trail)//300)
             canvas.create_line([point(*v) for v in self.trail[:-1:step]]+[point(*self.trail[-1])],fill='#108e87',width=2,tags='moving')

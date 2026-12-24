@@ -82,3 +82,7 @@ Windows、MuJoCo 3.8.1、WRO2027 d43dae1、./python.cmd mission_probe.py で全8
 ## 統合改修
 
 99d4173からの変更。Windows、MSVC 2019 16.8、MOTION d43dae1。./python.cmd course_ui_probe.py で表示中のフィールド選択・経路タブ・クリック2点・検索・生成実行・リセット。Senior 88物体 8.957秒、Junior 27物体 5.594秒、いずれも5 mm以内・接触0。合成フォーク10.090秒で解放。異常22未再現、当該制御ソースとログが必要。./python.cmd -m unittest test_diagnostics test_job test_world test_ui 24件成功。22の注入は診断表示のみ。MSVC 2026実機未検証。次は固定ドットと経路編集。
+
+## 統合改修
+
+0928160から固定ドットを任意のproject v1拡張として保存。V7の左下原点を維持。./python.cmd -m unittest test_route test_ui と test_dots は計16件成功。./python.cmd course_ui_probe.py は固定点に吸着後2点走行、Senior 8.677秒、Junior 5.022秒で5 mm以内、合成フォーク10.090秒で解放。次は汎用搬送探索と機体表示。

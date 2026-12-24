@@ -35,12 +35,14 @@ def check(name,points):
     if points:
         while s.m['targets']: click('最後の点を削除')
         if not s.edit.get(): click('クリックで目標追加')
+        from dots import apply_points
+        apply_points(s,[dict(id='via',name='経由',source='manual',x=points[0][0],y=points[0][1])])
         for xy in points:
             x,y=s.project_point(*xy)
             s.canvas.event_generate('<Button-1>',x=round(x),y=round(y))
             s.canvas.event_generate('<ButtonRelease-1>',x=round(x),y=round(y))
             root.update()
-        assert len(s.m['targets'])==2
+        assert len(s.m['targets'])==2 and s.m['targets'][0]['pointId']=='via'
     click('経路検索')
     wait()
     assert s.commands and s.choice.current()==0,s.status.get()
