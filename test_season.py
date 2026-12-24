@@ -58,6 +58,40 @@ class Season(unittest.TestCase):
         self.assertLess(mat.getpixel((500,600)),45)
         self.assertGreater(mat.getpixel((460,600)),200)
 
+    def test_mat_adc(self):
+        mat=Image.open(BytesIO(self.assets[self.f['mat']])).convert('L')
+        w=World(self.r,self.f,lambda x,y:mat.getpixel((int(x),1142-int(y)))/255)
+        x,y=w.sensors[0]['pose'][:2]
+        w.y=542-y
+        w.x=500-x
+        self.assertLess(w.adc()[0],1024)
+        w.x=460-x
+        self.assertGreater(w.adc()[0],3072)
+
+    def test_single_obstacle(self):
+        junior=read_package(DATA/'junior.wfield')[0]
+        for role in ('tile','cement','masonry','rectangular','bowl','junior'):
+            with self.subTest(role=role):
+                f=deepcopy(junior if role=='junior' else self.f)
+                obj=next(o for o in f['objects'] if o['role']==role)
+                f['objects']=[obj]
+                f['startPose']=[400,400,0,0,0,0]
+                obj['pose'][:2]=[600,400]
+                w=World(self.r,f,lambda x,y:1)
+                w.step(0,0)
+                self.assertFalse(w.touching)
+                for _ in range(1200):
+                    w.step(.6,.6)
+                    if w.touched: break
+                if role=='cement':
+                    # 高さ9.6mmの部品は車体中央下を通過。左車輪で接触する。
+                    self.assertGreater(w.x,650)
+                    self.assertFalse(w.touched)
+                    obj['pose'][1]+=self.r['wheels'][0]['pose'][1]
+                    w=World(self.r,f,lambda x,y:1)
+                    for _ in range(1200): w.step(.6,.6)
+                self.assertIn(obj['id'],w.touched)
+
     def test_random(self):
         for seed in range(12):
             field=layout(self.r,self.f,seed)

@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parent
 def compiler():
     tool=which('vcvars64.bat')
     if tool: return Path(tool)
+    candidates=[]
     for key in ('ProgramFiles(x86)','ProgramFiles'):
         if not os.getenv(key): continue
         parent=Path(os.environ[key])/'Microsoft Visual Studio'
@@ -22,9 +23,14 @@ def compiler():
             except (OSError,subprocess.TimeoutExpired): location=''
             else: location=result.stdout.decode('utf-8-sig','replace').strip() if result.returncode==0 else ''
             vc=Path(location)/'VC/Auxiliary/Build/vcvars64.bat'
-            if location and vc.is_file(): return vc
-        for vc in sorted(parent.glob('*/*/VC/Auxiliary/Build/vcvars64.bat'),reverse=True): return vc
-    return None
+            if location and vc.is_absolute() and vc.is_file(): return vc
+        for vc in parent.glob('*/*/VC/Auxiliary/Build/vcvars64.bat'):
+            if vc.is_file(): candidates.append(vc)
+    def version(vc):
+        name=vc.parents[4].name
+        # 混在する年号とメジャー番号を同じ順序にする
+        return {'2017':15,'2019':16,'2022':17,'2026':18}.get(name,int(name) if name.isdecimal() else 0)
+    return max(candidates,key=version,default=None)
 
 
 def node():
