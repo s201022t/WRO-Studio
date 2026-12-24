@@ -161,6 +161,8 @@ class Studio:
         ttk.Label(field,text='ドラッグで移動・右クリックで回転').pack(anchor='w')
         button(robot,'機体を開く',lambda:self.import_file('robot','wrobot'))
         button(robot,'車体CADを取り込む',self.cad)
+        self.collision_view=tk.BooleanVar()
+        ttk.Checkbutton(robot,text='衝突形状を表示',variable=self.collision_view,command=self.draw).pack(anchor='w')
         button(robot,'機体寸法',self.dimensions)
         button(robot,'構成・測定条件',self.robot_info)
         button(robot,'機体を書き出す',lambda:self.export_file('robot','wrobot'))
@@ -271,6 +273,7 @@ class Studio:
         files.extend(sorted((ROOT/'local-data').glob('*'+ext)))
         files.append(ROOT/'examples/fork.wproject')
         labels=[('合成デモ' if p.stem=='demo' else 'フォーク搬送' if p.stem=='fork' else
+                 'BLB 2026 原寸CAD' if p.stem=='season-original-mm' else
                  'Blaze Logic Berry 2026' if p.stem=='season' else
                  p.stem.title()+' 2026' if p.stem in ('senior','junior') else p.stem) for p in files]
         picker=ttk.Combobox(parent,values=labels,state='readonly',width=20)
@@ -337,6 +340,7 @@ class Studio:
     def robot_info(self):
         data=dict(self.world.robot)
         data['CAD寸法の根拠']=self.fit
+        data['部品別の外寸と中心差_mm']=self.bounds_report
         data['補正']=self.cal
         self.show_text('機体構成・単位と出典',json.dumps(data,ensure_ascii=False,indent=2))
 
@@ -594,6 +598,24 @@ class Studio:
                 import trimesh
                 d,_,hmm=shape['size_mm']
                 visuals[name]=trimesh.creation.cylinder(radius=d/2,height=hmm,sections=16).triangles
+        from cad import compare_bounds
+        report={}
+        aliases={}
+        for part in r['parts']:
+            name=names[part['id']]
+            if name not in visuals: continue
+            shape=part['shape']
+            kind=shape['kind']
+            if kind=='box':
+                aliases[name]='collision_'+name
+            elif kind=='cylinder':
+                aliases[name]='wheel_collision_'+name
+            else:
+                import trimesh
+                alias='collision_'+name
+                visuals[alias]=trimesh.convex.convex_hull(meshes[name].reshape(-1,3)).triangles
+                aliases[name]=alias
+            report[part['id']]=compare_bounds(visuals[name],shape)
         world = World(r,f,sample,meshes)
         if f.get('profile')=='senior-2026' and 'frame.stl' in assets:
             visuals['official_frame']=load_mesh(assets['frame.stl'],'stl')
@@ -603,6 +625,7 @@ class Studio:
         world.seed=m['seed']
         self.cal = cal
         self.fit=fit
+        self.bounds_report,self.collision_names=report,aliases
         self.correct.set(False)
         self.visuals=visuals
         self.mat = width,height,data
@@ -1271,7 +1294,8 @@ class Studio:
             shapes=self.pose[5]
             if preview:
                 offset=np.array([w/2-self.pose[0],h/2-self.pose[1],0])
-                shapes=[(name,pos+offset,rot,size) for name,pos,rot,size in shapes if name in self.world.scene.robot_geoms]
+                aliases=self.collision_names if self.collision_view.get() else {}
+                shapes=[(aliases.get(name,name),pos+offset,rot,size) for name,pos,rot,size in shapes if name in self.world.scene.robot_geoms]
             elif 'official_frame' in self.visuals:
                 idx=next((i for i,o in enumerate(self.world.field['objects']) if o.get('role')=='frame'),None)
                 if idx is not None:
@@ -1330,7 +1354,17 @@ class Studio:
             if not reuse:
                 canvas.create_text(18,18,text=self.world.robot['name'],anchor='nw',font=('Yu Gothic UI',13,'bold'),fill='#123947')
                 canvas.create_text(18,height-22,text='Shift＋ドラッグで回転　ホイールで拡大　中央ボタンで移動',anchor='w',fill='#335465')
-                if self.fit: canvas.create_text(18,53,text='CADの外寸と衝突モデルは未整合です',anchor='nw',fill='#894315')
+                if self.bounds_report:
+                    part,b=max(self.bounds_report.items(),key=lambda item:max(item[1]['outside_mm']))
+                    def dims(key): return ' × '.join(f'{x:.1f}' for x in b[key])
+                    mode='衝突形状' if self.collision_view.get() else '表示形状'
+                    message=(f"{mode}　{part}　単位 mm\n表示 {dims('visual_mm')}　衝突 {dims('collision_mm')}"
+                             f"\n中心の差 {dims('center_mm')}　最大はみ出し {max(b['outside_mm']):.1f}")
+                    if self.fit:
+                        message+='　実機との整合は未確認'
+                        if self.fit.get('scale')!=[1,1,1]:
+                            message+='\n旧版の倍率補正済み表示です。原寸とは異なります。'
+                    canvas.create_text(18,53,text=message,anchor='nw',fill='#894315')
             return
         self.project_point=point
         if not reuse:

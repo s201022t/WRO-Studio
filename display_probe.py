@@ -27,10 +27,26 @@ def compare(s, name):
     ui.click('90°')
     print(name,frames[0].size,round((perf_counter()-t)*1000,2),'ms')
     ui.click('機体')
+    if (ROOT/'local-data/season-original-mm.wrobot').exists():
+        picker=next(w for w in ui.children(ui.root) if isinstance(w,ui.ttk.Combobox)
+                    and 'BLB 2026 原寸CAD' in w['values'])
+        picker.current(list(picker['values']).index('BLB 2026 原寸CAD'))
+        picker.event_generate('<<ComboboxSelected>>')
+        ui.root.update()
+        assert s.fit['scale']==[1,1,1]
     preview=ImageTk.getimage(s.texture).convert('RGB')
     assert any(abs(r-181)<=1 and abs(g-194)<=1 and abs(b-201)<=1
                for r,g,b in preview.getdata())
     preview.save(out/f'{name}-robot.png')
+    camera=s.camera.copy()
+    before=s.world.scene.data.qpos.copy()
+    ui.click('衝突形状を表示')
+    collision=ImageTk.getimage(s.texture).convert('RGB')
+    assert ImageChops.difference(preview,collision).getbbox()
+    assert (s.camera==camera).all() and (before==s.world.scene.data.qpos).all()
+    collision.save(out/f'{name}-collision.png')
+    print(s.bounds_report)
+    ui.click('衝突形状を表示')
 
 
 if __name__=='__main__':

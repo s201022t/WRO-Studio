@@ -182,6 +182,13 @@ def prepare():
         p=OUT/name
         if not p.exists(): save_new(p,fn())
         print(name,p.stat().st_size)
+    # 既存プロジェクトの倍率・物理設定を保ち、原寸版だけを別登録する。
+    _,assets,_=read_package(OUT/'season.wrobot')
+    original=OUT/'season-original-mm.wrobot'
+    if not original.exists() and 'fit.json' in assets:
+        fit=json.loads(assets['fit.json'])
+        if fit.get('source')=='Season.step' and fit.get('scale')!=[1,1,1]:
+            save_new(original,machine())
 
 
 if __name__=='__main__': prepare()

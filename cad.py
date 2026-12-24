@@ -133,3 +133,15 @@ def studio_triangles(data):
     visit('model.ldr',np.eye(3),np.zeros(3),set())
     if not result: raise ValueError('部品形状を含むStudioファイルが必要です')
     return np.array(result)[:,:,[0,2,1]]*[.4,.4,-.4]
+
+
+def compare_bounds(triangles,shape):
+    """部品原点を共有したまま、表示と衝突の軸方向の外寸を比較。"""
+    vertices=np.asarray(triangles).reshape(-1,3)
+    lo,hi=vertices.min(axis=0),vertices.max(axis=0)
+    size=np.asarray(shape['size_mm'],dtype=float)
+    center=(lo+hi)*.5
+    delta=hi-lo-size
+    return dict(visual_mm=(hi-lo).tolist(),collision_mm=size.tolist(),
+                difference_mm=delta.tolist(),center_mm=center.tolist(),
+                outside_mm=np.maximum(0,np.maximum(-lo,hi)-size/2).tolist())

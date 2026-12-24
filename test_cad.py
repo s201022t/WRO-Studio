@@ -4,6 +4,14 @@ import numpy as np
 
 
 class Dimensions(unittest.TestCase):
+    def test_alignment(self):
+        from cad import compare_bounds
+        box=np.array([[-5,-3,-1],[5,3,1]],float)+[2,0,0]
+        b=compare_bounds(box,dict(size_mm=[10,4,4]))
+        self.assertEqual(b['outside_mm'],[2,1,0])
+        self.assertEqual(b['difference_mm'],[0,2,-2])
+        self.assertEqual(b['center_mm'],[2,0,0])
+
     def test_stl_glb(self):
         import trimesh
         raw=trimesh.creation.box(extents=[10,5,3]).export(file_type='stl')
