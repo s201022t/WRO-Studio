@@ -1161,7 +1161,7 @@ class Studio:
             folder=ROOT/'.build'/'diagnostics'
             folder.mkdir(parents=True,exist_ok=True)
             (folder/(str(time.time_ns())+'.json')).write_text(json.dumps(self.diagnostic,ensure_ascii=False),encoding='utf8')
-        except OSError: result+=' ログ保存失敗'
+        except (OSError,TypeError,ValueError): result+=' ログ保存失敗'
         self.events.put((final_pose or self.state(),result))
 
     def close(self):

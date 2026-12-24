@@ -1,6 +1,5 @@
 """承認済みの固定入力を使う非表示の画面統合試験。"""
 import tempfile
-from threading import Thread
 from time import monotonic
 from studio import Studio,tk,replace_asset,save_project
 from host import snapshot
@@ -35,8 +34,8 @@ try:
     if any(files[k]!=v for k,v in original.items() if k!='program.h'):
         raise PermissionError
     s.m,s.assets = replace_asset(s.m,s.assets,'source',program)
-    s.running = True
-    Thread(target=s.worker,args=(digest,program)).start()
+    s.trusted.add((s.m['id'],str(s.folder),digest))
+    s.generated_run()
     await_idle(55)
     print(s.status.get(),s.pose[:4])
     assert '完了' in s.status.get() and abs(s.pose[0]-450)<1 and abs(s.pose[1]-700)<1
