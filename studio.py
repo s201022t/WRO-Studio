@@ -1164,6 +1164,7 @@ class Studio:
                     x,y=self.m['targets'][-1]['xy_mm']
                     body=((self.world.x-x)**2+(self.world.y-y)**2)**.5
                     result=('搬送不成立' if failed else '搬送完了')+f' 物体差 {error:.1f} mm・車体差 {body:.2f} mm'
+                    if body>5: result+='（車体は5 mm圏外）'
                 elif failed:
                     result=f'経路不成立　終点差 {error:.2f} mm・{angle:.2f} 度'
         except Exception as e:

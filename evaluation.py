@@ -63,11 +63,12 @@ def evaluate(folder,world,goal,inputs,stop):
                 if commands[0].get('compensated'):
                     commands=[dict(c) for c in commands]
                     commands[0]['trialPath']=[row[1:3] for row in trial.samples[::80]]+[(trial.x,trial.y)]
-                # 同点のSenior工具搬送では5 mm以内を同じ許容範囲として扱う。
-                qualified=world.field.get('profile')=='senior-2026' and body_error<=5
+                # コース共通で、車体が許容範囲内なら搬送物の誤差を先に比較。
+                qualified=body_error<=5
                 ranks[id(commands)]=(-(score or 0),0 if qualified else body_error,mm,seconds,body_error)
                 points='' if score is None else f'暫定 {score} 点・'
                 warning='・指定座標では干渉 '+','.join(info['targetOverlaps']) if info['targetOverlaps'] else ''
+                if not qualified: warning='・車体は5 mm圏外'+warning
                 name=commands[0].get('approach','')
                 summary=name+' '+points+f'物体向き {degrees(info["objectYaw_rad"]):.1f}°・搬送差 {mm:.1f} mm・車体差 {body_error:.2f} mm'+warning+'\n    '+summary.replace(f'・{mm:.1f} mm','')
             results.append((failed,seconds,mm,commands,summary))

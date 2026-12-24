@@ -99,7 +99,19 @@ def compare_carry(name):
     for failed,seconds,error,commands,summary in s.ranked:
         print(name,failed,commands[0].get('approach','標準'),summary,flush=True)
     assert s.ranked and not s.ranked[0][0]
+    if name=='工具搬送例':
+        assert '暫定 43 点' in s.ranked[0][4]
+        for r in s.ranked:
+            if not r[0] and float(r[4].split('車体差 ')[1].split()[0])>5:
+                assert '車体は5 mm圏外' in r[4]
     if name=='合成フォーク搬送':
+        assert s.ranked[0][2]<2
+        rejected=next(i for i,r in enumerate(s.ranked) if r[0])
+        s.choice.current(rejected)
+        s.choice.event_generate('<<ComboboxSelected>>')
+        root.update()
+        click('生成して実行')
+        assert not s.running and '不成立' in s.status.get()
         index=next(i for i,r in enumerate(s.ranked) if not r[0] and r[3][0].get('approach'))
         s.choice.current(index)
         s.choice.event_generate('<<ComboboxSelected>>')
