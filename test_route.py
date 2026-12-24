@@ -66,6 +66,21 @@ class Routes(unittest.TestCase):
         self.assertEqual([k['kind'] for k in plan],['tank','arm','tank','arm','tank'])
         self.assertEqual(generate(plan).read_bytes().replace(b'\r\n',b'\n'),a[m['source']['path']].replace(b'\r\n',b'\n'))
 
+    def test_carry(self):
+        from packages import ROOT,read_package
+        from route import carry_trials
+        from copy import deepcopy
+        m,_,c=read_package(ROOT/'examples/fork.wproject')
+        goals=m['targets']
+        original=deepcopy(goals)
+        plans=list(carry_trials(c[m['robot']['path']],c[m['field']['path']],goals,Event(),None))
+        self.assertGreaterEqual(len(plans),2)
+        self.assertEqual(goals,original)
+        for plan in plans:
+            self.assertEqual([cmd['second'] for cmd in plan if cmd['kind']=='arm'],[1430,1500])
+            self.assertAlmostEqual(plan[-1]['x'],365)
+            self.assertAlmostEqual(plan[-1]['y'],250)
+
     def test_through(self):
         from route import cpp
         goals=[dict(xy_mm=[x,250],yaw_rad=0,mode='straight',stop=x==450) for x in (350,450)]

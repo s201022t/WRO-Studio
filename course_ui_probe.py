@@ -18,12 +18,12 @@ def click(text):
     button.invoke()
     root.update()
 
-def wait():
+def wait(timeout=65):
     start=perf_counter()
     while s.running:
         root.after(30,root.quit)
         root.mainloop()
-        if perf_counter()-start>65:
+        if perf_counter()-start>timeout:
             s.stop.set()
             raise TimeoutError(s.status.get())
     root.update()
@@ -83,6 +83,34 @@ def check(name,points,start=None):
     click('リセット')
     assert s.world.seq==0 and len(s.m['targets'])==before
 
+def compare_carry(name):
+    click('フィールド')
+    click(name)
+    click('経路')
+    click('経路検索')
+    wait()
+    assert any(plan[0].get('approach','').startswith('進入ずれ') for plan in s.results)
+    for plan in s.results:
+        key,files=snapshot(folder,generate(plan).read_bytes())
+        if any(files[k]!=v for k,v in original.items() if k!='program.h'): raise PermissionError
+        s.trusted.add((s.m['id'],str(folder),key))
+    click('候補の走行比較')
+    wait(240)
+    for failed,seconds,error,commands,summary in s.ranked:
+        print(name,failed,commands[0].get('approach','標準'),summary,flush=True)
+    assert s.ranked and not s.ranked[0][0]
+    if name=='合成フォーク搬送':
+        index=next(i for i,r in enumerate(s.ranked) if not r[0] and r[3][0].get('approach'))
+        s.choice.current(index)
+        s.choice.event_generate('<<ComboboxSelected>>')
+        root.update()
+        assert s.commands is s.ranked[index][3]
+        click('生成して実行')
+        wait()
+        print(s.status.get(),flush=True)
+        assert '搬送完了' in s.status.get() and not s.world.touching
+
+
 if __name__=='__main__':
     root=tk.Tk()
     root.geometry('1280x800')
@@ -93,6 +121,10 @@ if __name__=='__main__':
         with TemporaryDirectory(dir=ROOT/'.build') as tmp:
             s.local=Path(tmp)/'preferences.json'
             import sys
+            if '--carry' in sys.argv:
+                compare_carry('合成フォーク搬送')
+                compare_carry('工具搬送例')
+                sys.exit(0)
             if '--changed' in sys.argv:
                 check('Senior 2026 機体付き',[(315,187),(210,187)],(430,187,180))
                 check('Junior 2026 機体付き',[(551,573),(480,573)],(630,573,180))

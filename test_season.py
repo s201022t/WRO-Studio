@@ -227,7 +227,9 @@ class Season(unittest.TestCase):
         self.assertFalse(any(cs[0].get('approach') in ('短縮・再進入','斜め後退・再進入') for cs in result))
         from regression_routes import regression_trials
         angled=list(regression_trials(c[m['robot']['path']],c[m['field']['path']],m['targets']))
-        self.assertEqual(len(angled),4)
+        self.assertEqual(len(angled),5)
+        self.assertEqual(angled[0][-2]['value'],17.77)
+        self.assertTrue(any(cs[0].get('approach','').startswith('進入ずれ') for cs in result))
         self.assertEqual([c.get('percent',5) for c in angled[0]], [5]*7+[10]*4)
         self.assertTrue(all('percent' not in c for c in angled[-1]))
         self.assertTrue(all(cs[1]['second']==1500 for cs in angled))

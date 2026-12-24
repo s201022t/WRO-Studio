@@ -43,6 +43,59 @@ def search(robot,field,targets,stop,sample=None,strategy=None,network=None):
     return commands
 
 
+def carry_trials(robot,field,targets,stop,sample):
+    """指定された把持・搬送・解放順を保ち、接触深さと進入軸を比較する。"""
+    from math import hypot,atan2,cos,sin
+    from contacts import extent,box,radius
+    if len(targets)<2: return
+    end=targets[-1]
+    delivery=end.get('delivery')
+    if not delivery or end['mode'] not in ('auto','reverse'): return
+    indices=[i for i,t in enumerate(targets[:-1]) if t.get('pushId')]
+    if len(indices)!=1: return
+    i=indices[0]
+    if targets[i]['pushId']!=delivery['id']: return
+    obj=next((o for o in field['objects'] if o['id']==delivery['id'] and o['dynamic']),None)
+    if not obj or not all(t['stop'] and t['mode']=='straight' for t in targets[i:-1]): return
+    start=targets[i-1]['xy_mm'] if i else field['startPose'][:2]
+    a,b=start
+    x,y=targets[i]['xy_mm']
+    length=hypot(x-a,y-b)
+    if length<15: return
+    u,v=(x-a)/length,(y-b)/length
+    front,side=extent(robot)
+    body=box(obj)
+    lateral=(body[1]-b)*u-(body[0]-a)*v
+    width=radius(body,-v,u)
+    if abs(lateral)>side+width: return
+    travel=hypot(delivery['xy'][0]-body[0],delivery['xy'][1]-body[1])
+    depth=min(delivery['radius']*.4,travel*.1,length*.1,front*.15)
+    if depth<1: return
+    # 壁沿いでは中心押しが成立しないため、元の進入線を基準にずらす。
+    shift=min(width*.45,length*.08)
+    sign=1 if lateral>=0 else -1
+    offsets=[(depth,0),(-depth,0),(0,sign*shift),(0,-sign*shift)]
+    for change,offset in offsets:
+        if stop.is_set(): raise InterruptedError('停止しました')
+        trial=[dict(t) for t in targets]
+        if offset:
+            d=min(length*.5,front+width)
+            via=[a+d*u-v*offset,b+d*v+u*offset]
+            trial.insert(i,dict(xy_mm=via,mode='straight',yaw_rad=atan2(v,u),stop=True,pushId=delivery['id']))
+            trial[i+1].pop('pushId')
+        else:
+            # 取得後の運搬距離を変え、最終車体目標と解放指令は保持する。
+            ex,ey=trial[-2]['xy_mm']
+            px,py=trial[-3]['xy_mm'] if len(trial)>2 else start
+            dist=hypot(ex-px,ey-py)
+            if dist<=abs(change)+5: continue
+            trial[-2]['xy_mm']=[ex+(ex-px)*change/dist,ey+(ey-py)*change/dist]
+        try: commands=search(robot,field,trial,stop,sample)
+        except (ValueError,TimeoutError): continue
+        commands[0].update(compensated=True,approach=f'進入ずれ {offset:+.1f} mm・押し補正 {change:+.1f} mm')
+        yield commands
+
+
 def contact_trials(robot,field,targets,stop,sample):
     """物体中心から搬送先への軸に対し進入・押し・離脱を変える。"""
     from math import hypot,atan2,cos,sin,pi
@@ -163,12 +216,13 @@ def candidates(robot,field,targets,stop,sample=None,enabled=None):
         key=tuple((c['kind'],round(c['value'],6),c.get('second')) for c in commands)
         results[key]=commands
     if not results:
-        trials=list(contact_trials(robot,field,targets,stop,sample))
+        trials=list(contact_trials(robot,field,targets,stop,sample))+list(carry_trials(robot,field,targets,stop,sample))
         if trials: return restrict(trials,MOTIONS if enabled is None else enabled)
         raise ValueError(errors[0])
     original=sorted(results.values(),key=lambda cmds:sum(c['seconds'] for c in cmds))
     for trial in (*push_trials(robot,field,targets,stop,sample,original[0]),
-                  *contact_trials(robot,field,targets,stop,sample)):
+                  *contact_trials(robot,field,targets,stop,sample),
+                  *carry_trials(robot,field,targets,stop,sample)):
         key=tuple((c['kind'],round(c['value'],6),c.get('second'),c['seconds']) for c in trial)
         results.setdefault(key,trial)
     return restrict(original+list(results.values())[len(original):],MOTIONS if enabled is None else enabled)
