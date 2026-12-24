@@ -99,6 +99,17 @@ class Window(unittest.TestCase):
         renderer.previous=None
         render(24)
         self.assertEqual(partial,renderer.fbo.read(components=4))
+        renderer.pixel_threshold=.1
+        prior=renderer.previous
+        for offset in (24.04,24.08):
+            render(offset)
+            self.assertIs(renderer.previous,prior)
+        render(24.12)
+        self.assertIsNot(renderer.previous,prior)
+        renderer.pixel_threshold=0
+        prior=renderer.previous
+        render(24.13)
+        self.assertIsNot(renderer.previous,prior)
 
     @unittest.skipUnless(__import__('sys').platform=='win32','Windows専用')
     def test_timer_cleanup(self):

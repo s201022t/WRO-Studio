@@ -19,6 +19,7 @@ else:
     ready={}
     phases={}
     patches={}
+    segments={}
     state=s.state
     def timed_state():
         pose=state()
@@ -32,6 +33,9 @@ else:
         draw(*args)
         if s.running and s.pose[3]>0:
             phases[s.pose[3]]=(before,perf_counter())
+            if s.renderer:
+                gpu,copy=s.draw_times
+                segments[s.pose[3]]=(gpu-s.renderer.read_seconds,s.renderer.read_seconds,copy)
             if s.renderer: patches[s.pose[3]]=(old,s.renderer.band,s.renderer.patch)
             root.after_idle(lambda seq=s.pose[3]: frames.append((seq,perf_counter())))
     s.draw=timed_draw
@@ -92,13 +96,15 @@ try:
                 print("final display to test return ms",1000*(perf_counter()-frames[-1][1]))
                 intervals=np.diff([t for _,t in frames])
                 # 物理状態の到着間隔は描画と重なる。後3列は当該状態の遅延内訳。
-                print('seq / interval / producer interval / queue / draw / idle (ms)')
+                if segments:
+                    print('submit / GPU read / Tk transfer max ms',np.max(list(segments.values()),axis=0)*1000)
+                print('seq / interval / producer interval / queue / draw / idle / submit / read / transfer (ms)')
                 for i in np.where(intervals>1/60)[0][:15]:
                     prev=frames[i][0]
                     seq,end=frames[i+1]
                     begin,drawn=phases[seq]
                     print(seq,patches.get(seq),*(round(float(v)*1000,2) for v in
-                        (intervals[i],ready[seq]-ready[prev],begin-ready[seq],drawn-begin,end-drawn)))
+                        (intervals[i],ready[seq]-ready[prev],begin-ready[seq],drawn-begin,end-drawn,*segments.get(seq,()))))
                 print('live FPS avg/p5',1/intervals.mean(),1/np.percentile(intervals,95),'slow %',100*np.mean(intervals>1/60),'worst ms',intervals.max()*1000,'slow frames',sum(intervals>1/60),flush=True)
             from math import hypot
             assert hypot(s.world.x-628,s.world.y-145)<5

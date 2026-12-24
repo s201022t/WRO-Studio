@@ -104,6 +104,7 @@ class Renderer:
                     self.overview[name]='overview_'+name
                     self.mesh(self.overview[name],reduced)
         self.colors=scene.colors
+        self.robot_names=set(scene.robot_geoms)
         self.spheres=scene.spheres
         self.style={}
         self.radii={name:float(np.linalg.norm(np.max(np.abs(t),axis=(0,1)))) for name,t in visuals.items()}
@@ -120,12 +121,14 @@ class Renderer:
                 for item in (*self.aa.color_attachments,self.aa.depth_attachment): item.release()
                 self.aa.release()
                 self.aa=None
+        self.read_seconds=0
         if preview and self.aa is None and self.ctx.max_samples>=4:
             self.aa=self.ctx.simple_framebuffer(pixels,components=4,samples=4)
         # マットと各物体の投影範囲を全て含め、空白の上下帯はTkへ転送しない。
         width,height=pixels
         names=tuple(q[0] for q in shapes)
         if self.bounds is None or names!=self.bounds[0]:
+            self.is_robot=np.array([n in self.robot_names for n in names])
             self.bounds=names,np.array([self.radii.get(name,np.linalg.norm(half))
                                         for name,_,_,half in shapes])
         row=m[1,:3]
@@ -166,7 +169,12 @@ class Renderer:
             boxes=np.column_stack((x-radius,y-radius,x+radius,y+radius))
             if self.previous is not None and self.previous[0]==key:
                 _,pos,rot,old=self.previous
-                moving=(pos!=centers).any(axis=1)|(rot!=rotations).any(axis=(1,2))
+                # 並進と回転で最も動く点の移動量を画素換算する。
+                # 車体・関節は毎回比較し、床上の微振動だけをまとめる。
+                pixels_per_mm=np.linalg.norm(m[0,:3])*width*.5
+                delta=np.linalg.norm(centers-pos,axis=1)*pixels_per_mm
+                delta+=np.linalg.norm(rotations-rot,axis=(1,2))*radius
+                moving=(delta>getattr(self,'pixel_threshold',0))|(self.is_robot & (delta>0))
                 if not moving.any(): return None
                 bounds=np.vstack((boxes[moving],old[moving]))
                 x0,y0=np.maximum([0,first],np.floor(bounds[:,:2].min(axis=0))).astype(int)
@@ -174,6 +182,11 @@ class Renderer:
                 if x1<=x0 or y1<=y0: return None
                 rect=tuple(map(int,(x0,y0,x1-x0,y1-y0)))
                 visible=(boxes[:,0]<x1)&(boxes[:,2]>x0)&(boxes[:,1]<y1)&(boxes[:,3]>y0)
+                # 描かなかった物体の変位は次回へ繰り越す。
+                outside=~visible
+                centers[outside]=pos[outside]
+                rotations[outside]=rot[outside]
+                boxes[outside]=old[outside]
             self.previous=key,centers,rotations,boxes
         self.patch=rect
         if preview: self.previous=None
@@ -231,4 +244,8 @@ class Renderer:
             draw(key,pos,rot,1 if key==name else half*2,tint)
         self.ctx.scissor=None
         if target is not self.fbo: self.ctx.copy_framebuffer(self.fbo,target)
-        return self.fbo.read(viewport=rect,components=4,alignment=1)
+        from time import perf_counter
+        started=perf_counter()
+        data=self.fbo.read(viewport=rect,components=4,alignment=1)
+        self.read_seconds=perf_counter()-started
+        return data

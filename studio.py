@@ -1116,6 +1116,7 @@ class Studio:
 
     def worker(self,digest,program,cal_id=None,external=False,sample=False):
         final_pose=None
+        self.frame_presented=threading.Event()
         p=None
         try:
             process=first_run.launch_sample(self.stop) if sample else launch(self.folder,digest,self.stop,True,program)
@@ -1131,6 +1132,8 @@ class Studio:
                 final_pose=self.state()
                 self.events.put((final_pose,'recording'))
                 if p.wait(timeout=1): raise RuntimeError('異常終了')
+            # 圧縮と採点の前に最終描画のイベント処理を待つ。UI停止時にも有限待ち。
+            self.frame_presented.wait(.1)
             result = '完了'
             if program and not external and self.m['targets']:
                 error,angle,failed=assess(self.world,self.m['targets'])
@@ -1221,8 +1224,10 @@ class Studio:
                 self.trail.append(self.pose[:2])
                 if msg is None and not self.events.empty():
                     continue
+                if self.renderer: self.renderer.pixel_threshold=.1 if msg is None else 0
                 self.draw()
             if msg=='recording':
+                self.root.after_idle(self.frame_presented.set)
                 self.status.set(f'{self.pose[3]/1000:.3f} 秒  走行記録を作成中')
                 break
             self.status.set(f'{self.pose[3]/1000:.3f} 秒  '+(msg or '走行中')[:80])
@@ -1272,8 +1277,11 @@ class Studio:
                 if idx is not None:
                     shapes=[item for item in shapes if not item[0].startswith(f'item{idx}v')]
                     shapes.append(('official_frame',np.array(self.world.field['objects'][idx]['pose'][:3]),np.eye(3),np.ones(3)))
+            if not self.running: self.renderer.pixel_threshold=0
+            started=time.perf_counter()
             data=self.renderer.render((width,height),(w,h),v,shapes,preview)
             from PIL import Image,ImageTk
+            rendered=time.perf_counter()
             top,rows=self.renderer.band
             if data is not None:
                 left,offset,pw,ph=self.renderer.patch
@@ -1285,8 +1293,13 @@ class Studio:
                         self.texture=ImageTk.PhotoImage(frame)
                         self.frame_size=width,rows
                 else:
-                    patch=ImageTk.PhotoImage(frame)
-                    self.root.tk.call(str(self.texture),'copy',str(patch),'-to',left,offset-top)
+                    # 転送用画像を再利用する。端数領域の古い画素は転送しない。
+                    patch=getattr(self,'patch_image',None)
+                    if patch is None or patch.width()<pw or patch.height()<ph:
+                        self.patch_image=patch=ImageTk.PhotoImage('RGBA',size=(width,height))
+                    patch.paste(frame)
+                    self.root.tk.call(str(self.texture),'copy',str(patch),'-from',0,0,pw,ph,'-to',left,offset-top)
+            self.draw_times=(rendered-started,time.perf_counter()-rendered)
             # 走行中の経路・目標は固定。カメラや候補が変われば作り直す。
             key=(str(self.texture),top,v.tobytes(),id(self.commands)) if self.running else None
             reuse=key is not None and key==getattr(self,'overlay_key',None)
