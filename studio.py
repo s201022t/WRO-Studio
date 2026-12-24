@@ -718,6 +718,8 @@ class Studio:
         if target is self.m['targets'][-1]:
             menu.add_command(label='搬送物の位置で判定',command=delivery)
         menu.add_command(label='車体の位置で判定',command=lambda:(target.pop('delivery',None),self.invalidate(),self.draw()))
+        menu.add_command(label='停止点にする' if not target['stop'] else '同方向に通過する',
+                         command=lambda:(target.update(stop=not target['stop']),self.invalidate(),self.draw()))
         menu.add_command(label='向きの指定',command=heading)
         menu.add_command(label='向きを自由にする',command=lambda:(target.update(yaw_rad=None),self.invalidate(),self.draw()))
         def reorder(delta):
@@ -1098,7 +1100,7 @@ class Studio:
                     ly+=20
                     if ly>height-10: ly=10; lx+=101
                 labels.append((lx,ly))
-                canvas.create_text(lx,ly,anchor='w',text=str(i+1)+{'straight':' 前','reverse':' 後','line':' 線'}.get(t['mode'],'')+(' 押 '+t['pushId'] if t.get('pushId') else '')+(f" 腕{t['arm'][0]}" if 'arm' in t else ''),fill='#095b56')
+                canvas.create_text(lx,ly,anchor='w',text=str(i+1)+(' 通過' if not t['stop'] else '')+{'straight':' 前','reverse':' 後','line':' 線'}.get(t['mode'],'')+(' 押 '+t['pushId'] if t.get('pushId') else '')+(f" 腕{t['arm'][0]}" if 'arm' in t else ''),fill='#095b56')
         if len(self.trail)>1:
             step=max(1,len(self.trail)//300)
             canvas.create_line([point(*v) for v in self.trail[:-1:step]]+[point(*self.trail[-1])],fill='#108e87',width=2,tags='moving')

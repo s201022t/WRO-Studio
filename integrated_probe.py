@@ -59,6 +59,9 @@ try:
         assert s.commands,s.status.get()
         if name=='local-data/delivery':
             from evaluation import evaluate
+            if '--portable' not in sys.argv:
+                from regression_routes import regression_trials
+                s.results.extend(regression_trials(s.world.robot,s.world.field,s.m['targets']))
             inputs=[]
             for commands in s.results:
                 if '--timing' in sys.argv and not (commands[-1].get('percent')==10 and any(c['kind']=='tank' and c['value']==-105 for c in commands)): continue

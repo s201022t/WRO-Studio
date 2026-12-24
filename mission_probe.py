@@ -11,6 +11,8 @@ w.step(0,0)
 assert not w.touched
 begin=perf_counter()
 plans=candidates(r,f,targets,Event(),sample)
+from regression_routes import regression_trials
+plans.extend(regression_trials(r,f,targets))
 search_s=perf_counter()-begin
 inputs=[]
 for plan in plans:

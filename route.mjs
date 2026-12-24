@@ -58,7 +58,7 @@ function route({robot,field,targets,strategy,network}) {
   for(const goal of targets) {
     release(goal);
     if(goal.pushId && state.objects) state.objects=state.objects.filter(o=>o.id!==goal.pushId);
-    if(!['auto','straight','reverse','line'].includes(goal.mode)||!goal.stop||goal.action) throw Error('停止点の直進・旋回のみ対応しています');
+    if(!['auto','straight','reverse','line'].includes(goal.mode)||goal.action) throw Error('停止点の直進・旋回のみ対応しています');
     let [x,y]=goal.xy_mm;
     // mm丸めで生じる微小な往復旋回を避ける。車体軸への投影誤差は最大0.25 mm。
     const {x:ax,y:ay,t}=state.pose;
@@ -89,6 +89,12 @@ function route({robot,field,targets,strategy,network}) {
         commands.push(count===1?c:{...c,value:c.value/count,to:{...c.to,
           x:a.x+(c.to.x-a.x)*i/count,y:a.y+(c.to.y-a.y)*i/count}});
     }
+    if(goal.stop===false) {
+      const last=commands.at(-1);
+      if(goal.arm || goal.pushId || goal.delivery || !r.cmds.length || last.kind!=='tank')
+        throw Error('通過点には動作のない直進区間を指定してください');
+      last.through=true;
+    }
     if(goal.arm) {
       const [channel,pulse,ms]=goal.arm;
       const servo=robot.servos[channel-1];
@@ -108,14 +114,19 @@ function route({robot,field,targets,strategy,network}) {
     state.pose=r.pose;
   }
   if(!commands.length||commands.reduce((n,c)=>n+(c.kind==='shift'?2:1),0)>32) throw Error('動作数が1〜32件の範囲外です');
-  return commands.map(({kind,value,seconds,to,second,samples})=>{
+  commands.forEach((c,i)=>{
+    const next=commands[i+1];
+    if(c.through && (next?.kind!=='tank' || next.value*c.value<=0))
+      throw Error('通過点の次は同方向の直進が必要です');
+  });
+  return commands.map(({kind,value,seconds,to,second,samples,through})=>{
     if(!['spin','tank','line','curve','shift','arm'].includes(kind)||!Number.isFinite(value)||!value||
         Math.abs(value)>(kind==='spin'?720:5000)) throw Error('制御APIの範囲外です');
     if(kind==='tank'||kind==='spin') {
       const distance=Math.abs(value)*(kind==='spin'?Math.PI*robot.track_mm.value/360:1);
       seconds=Math.max(.2,distance*1.875/60,Math.sqrt(5.774*distance/2500),Math.cbrt(60*distance/30000))+.07;
     }
-    return {kind,value,seconds,second,samples,x:to.x,y:to.y};
+    return {kind,value,seconds,second,samples,through,x:to.x,y:to.y};
   });
 }
 try { console.log(JSON.stringify(route(JSON.parse(readFileSync(0,'utf8'))))); }

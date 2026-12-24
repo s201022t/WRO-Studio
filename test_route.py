@@ -66,6 +66,22 @@ class Routes(unittest.TestCase):
         self.assertEqual([k['kind'] for k in plan],['tank','arm','tank','arm','tank'])
         self.assertEqual(generate(plan).read_bytes().replace(b'\r\n',b'\n'),a[m['source']['path']].replace(b'\r\n',b'\n'))
 
+    def test_through(self):
+        from route import cpp
+        goals=[dict(xy_mm=[x,250],yaw_rad=0,mode='straight',stop=x==450) for x in (350,450)]
+        cs=search(self.world.robot,self.world.field,goals,Event())
+        self.assertIn('pass();',cpp(cs))
+        goals[-1]['stop']=False
+        with self.assertRaises(ValueError): search(self.world.robot,self.world.field,goals,Event())
+
+    def test_object_plans(self):
+        from route import contact_trials
+        goals=[dict(xy_mm=[1100,500],mode='straight',pushId='block',stop=True,yaw_rad=0),
+               dict(xy_mm=[850,500],mode='reverse',stop=True,yaw_rad=0,delivery=dict(id='block',xy=[1225,500],radius=40))]
+        trials=list(contact_trials(self.world.robot,self.world.field,goals,Event(),None))
+        self.assertGreater(len(trials),1)
+        self.assertTrue(all(cs[0]['compensated'] for cs in trials))
+
     def test_release_speed(self):
         from route import generate
         release=dict(kind='tank',value=180.3,percent=10)
