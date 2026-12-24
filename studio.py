@@ -1,5 +1,6 @@
 import environment
 import dots
+import first_run
 from contextlib import contextmanager
 import base64
 from evaluation import evaluate,assess
@@ -91,7 +92,7 @@ class Studio:
             ttk.Button(bar,text=label,command=cmd).pack(side='right',padx=5)
         controls=ttk.Frame(root,padding=(12,10))
         controls.pack(side='bottom',fill='x')
-        for label,cmd in [('実行',self.run),('停止',self.stop.set),('リセット',self.reset)]:
+        for label,cmd in [('実行',self.run_selected),('停止',self.stop.set),('リセット',self.reset)]:
             ttk.Button(controls,text=label,command=cmd,style='Main.TButton' if label=='実行' else 'TButton').pack(side='left',padx=3)
         ttk.Label(controls,textvariable=self.status).pack(side='left',padx=10)
         left=tk.Frame(root,bg='#183448',pady=12)
@@ -119,6 +120,9 @@ class Studio:
         def button(parent,label,cmd,main=False):
             ttk.Button(parent,text=label,command=cmd,style='Main.TButton' if main else 'TButton').pack(fill='x',pady=3)
         ttk.Label(sim,textvariable=self.details,wraplength=168,justify='left').pack(anchor='w',pady=(0,12))
+        self.program=tk.StringVar(value='MOTION program.h')
+        self.selector=ttk.Combobox(sim,values=[first_run.LABEL,'MOTION program.h','検索した経路','外部C++'],textvariable=self.program,state='readonly',width=19)
+        self.selector.pack(fill='x',pady=4)
         button(sim,'制御フォルダー',self.choose)
         button(sim,'VS Code で開く',self.open_code)
         button(sim,'参考ZIPを選択',self.select_archive)
@@ -558,6 +562,7 @@ class Studio:
         self.frame_size=None
         self.cached = None
         self.invalidate()
+        self.program.set(first_run.LABEL if m['id']=='demo-project' else 'MOTION program.h')
         self.title.set('合成デモ' if m['id']=='demo-project' and m['name']=='合成デモ project' else m['name'])
         self.details.set(f"機体\n{r['name']}\n\nフィールド\n{f['name']}\n{w:g} × {h:g} mm")
         if self.fit: self.details.set(self.details.get()+'\nCADと衝突寸法は未整合')
@@ -679,6 +684,7 @@ class Studio:
         idx=self.choice.current()
         if idx<0: return
         self.commands=self.results[idx]
+        self.program.set('検索した経路')
         if self.ranked: self.status.set(self.ranked[idx][4])
         label=self.commands[0].get('approach','補償試走')+' ' if self.commands[0].get('compensated') else ''
         self.estimate.set(label+'予測 %.2f 秒（未校正）' % sum(c['seconds'] for c in self.commands))
@@ -954,6 +960,18 @@ class Studio:
         if not self.diagnostic: return self.status.set('実行ログはまだありません')
         self.show_text('実行ログ（このPCのみ）',json.dumps(self.diagnostic,ensure_ascii=False,indent=2))
 
+    def run_selected(self):
+        if self.running: return
+        choice=self.program.get()
+        if choice=='検索した経路': return self.generated_run()
+        if choice=='外部C++': return self.external_run()
+        if choice==first_run.LABEL:
+            if self.correct.get(): return self.status.set('サンプルでは補正を解除してください')
+            self.reset()
+            self.begin_run(first_run.DIGEST,None,False,first_run.LABEL,None,True)
+            return
+        self.run()
+
     def run(self,path=None,external=False):
         if self.running: return
         program = path.read_bytes() if path else None
@@ -986,6 +1004,9 @@ class Studio:
         except Exception as e:
             messagebox.showerror('実行準備失敗',str(e))
             return
+        self.begin_run(digest,program,external,label,source,False)
+
+    def begin_run(self,digest,program,external,label,source,sample):
         self.stop.clear()
         self.running = True
         from collections import deque
@@ -994,20 +1015,21 @@ class Studio:
             start=self.world.field['startPose'],calibration=self.correct.get(),compiler=str(environment.compiler()),
             target=str(label),digest=digest,source=source.decode('utf8','replace') if program and not external else None,
             track=self.world.track,scale=self.world.scale,step_s=self.world.dt,seed=self.m['seed'],
-            virtualSettings='runner.cpp 170 mm / 0.463759 mm per count' if not self.folder.is_file() else '旧ZIP',
+            virtualSettings=first_run.LABEL if sample else 'runner.cpp 170 mm / 0.463759 mm per count' if not self.folder.is_file() else '旧ZIP',
             columns='入力 seq,mm,deg,deg/s,左右速度,左右カウント,ADC4ch / 応答 seq,左右PWM,サーボch,us,区間,完了,異常')
-        self.status.set('ビルド中　'+Path(label).name)
+        self.status.set('準備中　'+first_run.LABEL if sample else 'ビルド中　'+Path(label).name)
         # 候補比較で作った循環参照を走行中にまとめて回収しない。
         import gc
         gc.collect()
         cal_id = self.cal['id'] if self.correct.get() else None
-        threading.Thread(target=self.worker,args=(digest,program,cal_id,external)).start()
+        threading.Thread(target=self.worker,args=(digest,program,cal_id,external,sample)).start()
 
-    def worker(self,digest,program,cal_id=None,external=False):
+    def worker(self,digest,program,cal_id=None,external=False,sample=False):
         final_pose=None
         p=None
         try:
-            with launch(self.folder,digest,self.stop,True,program) as p, playback_timer():
+            process=first_run.launch_sample(self.stop) if sample else launch(self.folder,digest,self.stop,True,program)
+            with process as p, playback_timer():
                 start = time.perf_counter()
                 frame_ms=8
                 while not self.world.tick(p):
@@ -1043,6 +1065,7 @@ class Studio:
         if self.stop.is_set(): result='停止しました'
         elif not (result.startswith('完了') or result.startswith('搬送完了')):
             result=('実行異常　' if p else 'ビルド・準備失敗　')+result
+        if sample: result=first_run.LABEL+'　'+result
         self.diagnostic.update(result=result,exitCode=p.poll() if p else None,
             time_ms=self.world.seq,io=list(self.world.diagnostics))
         try:
@@ -1060,6 +1083,7 @@ class Studio:
 
     def poll(self):
         self.choice.configure(state='disabled' if self.running else 'readonly')
+        self.selector.configure(state='disabled' if self.running else 'readonly')
         while not self.events.empty():
             pose,msg = self.events.get()
             if msg=='cad':

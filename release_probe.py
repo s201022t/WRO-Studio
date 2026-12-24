@@ -3,7 +3,7 @@ from pathlib import Path
 from hashlib import sha256
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
-from build_release import files,root
+from build_release import files,root,pinned,compile_example
 import subprocess,sys,os
 
 path=Path(sys.argv[1])
@@ -11,7 +11,10 @@ if path.name!='WRO-Studio-'+sha256(path.read_bytes()).hexdigest()[:16]+'.zip':
     raise ValueError('ファイル名と内容が一致しません')
 with TemporaryDirectory(prefix='配布 試験 ',dir=root/'dist') as dest:
     with ZipFile(path) as z:
-        if sorted(z.namelist())!=sorted(files) or any(z.read(k)!=(root/k).read_bytes() for k in files):
+        binary=compile_example(dest)
+        if z.read('sample.exe')!=binary or z.read('first_run.py')!=pinned(binary):
+            raise ValueError('同梱サンプルが再ビルドと一致しません')
+        if sorted(z.namelist())!=sorted(files+['sample.exe']) or any(z.read(k)!=(root/k).read_bytes() for k in files if k!='first_run.py'):
             raise ValueError('現在のソースと異なります')
         z.extractall(dest)
     env=dict(os.environ,PYTHONUTF8='1',PYTHONNOUSERSITE='1')
