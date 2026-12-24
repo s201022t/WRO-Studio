@@ -123,15 +123,21 @@ class Studio:
         self.program=tk.StringVar(value='MOTION program.h')
         self.selector=ttk.Combobox(sim,values=[first_run.LABEL,'MOTION program.h','検索した経路','外部C++'],textvariable=self.program,state='readonly',width=19)
         self.selector.pack(fill='x',pady=4)
+        ttk.Label(left,text='実行対象',background='#183448',foreground='#9ed4cd').pack(pady=(30,2))
+        ttk.Label(left,textvariable=self.program,background='#183448',foreground='white',wraplength=94).pack(padx=5)
         button(sim,'制御フォルダー',self.choose)
         button(sim,'VS Code で開く',self.open_code)
-        button(sim,'参考ZIPを選択',self.select_archive)
+        advanced=ttk.Menubutton(sim,text='詳細・実行環境')
+        menu=tk.Menu(advanced,tearoff=False)
+        advanced.configure(menu=menu)
+        menu.add_command(label='参考ZIPを選択',command=self.select_archive)
+        menu.add_command(label='環境情報',command=lambda:messagebox.showinfo('実行環境',environment.report()+'\n'+self.render_info))
+        menu.add_command(label='比較した走行を開く',command=self.compare_runs)
+        advanced.pack(fill='x',pady=4)
         button(sim,'外部C++を実行',self.external_run)
         self.diagnostic=None
         button(sim,'実行ログ',self.show_log)
-        button(sim,'環境情報',lambda:messagebox.showinfo('実行環境',environment.report()))
         button(sim,'走行結果を保存',self.export_run)
-        button(sim,'走行を比較',self.compare_runs)
         button(sim,'採点の内訳',self.show_score)
         ttk.Checkbutton(routebar,text='クリックで目標追加',variable=self.edit).pack(anchor='w')
         ttk.Label(routebar,text='右クリックで点を編集',foreground='#587384').pack(anchor='w',pady=5)
@@ -589,20 +595,34 @@ class Studio:
         world = World(r,f,sample,meshes)
         if f.get('profile')=='senior-2026' and 'frame.stl' in assets:
             visuals['official_frame']=load_mesh(assets['frame.stl'],'stl')
+        fit=json.loads(robot_assets['fit.json']) if r['id']=='blb-season-2026' and 'fit.json' in robot_assets else None
+        if fit is not None and not isinstance(fit,dict): raise ValueError('CADの寸法情報が不正です')
         self.m,self.assets,self.world,self.photo = m,a,world,photo
         world.seed=m['seed']
         self.cal = cal
-        self.fit=json.loads(robot_assets['fit.json']) if r['id']=='blb-season-2026' and 'fit.json' in robot_assets else None
+        self.fit=fit
         self.correct.set(False)
         self.visuals=visuals
         self.mat = width,height,data
+        if f.get('profile') and (width,height)==(2362,1143):
+            display=ROOT/'local-data'/('display-'+sha256(data).hexdigest()+'.png')
+            if display.is_file():
+                from PIL import Image
+                try:
+                    with Image.open(display) as high:
+                        if high.format=='PNG' and high.size==(4724,2286):
+                            self.mat=(*high.size,high.convert('RGB').tobytes())
+                except OSError: pass
         try:
             from viewport import Renderer
             if self.renderer is None: self.renderer=Renderer()
             self.renderer.load(self.mat,self.visuals,world.scene)
+            self.render_info=f'センサー {width}×{height} / 表示 {self.mat[0]}×{self.mat[1]} / 異方性 {self.renderer.texture.anisotropy:g}倍'
         except Exception as e:
             self.renderer=None
+            self.mat=width,height,data
             self.render_error=str(e)
+            self.render_info='簡易描画 '+self.render_error
         self.frame_size=None
         self.cached = None
         self.invalidate()
@@ -742,6 +762,7 @@ class Studio:
                     t.pop('delivery')
         self.ranked=[]
         self.results=[]
+        if self.program.get()=='検索した経路': self.program.set('検索した経路（未選択）')
         self.choice.set('')
         self.choice.configure(values=[])
         self.commands = []
@@ -1007,7 +1028,7 @@ class Studio:
     def run_selected(self):
         if self.running: return
         choice=self.program.get()
-        if choice=='検索した経路': return self.generated_run()
+        if choice.startswith('検索した経路'): return self.generated_run()
         if choice=='外部C++': return self.external_run()
         if choice==first_run.LABEL:
             if self.correct.get(): return self.status.set('サンプルでは補正を解除してください')
@@ -1028,9 +1049,12 @@ class Studio:
             return
         label=path or ('ZIP内drive.cpp と試験用 line(100,50)・60mm/720カウント' if self.folder.is_file() else self.folder/'program.h')
         key = (self.m['id'],str(self.folder),digest)
-        if key not in self.trusted and not messagebox.askyesno('信頼の確認',f'{label}\n{self.folder}\n{digest}\nこのフォルダーの C++ を信頼し、PC 権限でビルド・実行しますか？\n合成設定のみ。実機への書き込みはありません。'):
+        if key not in self.trusted and not messagebox.askyesno('信頼の確認',
+                f'{Path(label).name} と制御コードをPC権限でビルド・実行しますか？',
+                detail=f'{self.folder}\n{label}\nSHA-256 {digest}\n合成設定のみ。実機への書き込みはありません。'):
             return
         self.trusted.add(key)
+        self.program.set('外部C++' if external else '検索した経路' if program else 'MOTION program.h')
         self.reset()
         try:
             source = files.get('program.h',files.get('selected.h'))
@@ -1126,8 +1150,10 @@ class Studio:
         else: self.root.destroy()
 
     def poll(self):
-        self.choice.configure(state='disabled' if self.running else 'readonly')
-        self.selector.configure(state='disabled' if self.running else 'readonly')
+        if self.choice.instate(['disabled'])!=self.running:
+            self.choice.configure(state='disabled' if self.running else 'readonly')
+        if self.selector.instate(['disabled'])!=self.running:
+            self.selector.configure(state='disabled' if self.running else 'readonly')
         while not self.events.empty():
             pose,msg = self.events.get()
             if msg=='cad':
@@ -1342,6 +1368,13 @@ class Studio:
 
 
 if __name__ == '__main__':
+    # Windowsの作業領域に合わせ、タスクバーに操作列が隠れないようにする。
+    import sys
+    if sys.platform=='win32':
+        import ctypes
+        try: ctypes.windll.user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))
+        except AttributeError: pass
     root = tk.Tk()
     Studio(root)
+    if sys.platform=='win32': root.state('zoomed')
     root.mainloop()

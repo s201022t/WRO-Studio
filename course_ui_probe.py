@@ -28,9 +28,25 @@ def wait():
             raise TimeoutError(s.status.get())
     root.update()
 
-def check(name,points):
+def check(name,points,start=None):
     click('フィールド')
     click(name)
+    if start:
+        click('配置をシャッフル')
+        click('配置を直接編集')
+        a,b=s.project_point(*s.world.field['startPose'][:2])
+        x,y=s.project_point(*start[:2])
+        s.canvas.event_generate('<Button-1>',x=round(a),y=round(b))
+        s.canvas.event_generate('<B1-Motion>',x=round(x),y=round(y))
+        s.canvas.event_generate('<ButtonRelease-1>',x=round(x),y=round(y))
+        root.update()
+        from unittest.mock import patch
+        with patch('studio.simpledialog.askfloat',return_value=start[2]):
+            s.canvas.event_generate('<Button-3>',x=round(x),y=round(y))
+        root.update()
+        pose=s.world.field['startPose']
+        assert hypot(pose[0]-start[0],pose[1]-start[1])<3 and abs(pose[5]-3.14159265)<.001,pose
+        print('開始姿勢',pose,'seed',s.m['seed'],flush=True)
     click('経路')
     if points:
         while s.m['targets']: click('最後の点を削除')
@@ -70,6 +86,11 @@ if __name__=='__main__':
         root.update()
         with TemporaryDirectory(dir=ROOT/'.build') as tmp:
             s.local=Path(tmp)/'preferences.json'
+            import sys
+            if '--changed' in sys.argv:
+                check('Senior 2026 機体付き',[(315,187),(210,187)],(430,187,180))
+                check('Junior 2026 機体付き',[(551,573),(480,573)],(630,573,180))
+                sys.exit(0)
             check('合成フォーク搬送',[])
             check('Senior 2026 機体付き',[(325,187),(451,187)])
             check('Junior 2026 機体付き',[(566,573),(628,573)])

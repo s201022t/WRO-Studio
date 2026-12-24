@@ -32,6 +32,26 @@ def part(b,color):
                 color=b.get('color',color).lower(),sphere=b.get('shape')=='sphere')
 
 
+def prepare_display(level):
+    """公式マットからローカル専用の表示画像を作る。物理の反射率には使わない。"""
+    from contextlib import closing
+    import pypdfium2 as pdf
+    source=next((REF/'wro-official/2026'/level).glob('*Printing-File.pdf'))
+    with closing(pdf.PdfDocument(source)) as doc:
+        page=doc[0]
+        if not np.allclose(np.array(page.get_size())*25.4/72,[2362,1143],atol=.1):
+            raise ValueError('マットの寸法不一致')
+        raw=page.render(scale=25.4/72).to_pil().convert('RGB').resize((2362,1143))
+        key=sha256(raw.tobytes()).hexdigest()
+        path=OUT/('display-'+key+'.png')
+        if not path.exists():
+            high=page.render(scale=2*25.4/72).to_pil().convert('RGB').resize((4724,2286))
+            data=BytesIO()
+            high.save(data,'PNG')
+            save_new(path,data.getvalue())
+    return path
+
+
 def field(level,seed=42):
     import pypdfium2 as pdf
     from competition import randomize
@@ -157,6 +177,7 @@ def delivery():
 
 def prepare():
     OUT.mkdir(exist_ok=True)
+    for level in ("senior","junior"): prepare_display(level)
     for name,fn in [('senior.wfield',lambda:field('senior')),('junior.wfield',lambda:field('junior')),('season.wrobot',machine),('senior.wproject',lambda:project('senior')),('junior.wproject',lambda:project('junior')),('delivery.wproject',delivery)]:
         p=OUT/name
         if not p.exists(): save_new(p,fn())

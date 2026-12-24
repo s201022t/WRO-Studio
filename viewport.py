@@ -63,6 +63,7 @@ class Renderer:
         self.ctx=gl.create_standalone_context()
         self.program=self.ctx.program(vertex_shader=VERTEX,fragment_shader=FRAGMENT)
         self.fbo=None
+        self.aa=None
         self.texture=None
         self.meshes={}
         self.buffers=[]
@@ -111,6 +112,12 @@ class Renderer:
                 for item in (*self.fbo.color_attachments,self.fbo.depth_attachment): item.release()
                 self.fbo.release()
             self.fbo=self.ctx.simple_framebuffer(pixels,components=4)
+            if self.aa:
+                for item in (*self.aa.color_attachments,self.aa.depth_attachment): item.release()
+                self.aa.release()
+                self.aa=None
+        if preview and self.aa is None and self.ctx.max_samples>=4:
+            self.aa=self.ctx.simple_framebuffer(pixels,components=4,samples=4)
         # マットと各物体の投影範囲を全て含め、空白の上下帯はTkへ転送しない。
         width,height=pixels
         names=tuple(q[0] for q in shapes)
@@ -164,9 +171,10 @@ class Renderer:
                 visible=(boxes[:,0]<x1)&(boxes[:,2]>x0)&(boxes[:,1]<y1)&(boxes[:,3]>y0)
             self.previous=key,centers,rotations,boxes
         self.patch=rect
-        self.fbo.use()
+        target=self.aa if preview and self.aa else self.fbo
+        target.use()
         self.ctx.scissor=rect if visible is not None else None
-        self.fbo.clear(.906,.929,.945,1,viewport=self.ctx.scissor if visible is not None else None)
+        target.clear(.906,.929,.945,1,viewport=self.ctx.scissor if visible is not None else None)
         self.texture.use()
         self.ctx.enable(gl.DEPTH_TEST)
         gpu=m.copy()
@@ -198,4 +206,5 @@ class Renderer:
             self.style[name]=key,tint
             draw(key,pos,rot,1 if key==name else half*2,tint)
         self.ctx.scissor=None
+        if target is not self.fbo: self.ctx.copy_framebuffer(self.fbo,target)
         return self.fbo.read(viewport=rect,components=4,alignment=1)
