@@ -1,0 +1,48 @@
+"""Windowsの開発ツールをインストール先に依存せず探索。"""
+import os
+from pathlib import Path
+from shutil import which
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parent
+
+
+def compiler():
+    tool=which('vcvars64.bat')
+    if tool: return Path(tool)
+    for key in ('ProgramFiles(x86)','ProgramFiles'):
+        if not os.getenv(key): continue
+        parent=Path(os.environ[key])/'Microsoft Visual Studio'
+        vswhere=parent/'Installer/vswhere.exe'
+        if vswhere.exists():
+            result=subprocess.run([str(vswhere),'-latest','-products','*','-requires',
+                'Microsoft.VisualStudio.Component.VC.Tools.x86.x64','-property','installationPath','-utf8'],
+                stdout=subprocess.PIPE,timeout=5,creationflags=subprocess.CREATE_NO_WINDOW)
+            location=result.stdout.decode('utf-8-sig').strip()
+            vc=Path(location)/'VC/Auxiliary/Build/vcvars64.bat'
+            if location and vc.exists(): return vc
+        for vc in sorted(parent.glob('*/*/VC/Auxiliary/Build/vcvars64.bat'),reverse=True): return vc
+    return None
+
+
+def node():
+    candidates=[which('node.exe'),ROOT/'tools/node/node.exe',
+                Path.home()/'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe']
+    return next((str(p) for p in candidates if p and Path(p).is_file()),None)
+
+
+def motion():
+    for folder in (os.getenv('WRO_MOTION_INCLUDE'),ROOT/'local-data/motion/include',
+                   ROOT.parent/'WRO2027/Robot/include',ROOT/'WRO2027/Robot/include'):
+        if folder and (Path(folder)/'motion.h').exists(): return Path(folder).resolve()
+    return next((ROOT/'references/test-robot/source').glob('WRO2027-main*.zip'),ROOT/'local-data/motion/include')
+
+
+def report():
+    return '\n'.join(f'{name}　{v or "未検出"}' for name,v in [
+        ('Python',sys.version.split()[0]),('Node.js',node()),('MSVC',compiler()),
+        ('MOTION',motion() if motion().is_file() or (motion()/'program.h').exists() else None)])
+
+
+if __name__=='__main__': print(report())

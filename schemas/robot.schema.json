@@ -455,6 +455,8 @@
               }
             ]
           },
+          "gearRatio": {"type":"number","exclusiveMinimum":0,"maximum":10000},
+          "encoderSign": {"enum":[1,-1]},
           "counts_per_rev": {
             "type": "object",
             "properties": {
@@ -553,6 +555,7 @@
             "minItems": 6,
             "maxItems": 6
           },
+          "spotReferenceHeight_mm": {"type":"number","exclusiveMinimum":0,"maximum":1000},
           "spot_mm": {
             "type": "object",
             "properties": {
@@ -753,7 +756,7 @@
         ],
         "additionalProperties": false
       },
-      "minItems": 4,
+      "minItems": 2,
       "maxItems": 4
     },
     "imu": {
@@ -767,6 +770,7 @@
           "minItems": 6,
           "maxItems": 6
         },
+        "rateSign": {"enum":[1,-1]},
         "bias_rad_s": {
           "type": "object",
           "properties": {
@@ -956,6 +960,7 @@
         "additionalProperties": false
       }
     },
+    "supportOffset_mm": {"type":"number","exclusiveMinimum":0,"maximum":500},
     "motorParameters": {
       "type": "object",
       "additionalProperties": {

@@ -245,6 +245,114 @@
                 }
               }
             ]
+          },
+          "colliders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "size": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "angles": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[a-fA-F0-9]{6}$"
+                },
+                "sphere": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "offset",
+                "size",
+                "angles",
+                "color",
+                "sphere"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "size": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "angles": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[a-fA-F0-9]{6}$"
+                },
+                "sphere": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "offset",
+                "size",
+                "angles",
+                "color",
+                "sphere"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 48
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
           }
         },
         "required": [
@@ -291,6 +399,11 @@
           "type": "integer",
           "minimum": 0
         },
+        "zones_mm": {
+          "type":"object","additionalProperties":{
+            "type":"array","items":{"type":"number","minimum":0},"minItems":4,"maxItems":4
+          }
+        },
         "movableIds": {
           "type": "array",
           "items": {
@@ -318,6 +431,7 @@
             "type": "string",
             "minLength": 1
           },
+          "placement": {"enum":["center","inside","overlap"]},
           "zone_mm": {
             "type": "array",
             "items": {
@@ -338,6 +452,12 @@
         ],
         "additionalProperties": false
       }
+    },
+    "profile": {
+      "enum": [
+        "senior-2026",
+        "junior-2026"
+      ]
     }
   },
   "required": [

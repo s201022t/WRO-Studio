@@ -18,6 +18,11 @@ def value(item):
     return v
 
 
+def sensor_radius(sensor):
+    h=value(sensor['height_mm'])
+    return .5*value(sensor['spot_mm'])*h/sensor.get('spotReferenceHeight_mm',h)
+
+
 class World:
     dt = .001
 
@@ -28,7 +33,7 @@ class World:
         self.gains = (1,1)
         self.track = value(robot['track_mm'])
         wheels = sorted(robot['wheels'], key=lambda w:w['side'])
-        self.scale = [pi*value(w['diameter_mm'])/value(w['counts_per_rev']) for w in wheels]
+        self.scale = [pi*value(w['diameter_mm'])/(value(w['counts_per_rev'])*w.get('gearRatio',1)*w.get('encoderSign',1)) for w in wheels]
         self.sensors = sorted(robot['lineSensors'],key=lambda s:s['channel'])
         m = robot['motorParameters']
         def param(key,default):
@@ -36,6 +41,7 @@ class World:
             if result is None or not isfinite(result) or result<0:
                 raise ValueError('機体パラメータを確認してください '+key)
             return result
+        self.drive_mass = param('equivalent_drive_mass_kg',0)
         self.voltage = param('battery_voltage_V',1)
         nominal = param('nominal_voltage_V',1)
         if not nominal or ('battery_voltage_V' in m)!=('nominal_voltage_V' in m):
@@ -66,6 +72,12 @@ class World:
         if (cal['robotId']!=self.robot['id'] or cal['robotRevision']!=self.robot['revision']
                 or cal['surfaceId']!=self.field['surfaceId'] or cal['sourceSha256']!=source):
             raise ValueError('補正の機体・版・路面・ソースが一致しません')
+        from records import digest
+        values=dict(robotSha256=digest(self.robot),fieldSha256=digest(self.field),
+                    fieldId=self.field['id'],fieldRevision=str(self.field['revision']))
+        for k,v in values.items():
+            if k in cal['conditions'] and cal['conditions'][k]!=v:
+                raise ValueError('補正の構成条件が一致しません '+k)
         if cal['adoption']=='rejected' or not cal['fitRunIds'] or not cal['holdoutRunIds']:
             raise ValueError('補正の検証条件を確認してください')
         if not cal['conditions'] or cal['corrected']['rmse_mm']>=cal['baseline']['rmse_mm']:
@@ -91,6 +103,8 @@ class World:
         self.history = [(0,0)]
         self.samples = [(0,self.x,self.y,self.yaw,0,0)]
         self.collisions = 0
+        self.touched=set()
+        self.last_touch=-100
         self.touching = False
 
     def adc(self):
@@ -99,7 +113,7 @@ class World:
         for sensor in self.sensors:
             x,y = sensor['pose'][:2]
             px,py = self.x+c*x-s*y,self.y+s*x+c*y
-            radius = value(sensor['spot_mm'])/2
+            radius = sensor_radius(sensor)
             brightness = sum(self.reflectance(px+dx,py+dy) for dx,dy in
                 [(0,0),(radius,0),(-radius,0),(0,radius),(0,-radius)])/5
             if not 0 <= brightness <= 1:
@@ -115,11 +129,12 @@ class World:
                 raise ValueError('PWMが範囲外です')
             goal = self.gains[i]*self.speed*self.voltage_ratio*max(0,abs(pwm)-self.dead)/(1-self.dead)
             self.velocity[i] += self.alpha*((goal if pwm>=0 else -goal)-self.velocity[i])
-            self.travel[i] += self.velocity[i]*self.dt
-        l,r = self.velocity
-        was_touching = self.touching
         self.scene.step(self)
-        self.collisions += int(self.touching and not was_touching)
+        l,r = self.velocity
+        for i in range(2): self.travel[i] += self.velocity[i]*self.dt
+        if self.touching:
+            self.collisions += int(self.seq-self.last_touch>50)
+            self.last_touch=self.seq
         self.seq += 1
         self.samples.append((self.seq*self.dt,self.x,self.y,self.yaw,l,r))
         self.history.append(tuple(round(d/k) for d,k in zip(self.travel,self.scale)))
@@ -127,6 +142,9 @@ class World:
             self.history.pop(0)
 
     def score(self):
+        if self.field.get('profile')=='senior-2026':
+            from competition import evaluate_field
+            return evaluate_field(self.field,self.scene)
         rules=self.field['scoreRules']
         if not rules: return None
         objects={o['id']:b for o,b in zip(self.field['objects'],self.boxes)}
@@ -134,7 +152,15 @@ class World:
         for rule in rules:
             x1,y1,x2,y2=rule['zone_mm']
             x,y=objects[rule['objectId']][:2]
-            if x1<=x<=x2 and y1<=y<=y2: total+=rule['points']
+            from contacts import inside,contact
+            body=objects[rule['objectId']]
+            mode=rule.get('placement','center')
+            if mode=='inside':
+                match=inside((x-x1,y-y1,*body[2:]),(x2-x1,y2-y1))
+            elif mode=='overlap':
+                match=contact(body,((x1+x2)/2,(y1+y2)/2,0,(x2-x1)/2,(y2-y1)/2)) is not None
+            else: match=x1<=x<=x2 and y1<=y<=y2
+            if match: total+=rule['points']
         return total
 
     def measure(self):
@@ -143,7 +169,7 @@ class World:
         speed = [(n-old)*k/(self.dt*max(1,len(self.history)-1))
                  for n,old,k in zip(counts,self.history[0],self.scale)]
         if self.seq%self.period==0 or not self.frames:
-            rate=self.rate+self.bias+(self.rng.gauss(0,self.noise) if self.noise else 0)
+            rate=self.rate*self.robot['imu'].get('rateSign',1)+self.bias+(self.rng.gauss(0,self.noise) if self.noise else 0)
             self.last_sample=(distance,rate,*speed,*counts,*self.adc())
         self.frames.append(self.last_sample)
         distance,rate,*rest=self.frames[0]
@@ -152,6 +178,8 @@ class World:
 
     def tick(self,p):
         frame=self.measure()
+        if len(self.sensors)==2:
+            frame=frame[:-2]+[0,*frame[-2:],0]  # ZIP版は中央2chのみ参照
         p.stdin.write((' '.join(map(str,frame))+'\n').encode())
         p.stdin.flush()
         reply = p.stdout.readline(256).split()

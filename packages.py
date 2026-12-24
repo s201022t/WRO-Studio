@@ -73,6 +73,23 @@ def read_package(source, expected=None, depth=0, budget=None):
         ids = {o['id'] for o in m['objects']}
         if len(ids)!=len(m['objects']) or not set(m['shuffle']['movableIds']) <= ids:
             raise ValueError('物体IDまたは配置参照が不正です')
+        if m.get('profile')=='senior-2026':
+            from collections import Counter
+            from competition import COLORS
+            counts=Counter(o.get('role') for o in m['objects'])
+            if (counts!=dict(tile=24,ball=4,barrier=4,rectangular=1,masonry=1,bowl=1,
+                             frame=1,cell=12,cement=40) or m['size_mm']!=[2362,1143]):
+                raise ValueError('Seniorの物体または寸法が不足しています')
+            for o in m['objects']:
+                if o['role'] in ('tile','cement','cell') and o.get('color') not in COLORS:
+                    raise ValueError('競技色が不正です')
+                if o['role']=='cell' and not o.get('blocks'):
+                    raise ValueError('色紙の表示データがありません')
+            if Counter(o['color'] for o in m['objects'] if o['role']=='cement')!=dict.fromkeys(COLORS,10):
+                raise ValueError('セメントの色別個数が不正です')
+        for k,(x,y,u,v) in m['shuffle'].get('zones_mm',{}).items():
+            if k not in m['shuffle']['movableIds'] or not (x<u<=m['size_mm'][0] and y<v<=m['size_mm'][1]):
+                raise ValueError('ランダム配置の範囲が不正です')
         for rule in m['scoreRules']:
             x1,y1,x2,y2=rule['zone_mm']
             if rule['objectId'] not in ids or x2<=x1 or y2<=y1:
@@ -86,6 +103,14 @@ def read_package(source, expected=None, depth=0, budget=None):
                 child = children[ref['path']]
                 if child['kind'] != key or any(child[k] != ref[k] for k in ('id','revision')):
                     raise ValueError("参照先が一致しません")
+        movable={o['id'] for o in children[m['field']['path']]['objects'] if o['dynamic']}
+        if any(t.get('pushId') and (t['pushId'] not in movable or t['mode']!='straight') for t in m['targets']):
+            raise ValueError('押し搬送には可動物体と前進指定が必要です')
+        for i,t in enumerate(m['targets']):
+            if 'arm' in t and t['arm'][0]>len(children[m['robot']['path']]['servos']):
+                raise ValueError('未搭載のサーボを指定しています')
+            if 'delivery' in t and (i!=len(m['targets'])-1 or t['delivery']['id'] not in {g.get('pushId') for g in m['targets']}):
+                raise ValueError('搬送先は押す物体を指定した経路の最終点に設定してください')
         src = m['source']
         if sha256(assets[src['path']]).hexdigest() != src['sha256']:
             raise ValueError("ソースが一致しません")
@@ -95,7 +120,7 @@ def read_package(source, expected=None, depth=0, budget=None):
                 if path and path not in assets: raise ValueError('機体資産がありません')
         parts = {p['id'] for p in m['parts']}
         if (len(parts) != len(m['parts']) or {w['side'] for w in m['wheels']} != {'left','right'}
-                or {s['channel'] for s in m['lineSensors']} != set(range(4))
+                or sorted(s['channel'] for s in m['lineSensors']) not in ([0,1],[0,1,2,3])
                 or any(s['partId'] not in parts for s in m['servos'])):
             raise ValueError("機体の構成が不正です")
     if kind == 'calibration' and set(m['fitRunIds']).intersection(m['holdoutRunIds']):

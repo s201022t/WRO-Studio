@@ -21,7 +21,9 @@ class Dimensions(unittest.TestCase):
             writer=STEPControl_Writer()
             writer.Transfer(BRepPrimAPI_MakeBox(100,50,30).Shape(),STEPControl_AsIs)
             writer.Write(str(path))
-            mesh=load_mesh(path.read_bytes(),'step')
+            parts=[]
+            mesh=load_mesh(path.read_bytes(),'step',inventory=parts)
+            self.assertEqual(parts[0]['size_mm'],[100,50,30])
             np.testing.assert_allclose(np.ptp(mesh,axis=(0,1)),[100,50,30],atol=.1)
 
     def test_mesh_and_cylinder(self):
@@ -38,3 +40,12 @@ class Dimensions(unittest.TestCase):
         name,center,orientation,_=w.scene.shapes()[0]
         np.testing.assert_allclose(center,[1000,500,30],atol=.01)
         np.testing.assert_allclose(orientation,np.eye(3),atol=.001)
+
+    def test_overview(self):
+        from viewport import overview_mesh
+        tri=np.array([[[0.,0.,0.],[3.,0.,0.],[0.,3.,0.]],
+                      [[.1,.1,0.],[.2,.1,0.],[.1,.2,0.]]])
+        old=tri.copy()
+        coarse=overview_mesh(tri)
+        self.assertEqual(len(coarse),1)
+        np.testing.assert_array_equal(tri,old)

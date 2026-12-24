@@ -20,3 +20,27 @@ T02/T04〜T08継続。contacts.py records.py ui_probe.py を追加。平面矩�
 main・既存差分維持。Studioは start.cmd で起動。docs/09_USAGE.md、docs/10_ACCEPTANCE_STATUS.md と decisions/004-validation.md 参照。タブ式UI、V7検索と候補走行比較、状態復元、立体動力学、CAD、補正比較、走行記録、全32件前後の自動試験群を追加。試験用コードは承認済み d43dae1 固定。実機と外部送信は操作していない。次は最終再試験と残件の確認。実機走行動画は作業ツリーにない。
 ## 23:29 JST 最新
 全体試験33件・V7 14件・サンプル5件成功。UI統合試験も完走。現在の main の未コミット変更を保持、実行中の試験プロセスなし。操作は docs/09_USAGE.md、証跡は docs/evidence/studio-route.jpg と TEST_RESULTS.md。再開時は git status -sb、git diff --stat の後 docs/10_ACCEPTANCE_STATUS.md の残件を参照。次は複雑場面と150%DPIの計測、ライン網経路・曲線の校正条件の検証。実機検証には同一ソースと独立走行動画が必要。外部への再配布は権利確認前に行わない。
+## 2026-12-24 02:48 JST
+main ed9a28f。AGENTS更新。git rev-parse --show-toplevelを使用。local-data は非共有、python -X utf8 import_season.py で生成。python -X utf8 senior_probe.py にて43点（暫定）を確認。次は搬送UIと配布準備。PYTHONPATH=.deps、Python3.12、詳細はdecisions/005-spec.md。別プロジェクト変更なし。
+配布試作 build_release.py --test、V7なしの場合 portable.mjs。次は汎用生成・独立検証と搬送経路。
+mission_probe.py、junction_probe.py、layout_probe.py成功。season-components.wrobot は28ソリッドを付帯。最新ZIPの再生成は ./python.cmd build_release.py --test。
+## 最新　統合仕様ローカル検証後
+
+main の作業ツリーに保存。コミット・外部送信・実機操作なし。実行中の試験なし。リポジトリルートで git rev-parse --show-toplevel、git status -sb、git diff --stat を確認し TASKS.md 冒頭と docs/10_ACCEPTANCE_STATUS.md 末尾を参照。以前の初期ログよりこの項目を優先。
+
+- 起動は start.cmd。local-data/senior.wproject、junior.wproject、delivery.wproject、season.wrobot、season-components.wrobot、archive.wrobot、examples/fork.wproject を用意。公式資料由来データと画面証跡は非共有。実画面は local-data/senior-2d.jpg と senior-3d.jpg。
+- ./python.cmd -m unittest 52成功。./python.cmd integrated_probe.py は許可済み d43dae1 の固定ハッシュで4件成功。./python.cmd build_release.py --test と ./python.cmd release_probe.py dist/WRO-Studio-19e57df100d59d1b.zip を確認。以前の試作ZIPは配布対象外。再ビルド後は出力された新しい名前を使用。
+- 実機精度試験は動画と同じ版の資料が揃うまでBLOCKED。入手後は docs/12_AI.md の独立走行による holdout を最初に実施し、車体終点差、センサー高さ、輪径、支持点を照合する。別PCが利用可能になったら新規展開し setup.cmd → environment.cmd → start.cmd で検証。配布権の未確認部分は docs/13_LICENSES.md。外部公開なし。
+## 再監査中
+MuJoCo 3.8.1を作業コピーの.depsへ導入。再開時は ./python.cmd -m unittest と ./python.cmd integrated_probe.py で補償試走・旧経路を確認。visible_benchmark.py --senior は単独計測する。試験用 .build の内部スクリプトは再配布しない。
+## 最新　搬送と性能の追試終了
+
+mainで差分維持、試験プロセス終了。旧配布物より dist/WRO-Studio-e9dd1f9b66671b4a.zip を優先。初回・更新時は setup.cmd、起動 start.cmd。「工具搬送例」→「経路検索」→「候補の走行比較」→「生成して実行」。MuJoCo 3.8.1、実行用コードは隣接WRO2027 d43dae1。条件は TEST_RESULTS.md 末尾。旧環境149.03 mm→新環境元経路124.3 mm→補償後51.16 mm。暫定43点。60秒平均2D 64.20 / 3D 74.22 FPS。継続時は ./python.cmd mission_probe.py と ./python.cmd integrated_probe.py。次の経路研究では終点で工具が車輪と干渉しないよう工具の向きを変える別進入経路を検討する。元目標・採点を維持。別PC・実機資料の未検証項目は docs/10_ACCEPTANCE_STATUS.md に集約。公開・実機操作なし。
+
+## Senior 工具の向きと離脱経路の追試
+
+前節の51.16 mmを更新。./python.cmd mission_probe.py で3.98 mmを再現。候補比較から斜め後退・再進入を選択。次は visible_benchmark.py --senior と integrated_probe.py、配布試験。旧ZIPにはこの変更なし。
+
+## 2026-12-24　画面更新と配布確認
+
+main、最新 dist/WRO-Studio-41586657c64a1904.zip。工具43点、車体差3.98 mm。実行中平均97.81 FPS、常時60未達。全試験終了。再開は ./python.cmd integrated_probe.py --live --delivery --timing で下位フレームの計測、./python.cmd visible_benchmark.py --senior は単独で実行。実機・別PC・公開に関する制限は受入表参照。

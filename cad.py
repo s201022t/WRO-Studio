@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 
-def step_mesh(data):
+def step_mesh(data,inventory=None):
     from OCP.STEPControl import STEPControl_Reader
     from OCP.IFSelect import IFSelect_RetDone
     from OCP.BRepMesh import BRepMesh_IncrementalMesh
@@ -23,6 +23,19 @@ def step_mesh(data):
         if reader.ReadFile(str(path))!=IFSelect_RetDone or not reader.TransferRoots():
             raise ValueError('STEPを読み込めません')
         shape=reader.OneShape()
+        if inventory is not None:
+            from OCP.Bnd import Bnd_Box
+            from OCP.BRepBndLib import BRepBndLib
+            from OCP.TopAbs import TopAbs_SOLID
+            solids=TopExp_Explorer(shape,TopAbs_SOLID)
+            while solids.More():
+                bounds=Bnd_Box()
+                BRepBndLib.Add_s(solids.Current(),bounds,False)
+                if not bounds.IsVoid():
+                    lo,hi=np.asarray(bounds.Get()).reshape(2,3)
+                    inventory.append(dict(index=len(inventory),center_mm=((hi+lo)/2).round(4).tolist(),
+                                          size_mm=(hi-lo).round(4).tolist(),role='unknown'))
+                solids.Next()
         BRepMesh_IncrementalMesh(shape,.25,False,.3,False).Perform()
         it=TopExp_Explorer(shape,TopAbs_FACE)
         triangles=[]
@@ -33,14 +46,15 @@ def step_mesh(data):
                 tr=loc.Transformation()
                 for n in range(1,mesh.NbTriangles()+1):
                     triangles.append([mesh.Node(i).Transformed(tr).Coord() for i in mesh.Triangle(n).Get()])
+                    if len(triangles)>500000: raise ValueError('CADは50万面までです')
             it.Next()
         return np.asarray(triangles)
 
 
-def load_mesh(data,ext,scale=1):
+def load_mesh(data,ext,scale=1,inventory=None):
     if len(data)>64*1024**2: raise ValueError('CADは64 MiB以下にしてください')
     if ext in ('step','stp'):
-        triangles=step_mesh(data)
+        triangles=step_mesh(data,inventory)
     elif ext in ('glb','stl'):
         import trimesh
         if ext=='glb':

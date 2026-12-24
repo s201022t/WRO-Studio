@@ -1,4 +1,4 @@
-"""SI 単位の立体接触。機体基部は平面3自由度。"""
+"""SI 単位の立体接触。機体基部は平面3自由度、支持点指定時は6自由度。"""
 from math import atan2,cos,sin,hypot
 from xml.etree.ElementTree import Element, SubElement as sub, tostring
 import mujoco as mj
@@ -42,19 +42,31 @@ class Scene:
     def __init__(self,robot,field,meshes=None):
         xml=Element('mujoco')
         sub(xml,'compiler',angle='radian',eulerseq='XYZ')
-        sub(xml,'option',timestep='.001',integrator='implicitfast',cone='elliptic')
+        opt=sub(xml,'option',timestep='.001',integrator='implicitfast',cone='elliptic')
+        self.sleeping=bool(field.get('profile')) and hasattr(mj.mjtEnableBit,'mjENBL_SLEEP')
+        if self.sleeping: sub(opt,'flag',sleep='enable')
         sub(sub(xml,'default'),'geom',solref='.002 1',solimp='.98 .999 .001')
         resources=sub(xml,'asset')
         meshes=meshes or {}
         space=sub(xml,'worldbody')
-        sub(space,'geom',name='floor',type='plane',size='0 0 .01')
+        self.support=robot.get('supportOffset_mm',0)*.001
+        sub(space,'geom',name='floor',type='plane',size='0 0 .01',contype='9' if self.support else '1')
         w,h=meters(field['size_mm'])
         for x,y,a,b in [(-.01,h/2,.01,h/2),(w+.01,h/2,.01,h/2),
                         (w/2,-.01,w/2,.01),(w/2,h+.01,w/2,.01)]:
             sub(space,'geom',type='box',conaffinity='3',pos=nums([x,y,.25]),size=nums([a,b,.25]))
         base=sub(space,'body',name='base')
+        if self.sleeping: base.set('sleep','never')
         for kind,axis in [('slide','1 0 0'),('slide','0 1 0'),('hinge','0 0 1')]:
             sub(base,'joint',type=kind,axis=axis)
+        if self.support:
+            for kind,axis in [('slide','0 0 1'),('hinge','1 0 0'),('hinge','0 1 0')]:
+                sub(base,'joint',type=kind,axis=axis)
+            points=[(x,0) for x in (-self.support,self.support)]
+            points.extend(tuple(meters(w['pose'][:2])) for w in sorted(robot['wheels'],key=lambda w:w['side']))
+            for i,(x,y) in enumerate(points):
+                sub(base,'geom',type='sphere',name='support'+str(i),pos=nums([x,y,.004]),
+                    size='.004',mass='0',condim='1',priority='2',solref='.008 1',solimp='.9 .95 .001',contype='0',conaffinity='8')
         actuators=sub(xml,'actuator')
         parts={p['id']:p for p in robot['parts']}
         self.servos=robot['servos']
@@ -69,6 +81,7 @@ class Scene:
                 hinge.attrib.update(range=nums(s['limits_rad']),limited='true')
                 sub(actuators,'position',joint=name,kp='1.2',kv='.025',forcerange='-.15 .15',forcelimited='true')
             else:
+                hinge.attrib.update(frictionloss='.012',solreffriction='.002 1',solimpfriction='.999 .9999 .001')
                 sub(actuators,'velocity',joint=name,kv='.05',forcerange='-.15 .15',forcelimited='true')
             attrs=pose_attrs(p['pose'])
             attrs['pos']=nums(meters(p['pose'][:3])-anchor)
@@ -87,17 +100,94 @@ class Scene:
                 size=nums(meters([p['diameter_mm']['value'],p['width_mm']['value']])/2))
             self.robot_geoms.append(name)
         self.objects=[]
+        self.visual_parts=[]
+        self.colors={}
+        self.spheres=set()
         for i,o in enumerate(field['objects']):
-            b=sub(space,'body',**pose_attrs(o['pose']))
+            name='item'+str(i)
+            b=sub(space,'body',name=name,**pose_attrs(o['pose']))
             if o['dynamic']: sub(b,'freejoint')
             name='item'+str(i)
-            solid(b,o,resources,meshes,name=name,friction=nums([o['friction']['value'],.002,.0001]),conaffinity='3')
+            if 'colliders' in o:
+                from math import prod
+                parts=o['colliders']
+                volumes=[prod(g['size']) for g in parts]
+                for j,g in enumerate(parts):
+                    size=meters(g['size'])/2
+                    if g['sphere']: size=size[:1]
+                    sub(b,'geom',name=name+'_'+str(j),type='sphere' if g['sphere'] else 'box',
+                        pos=nums(meters(g['offset'])),euler=nums(g['angles']),size=nums(size),
+                        mass=nums([o['mass_kg']['value']*volumes[j]/sum(volumes)]),
+                        friction=nums([o['friction']['value'],.002,.0001]),conaffinity='3')
+                for j,g in enumerate(o.get('blocks',parts)):
+                    label=name+'v'+str(j)
+                    self.colors[label]=g['color']
+                    if g['sphere']: self.spheres.add(label)
+                    self.visual_parts.append(label)
+                    sub(b,'geom',name=label,type='box',pos=nums(meters(g['offset'])),
+                        euler=nums(g['angles']),size=nums(meters(g['size'])/2),mass='0',
+                        contype='0',conaffinity='0')
+            else:
+                self.visual_parts.append(name)
+                solid(b,o,resources,meshes,name=name,friction=nums([o['friction']['value'],.002,.0001]),conaffinity='3')
             self.objects.append(name)
         self.model=mj.MjModel.from_xml_string(tostring(xml,encoding='unicode'))
         self.data=mj.MjData(self.model)
+        if self.support:
+            self.drive_points=[self.model.geom('support'+str(i)).id for i in (2,3)]
+            com=robot.get('centerOfMass_mm')
+            if com and None not in com:
+                mj.mj_forward(self.model,self.data)
+                base=self.model.body('base').id
+                offset=meters(com)-self.data.subtree_com[base]
+                self.model.body_ipos[base]+=offset*self.model.body_subtreemass[base]/self.model.body_mass[base]
+                mj.mj_setConst(self.model,self.data)
         self.ids={self.model.geom(n).id for n in self.robot_geoms}
+        self.body_ids=[self.model.body(n).id for n in self.objects]
+        self.labels={b:o['id'] for b,o in zip(self.body_ids,field['objects'])}
+        self.robot_mask=np.zeros(self.model.ngeom,dtype=bool)
+        self.robot_mask[list(self.ids)]=True
+        self.drawnames=self.visual_parts+self.robot_geoms
+        self.drawids=np.array([self.model.geom(n).id for n in self.drawnames])
+        self.sizes=self.model.geom_size[self.drawids]*1000
+        self.corrections=[]
+        for i,idx in enumerate(self.drawids):
+            kind=self.model.geom_type[idx]
+            if kind==mj.mjtGeom.mjGEOM_CYLINDER:
+                r,z,_=self.sizes[i]
+                self.sizes[i]=[r,r,z]
+            elif kind==mj.mjtGeom.mjGEOM_MESH:
+                mid=self.model.geom_dataid[idx]
+                correction=np.zeros(9)
+                mj.mju_quat2Mat(correction,self.model.mesh_quat[mid])
+                self.corrections.append((i,correction.reshape(3,3).T,self.model.mesh_pos[mid]*1000))
         self.start=field['startPose']
         self.reset()
+
+    def target_contacts(self,x,y,yaw):
+        # 最終配置の物体を動かさず、目標位置に機体を置けるかを別状態で確認。
+        d=mj.MjData(self.model)
+        d.qpos[:]=self.data.qpos
+        d.qpos[:3]=[x*.001,y*.001,yaw]
+        mj.mj_forward(self.model,d)
+        overlaps=set()
+        for contact in d.contact:
+            if contact.dist>=-1.e-5: continue
+            a,b=contact.geom
+            if b in self.ids: a,b=b,a
+            if a in self.ids and b not in self.ids:
+                key=self.labels.get(self.model.geom_bodyid[b])
+                if key is not None: overlaps.add(key)
+        return sorted(overlaps)
+
+    def scoring_state(self):
+        # 休止中の物体も採点する。ライブのデータや速度、接触履歴には書き込まない。
+        if not self.sleeping: return self.data
+        snapshot=mj.MjData(self.model)
+        snapshot.qpos[:]=self.data.qpos
+        snapshot.qvel[:]=self.data.qvel
+        mj.mj_forward(self.model,snapshot)
+        return snapshot
 
     def reset(self):
         mj.mj_resetData(self.model,self.data)
@@ -130,8 +220,9 @@ class Scene:
         lateral=-sn*vx+c*vy
         mass=world.robot['mass_kg']['value']
         limit=world.robot['motorParameters']['friction']['value']*mass*9.80665/2
-        d.qfrc_applied[:3]=0
-        for speed,sign in zip(world.velocity,(1,-1)):
+        d.qfrc_applied[:6 if self.support else 3]=0
+        for i,(speed,sign) in enumerate(zip(world.velocity,(1,-1))):
+            if self.support and d.geom_xpos[self.drive_points[i],2]>.0041: continue
             y=sign*world.track*.0005
             slip=speed*.001-(forward-omega*y)
             fx=slip*mass/(2*.006)
@@ -140,30 +231,31 @@ class Scene:
             d.qfrc_applied[0]+=(c*fx-sn*fy)*scale
             d.qfrc_applied[1]+=(sn*fx+c*fy)*scale
             d.qfrc_applied[2]-=y*fx*scale
+            if world.drive_mass:
+                world.velocity[i]-=slip*1000*min(1.,scale*world.dt*mass/(.012*world.drive_mass))
         mj.mj_step(self.model,d)
-        world.touching=any(int(c.geom1) in self.ids or int(c.geom2) in self.ids for c in d.contact)
+        world.touching=bool(d.ncon and self.robot_mask[d.contact.geom].any())
+        if world.touching:
+            pairs=d.contact.geom
+            for g in pairs[self.robot_mask[pairs].any(axis=1)].flat:
+                if not self.robot_mask[g]:
+                    world.touched.add(self.labels.get(self.model.geom_bodyid[g],None))
         world.x,world.y,world.yaw=float(d.qpos[0]*1000),float(d.qpos[1]*1000),float(d.qpos[2])
         world.rate=float(d.qvel[2])
-        for i,name in enumerate(self.objects):
-            g=d.geom(name)
-            world.boxes[i]=(float(g.xpos[0]*1000),float(g.xpos[1]*1000),
-                            atan2(g.xmat[3],g.xmat[0]),*world.boxes[i][3:])
+        if len(self.body_ids)<10 or world.seq%16==15:
+            self.sync_boxes(world)
+
+    def sync_boxes(self,world):
+        if not self.body_ids: return
+        p=self.data.xpos[self.body_ids,:2]*1000
+        a=self.data.xmat[self.body_ids]
+        yaw=np.arctan2(a[:,3],a[:,0])
+        world.boxes=[(x,y,t,*b[3:]) for (x,y),t,b in zip(p.tolist(),yaw.tolist(),world.boxes)]
 
     def shapes(self):
-        result=[]
-        for name in self.objects+self.robot_geoms:
-            g=self.data.geom(name)
-            size=self.model.geom(name).size
-            if self.model.geom(name).type[0]==mj.mjtGeom.mjGEOM_CYLINDER:
-                size=[size[0],size[0],size[1]]
-            pos=g.xpos.copy()
-            rot=g.xmat.copy().reshape(3,3)
-            model_geom=self.model.geom(name)
-            if model_geom.type[0]==mj.mjtGeom.mjGEOM_MESH:
-                mid=model_geom.dataid[0]
-                correction=np.zeros(9)
-                mj.mju_quat2Mat(correction,self.model.mesh_quat[mid])
-                rot=rot@correction.reshape(3,3).T
-                pos-=rot@self.model.mesh_pos[mid]
-            result.append((name,pos*1000,rot,np.array(size)*1000))
-        return result
+        pos=self.data.geom_xpos[self.drawids]*1000
+        rot=self.data.geom_xmat[self.drawids].reshape(-1,3,3)
+        for i,correction,offset in self.corrections:
+            rot[i]=rot[i]@correction
+            pos[i]-=rot[i]@offset
+        return list(zip(self.drawnames,pos,rot,self.sizes))

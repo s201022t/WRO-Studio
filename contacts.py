@@ -61,12 +61,26 @@ def layout(robot,field,seed=None):
     bodies = [(*start[:2],start[5],*extent(robot))]
     size = result['size_mm']
     if not inside(bodies[0],size): raise ValueError('開始位置が範囲外です')
+    if field.get('profile'):
+        if seed is not None and field['profile']=='senior-2026':
+            from competition import randomize
+            randomize(result,seed)
+        # 立体の積み重ねとフレーム内の色紙を許可する
+        for item in result['objects']:
+            x,y=item['pose'][:2]
+            if not 0<=x<=size[0] or not 0<=y<=size[1]: raise ValueError('物体が範囲外です')
+        return result
     movable = set(result['shuffle']['movableIds']) if seed is not None else set()
     rng = Random(seed)
     for obj in sorted(result['objects'],key=lambda o:o['id'] in movable):
         for _ in range(500 if obj['id'] in movable else 1):
             if obj['id'] in movable:
-                obj['pose'][:2] = [rng.uniform(0,d) for d in size]
+                zone=result['shuffle'].get('zones_mm',{}).get(obj['id'],(0,0,*size))
+                b=box(obj)
+                rx,ry=radius(b,1,0),radius(b,0,1)
+                x,y,u,v=zone
+                if u-x<2*rx or v-y<2*ry: raise ValueError('配置領域が狭すぎます')
+                obj['pose'][:2]=[rng.uniform(x+rx,u-rx),rng.uniform(y+ry,v-ry)]
             body = box(obj)
             if inside(body,size) and not any(contact(b,body) for b in bodies):
                 bodies.append(body)

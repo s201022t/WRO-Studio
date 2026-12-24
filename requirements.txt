@@ -3,12 +3,16 @@ attrs==26.1.0
 cadquery-ocp-novtk==7.8.1.1.post1
 etils==1.15.0
 fsspec==2026.9.0
+glcontext==3.0.0
 glfw==2.11.1
 jsonschema==4.25.1
 jsonschema-specifications==2025.9.1
-mujoco==3.3.7
+moderngl==5.12.0
+mujoco==3.8.1
 numpy==2.2.6
+pillow==11.3.0
 PyOpenGL==4.0.0
+pypdfium2==4.30.0
 referencing==0.37.0
 rpds-py==2026.9.1
 trimesh==4.8.3

@@ -1,3 +1,5 @@
+import environment
+from contextlib import contextmanager
 import base64
 from evaluation import evaluate,assess
 import json
@@ -22,6 +24,24 @@ from host import launch, snapshot
 from world import World, cos, sin
 
 
+@contextmanager
+def playback_timer():
+    """走行中だけWindowsのタイマー精度を要求し、停止・例外時も戻す。"""
+    import sys
+    timer=None
+    if sys.platform=='win32':
+        import ctypes
+        try:
+            mm=ctypes.windll.winmm
+            if mm.timeBeginPeriod(1)==0: timer=mm
+        except (OSError,AttributeError):
+            pass
+    try:
+        yield
+    finally:
+        if timer is not None: timer.timeEndPeriod(1)
+
+
 class Studio:
     def __init__(self, root,restore=True):
         self.root = root
@@ -29,9 +49,12 @@ class Studio:
         root.geometry(f'{min(1080,root.winfo_screenwidth()-36)}x{min(680,root.winfo_screenheight()-115)}')
         self.events = queue.Queue()
         self.trusted = set()
+        self.renderer=None
+        self.angle=0
+        self.tilt=.76
         self.zoom = 1
         self.pan = (0,0)
-        self.folder = ROOT.parent/'WRO2027/Robot/include'
+        self.folder = environment.motion()
         self.running = self.close_pending = self.reset_pending = False
         self.stop = threading.Event()
         self.status = tk.StringVar(value='待機中')
@@ -68,11 +91,23 @@ class Studio:
         ttk.Label(controls,textvariable=self.status).pack(side='left',padx=10)
         left=tk.Frame(root,bg='#183448',pady=12)
         left.pack(side='left',fill='y')
+        sidebar=ttk.Frame(root)
+        sidebar.pack(side='right',fill='y')
+        self.options=tk.Canvas(sidebar,highlightthickness=0,width=200,bg='#f8fafc',yscrollincrement=15)
+        scroll=ttk.Scrollbar(sidebar,command=self.options.yview)
+        self.options.configure(yscrollcommand=scroll.set)
+        scroll.pack(side='right',fill='y')
+        self.options.pack(side='left',fill='y')
+        self.panelbox=ttk.Frame(self.options)
+        self.options.create_window(0,0,window=self.panelbox,anchor='nw')
+        def reflow(event):
+            self.options.configure(width=event.width,scrollregion=(0,0,event.width,event.height))
+        self.panelbox.bind('<Configure>',reflow)
         self.panels={}
         for title in ('シミュレーション','経路','機体','フィールド'):
             ttk.Radiobutton(left,text=title,value=title,variable=self.mode,style='Nav.TRadiobutton',
                             command=self.switch).pack(fill='x')
-            panel=ttk.Frame(root,padding=12)
+            panel=ttk.Frame(self.panelbox,padding=12)
             self.panels[title]=panel
             ttk.Label(panel,text=title,font=('Yu Gothic UI',12,'bold')).pack(anchor='w',pady=(0,12))
         sim,routebar,robot,field=self.panels.values()
@@ -80,8 +115,12 @@ class Studio:
             ttk.Button(parent,text=label,command=cmd,style='Main.TButton' if main else 'TButton').pack(fill='x',pady=3)
         ttk.Label(sim,textvariable=self.details,wraplength=168,justify='left').pack(anchor='w',pady=(0,12))
         button(sim,'制御フォルダー',self.choose)
+        button(sim,'参考ZIPを選択',self.select_archive)
+        button(sim,'外部C++を実行',self.external_run)
+        button(sim,'環境情報',lambda:messagebox.showinfo('実行環境',environment.report()))
         button(sim,'走行結果を保存',self.export_run)
         button(sim,'走行を比較',self.compare_runs)
+        button(sim,'採点の内訳',self.show_score)
         ttk.Checkbutton(routebar,text='クリックで目標追加',variable=self.edit).pack(anchor='w')
         ttk.Label(routebar,text='右クリックで点を編集',foreground='#587384').pack(anchor='w',pady=5)
         button(routebar,'最後の点を削除',self.remove)
@@ -98,14 +137,19 @@ class Studio:
         button(robot,'機体を書き出す',lambda:self.export_file('robot','wrobot'))
         ttk.Separator(robot).pack(fill='x',pady=10)
         button(robot,'補正を開く',lambda:self.import_file('calibration','wcal'))
+        button(robot,'試用履歴から選ぶ',self.cal_history)
         button(robot,'補正の比較',self.compare)
         button(robot,'補正を書き出す',lambda:self.export_file('calibration','wcal'))
         ttk.Checkbutton(robot,text='走行時に補正を試用',variable=self.correct).pack(anchor='w',pady=6)
+        for level in ('senior','junior','delivery'):
+            path=ROOT/'local-data'/(level+'.wproject')
+            if path.exists(): button(field,'工具搬送例' if level=='delivery' else level.title()+' 2026 機体付き',lambda p=path:self.open_season(p))
         button(field,'フィールドを開く',lambda:self.import_file('field','wfield'))
         button(field,'寸法と開始位置',self.field_settings)
         button(field,'配置をシャッフル',self.shuffle)
         button(field,'物体を移動',self.move_item)
         button(field,'フィールドを書き出す',lambda:self.export_file('field','wfield'))
+        button(field,'合成フォーク搬送',lambda:self.open_season(ROOT/'examples/fork.wproject'))
         self.canvas=tk.Canvas(root,bg='#e7edf1',highlightthickness=0)
         self.canvas.pack(fill='both',expand=True)
         self.switch()
@@ -121,7 +165,11 @@ class Studio:
             if len(path.drive)!=2 or not path.is_absolute(): raise ValueError
             self.load(path)
         except Exception:
-            self.load(ROOT/'examples/demo.wproject')
+            local=ROOT/'local-data/senior.wproject'
+            self.load(local if restore and local.exists() else ROOT/'examples/demo.wproject')
+        self.canvas.bind('<Double-Button-2>',lambda e:self.home())
+        self.canvas.bind('<Shift-Button-1>',self.orbit_start)
+        self.canvas.bind('<Shift-B1-Motion>',self.orbit)
         self.canvas.bind('<MouseWheel>',self.wheel)
         self.canvas.bind('<Button-3>',self.edit_target)
         self.canvas.bind('<Button-2>',lambda e:setattr(self,'origin',(e.x-self.pan[0],e.y-self.pan[1])))
@@ -137,7 +185,8 @@ class Studio:
 
     def switch(self):
         for panel in self.panels.values(): panel.pack_forget()
-        self.panels[self.mode.get()].pack(side='right',fill='y',before=self.canvas)
+        self.panels[self.mode.get()].pack()
+        self.options.yview_moveto(0)
         if self.mode.get()!='経路': self.edit.set(False)
 
     def load(self,path):
@@ -158,8 +207,44 @@ class Studio:
         path = filedialog.askopenfilename(filetypes=[(ext,'*.'+ext)])
         if not path: return
         try:
-            self.install(*replace_asset(self.m,self.assets,key,Path(path).read_bytes()))
+            m,a=replace_asset(self.m,self.assets,key,Path(path).read_bytes())
+            if key=='field' and m['field']['id']!=self.m['field']['id']:
+                if m['targets'] and not messagebox.askokcancel('経路点の初期化','別のフィールドに切り替えるため、現在の経路点を外します。'):
+                    return
+                m['targets']=[]
+                m['seed']=read_package(BytesIO(a[m['field']['path']]))[0]['shuffle']['seed']
+            if key=='robot' and any('arm' in t for t in m['targets']):
+                if not messagebox.askokcancel('機体の変更','別の機体で誤った指令を出さないよう、経路点のアーム指定を外します。'):
+                    return
+                for target in m['targets']: target.pop('arm',None)
+            self.install(m,a)
         except Exception as e: messagebox.showerror('取込失敗',str(e)[:400])
+
+    def cal_history(self):
+        if self.running: return
+        try:
+            folder=ROOT/'local-data/calibration-history'
+            rows=[]
+            for path in sorted(folder.glob('*.wcal'),key=lambda p:p.stat().st_mtime,reverse=True):
+                cal=read_package(path,'calibration')[0]
+                if cal['robotId']==self.world.robot['id']:
+                    rows.append((path,cal))
+            if not rows: return messagebox.showinfo('試用履歴','この機体の試用履歴はありません')
+            labels=[f"{i}　{c['name']}　版{c['revision']}　機体版{c['robotRevision']}" for i,(_,c) in enumerate(rows,1)]
+            popup=tk.Toplevel(self.root)
+            popup.title('試用履歴')
+            listing=tk.Listbox(popup,width=56,height=12)
+            listing.pack(fill='both',expand=True)
+            listing.insert('end',*labels)
+            def apply():
+                if not listing.curselection() or self.running: return
+                path=rows[listing.curselection()[0]][0]
+                try:
+                    self.install(*replace_asset(self.m,self.assets,'calibration',path.read_bytes()))
+                    popup.destroy()
+                except Exception as e: messagebox.showerror('復元失敗',str(e)[:300])
+            ttk.Button(popup,text='この版を読み込む',command=apply).pack(fill='x')
+        except Exception as e: messagebox.showerror('履歴の読込失敗',str(e)[:300])
 
     def dimensions(self):
         r=self.world.robot
@@ -177,13 +262,36 @@ class Studio:
             if ext=='stl':
                 scale=simpledialog.askfloat('STL単位','1単位あたりのmm',initialvalue=1,minvalue=.000001)
                 if scale is None: return
-            mesh=load_mesh(Path(path).read_bytes(),ext,scale)
+            self.running=True
+            self.stop.clear()
+            self.status.set('CADを解析中')
+            def work():
+                try:
+                    parts=[]
+                    if Path(path).stat().st_size>64*1024**2: raise ValueError('CADは64 MiB以下にしてください')
+                    raw=Path(path).read_bytes()
+                    mesh=load_mesh(raw,ext,scale,parts)
+                    self.events.put(((mesh,parts,sha256(raw).hexdigest()),'cad'))
+                except Exception as e:
+                    self.events.put((e,'cad'))
+            threading.Thread(target=work).start()
+        except Exception as e:
+            self.running=False
+            messagebox.showerror('CAD読込失敗',str(e)[:400])
+
+    def finish_cad(self,result):
+        try:
+            if isinstance(result,Exception): raise result
+            mesh,parts,digest=result
             dims=np.ptp(mesh,axis=(0,1))
             if not messagebox.askokcancel('車体寸法','%.2f × %.2f × %.2f mm\n車体中心に合わせて外接箱を接触形状に使用します。質量と車輪・関節位置は維持します。'%tuple(dims)): return
             r,assets,_=read_package(BytesIO(self.assets[self.m['robot']['path']]),'robot')
             base=next(p for p in r['parts'] if p['id'] not in {s['partId'] for s in r['servos']})
             from uuid import uuid4
             name='visual/'+uuid4().hex+'.glb'
+            report=name+'.json'
+            assets[report]=json.dumps(dict(cadSha256=digest,solids=parts)).encode()
+            r['assets'].append(dict(path=report,sha256=sha256(assets[report]).hexdigest()))
             assets[name]=visual_glb(mesh)
             base['visual']=name
             base['shape']=dict(kind='box',size_mm=dims.tolist())
@@ -255,6 +363,21 @@ class Studio:
         except ValueError: return messagebox.showerror('入力エラー','数値を2個入力してください')
         self.commit_field(f)
 
+    def show_score(self):
+        if self.running: return self.status.set('走行終了後に採点できます')
+        w=self.world
+        if w.field.get('profile')=='senior-2026':
+            from competition import score_sheet
+            scores=score_sheet(w.field,w.scene)
+            names=dict(rectangular='角ごて',masonry='左官ごて',bowl='セメント容器',
+                       mosaic='モザイク',cement='セメント',barriers='バリア',total='合計')
+            rows=[f'{names[k]}　{v} 点' for k,v in scores.items()]
+            rows.append('位置と接触からの暫定判定です。破損と失格は判定しません。')
+        else:
+            score=w.score()
+            rows=['採点規則がありません' if score is None else f'合計　{score:g} 点']
+        messagebox.showinfo('現在の暫定得点','\n'.join(rows))
+
     def compare_runs(self):
         from metrics import compare
         try:
@@ -264,7 +387,7 @@ class Studio:
                 if not path: return
                 runs.append(read_package(path,'run'))
             result=compare(*runs)
-            messagebox.showinfo('走行比較','共通観測点 %(n)d 件\n位置RMSE %(rmse_mm).2f mm\n95パーセンタイル %(p95_mm).2f mm\n最大 %(max_mm).2f mm\n最大横ずれ %(lateral_mm).2f mm\n最終観測点差 %(endpoint_mm).2f mm\n角度差 %(endpoint_rad).4f rad\n時間差 %(time_error_s).3f 秒'%result)
+            messagebox.showinfo('走行比較','共通観測点 %(n)d 件\n位置RMSE %(rmse_mm).2f mm\n95パーセンタイル %(p95_mm).2f mm\n最大 %(max_mm).2f mm\n最大横ずれ %(lateral_mm).2f mm\n最終観測点差 %(endpoint_mm).2f mm\n角度差 %(endpoint_rad).4f rad\n時間差 %(time_error_s).3f 秒\n最大加速差 %(accel_delta).1f mm/s²・最大減速差 %(brake_delta).1f mm/s²\n終点方向の行き過ぎ差 %(overshoot_delta).1f mm'%result)
         except Exception as e: messagebox.showerror('比較できません',str(e)[:400])
 
     def compare(self):
@@ -333,18 +456,36 @@ class Studio:
                 d,_,hmm=shape['size_mm']
                 visuals[name]=trimesh.creation.cylinder(radius=d/2,height=hmm,sections=16).triangles
         world = World(r,f,sample,meshes)
+        if f.get('profile')=='senior-2026' and 'frame.stl' in assets:
+            visuals['official_frame']=load_mesh(assets['frame.stl'],'stl')
         self.m,self.assets,self.world,self.photo = m,a,world,photo
         world.seed=m['seed']
         self.cal = cal
         self.correct.set(False)
         self.visuals=visuals
         self.mat = width,height,data
+        try:
+            from viewport import Renderer
+            if self.renderer is None: self.renderer=Renderer()
+            self.renderer.load(self.mat,self.visuals,world.scene)
+        except Exception as e:
+            self.renderer=None
+            self.render_error=str(e)
+        self.frame_size=None
         self.cached = None
         self.invalidate()
         self.title.set('合成デモ' if m['id']=='demo-project' and m['name']=='合成デモ project' else m['name'])
         self.details.set(f"機体\n{r['name']}\n\nフィールド\n{f['name']}\n{w:g} × {h:g} mm")
         self.view.set(m['view']=='3d')
         self.reset()
+
+    def open_season(self,path):
+        if self.running: return
+        try:
+            self.load(path)
+            self.remember()
+            self.home()
+        except Exception as e: messagebox.showerror('読込失敗',str(e)[:300])
 
     def open(self):
         if self.running: return
@@ -368,6 +509,22 @@ class Studio:
                 self.status.set('保存しました')
             except Exception as e: messagebox.showerror('保存失敗',str(e)[:400])
 
+    def select_archive(self):
+        if self.running: return
+        path=filedialog.askopenfilename(initialdir=ROOT/'references/test-robot/source',filetypes=[('MOTION 参考ソース','*.zip')])
+        if path:
+            try:
+                snapshot(Path(path))
+                self.folder=Path(path)
+                self.status.set('参考ZIP　実行は line(100,50)　720カウント/回転・60mm設定')
+            except Exception as e: messagebox.showerror('対応するソースがありません',str(e))
+
+    def external_run(self):
+        if self.running: return
+        path=filedialog.askopenfilename(title='runRobot() 定義' if self.folder.is_file() else 'MyProgram 定義',
+                                        filetypes=[('C++','*.cpp *.h *.hpp')])
+        if path: self.run(Path(path),external=True)
+
     def choose(self):
         if self.running: return
         folder = filedialog.askdirectory(title='program.h を含む include を選択')
@@ -386,14 +543,19 @@ class Studio:
         self.world.reset()
         self.pose = self.state()
         self.trail = []
-        self.status.set('合成設定　待機中')
+        points=self.world.score()
+        self.status.set('仮想制御　待機中' + ('　採点は終了時' if points is not None else ''))
         self.draw()
 
     def state(self):
         w = self.world
+        w.scene.sync_boxes(w)
         return w.x,w.y,w.yaw,w.seq,tuple(w.boxes),w.scene.shapes()
 
     def compare_routes(self):
+        if self.folder.is_file():
+            self.status.set('生成コードには現行MOTIONの制御フォルダーが必要です')
+            return
         if self.running: return
         if not self.results:
             self.status.set('先に経路を検索してください')
@@ -422,7 +584,7 @@ class Studio:
         self.status.set('候補を合成設定で試験中')
         def work():
             try:
-                results=evaluate(self.folder,self.world,self.m['targets'][-1],inputs,self.stop)
+                results=evaluate(self.folder,self.world,self.m['targets'],inputs,self.stop)
                 self.events.put((results,'comparison'))
             except Exception as e: self.events.put((self.state(),str(e)))
         threading.Thread(target=work).start()
@@ -432,10 +594,16 @@ class Studio:
         if idx<0: return
         self.commands=self.results[idx]
         if self.ranked: self.status.set(self.ranked[idx][4])
-        self.estimate.set('予測 %.2f 秒（未校正）' % sum(c['seconds'] for c in self.commands))
+        label=self.commands[0].get('approach','補償試走')+' ' if self.commands[0].get('compensated') else ''
+        self.estimate.set(label+'予測 %.2f 秒（未校正）' % sum(c['seconds'] for c in self.commands))
         self.draw()
 
     def invalidate(self):
+        if hasattr(self,'m'):
+            targets=self.m['targets']
+            for t in targets:
+                if 'delivery' in t and (t is not targets[-1] or t['delivery']['id'] not in {g.get('pushId') for g in targets}):
+                    t.pop('delivery')
         self.ranked=[]
         self.results=[]
         self.choice.set('')
@@ -443,7 +611,20 @@ class Studio:
         self.commands = []
         self.estimate.set('')
 
+    def orbit_start(self,event):
+        self.orbit_origin=event.x,event.y,self.angle,self.tilt
+        return 'break'
+
+    def orbit(self,event):
+        if self.view.get() and self.renderer and hasattr(self,'orbit_origin'):
+            x,y,a,t=self.orbit_origin
+            self.angle=a+(event.x-x)*.008
+            self.tilt=max(.05,min(1.29,t+(event.y-y)*.007))
+            self.draw()
+        return 'break'
+
     def home(self):
+        self.angle,self.tilt=0,.76
         self.zoom,self.pan=1,(0,0)
         self.draw()
 
@@ -470,6 +651,7 @@ class Studio:
         if distance(target)>900: return
         menu=tk.Menu(self.root,tearoff=False)
         def change(mode):
+            target.pop('pushId',None)
             target['mode']=mode
             self.invalidate()
             self.draw()
@@ -481,6 +663,47 @@ class Studio:
                 self.draw()
         for label,mode in [('自動','auto'),('前進','straight'),('後進','reverse'),('ライン直進','line')]:
             menu.add_command(label=label,command=lambda m=mode:change(m))
+        def push(key):
+            target.update(mode='straight',pushId=key)
+            self.invalidate()
+            self.draw()
+        movable=[o for o in self.world.field['objects'] if o['dynamic']]
+        if movable:
+            options=tk.Menu(menu,tearoff=False)
+            for obj in sorted(movable,key=lambda o:sum((x-y)**2 for x,y in zip(o['pose'],target['xy_mm']))):
+                label='%s  (%d, %d)'%(obj['id'],*obj['pose'][:2])
+                options.add_command(label=label,command=lambda key=obj['id']:push(key))
+            menu.add_cascade(label='前進で押す物体',menu=options)
+        def arm():
+            raw=simpledialog.askstring('到着後のアーム動作','チャンネル パルス幅(μs) 待機(ms) 例 1 1500 700')
+            if raw is None: return
+            try:
+                ch,pulse,ms=map(int,raw.split())
+                if not (1<=ch<=min(4,len(self.world.robot['servos'])) and 1000<=pulse<=2000 and 40<=ms<=5000):
+                    raise ValueError
+            except ValueError: return messagebox.showerror('入力エラー','搭載チャンネル、1000～2000 μs、40～5000 msを指定してください')
+            target['arm']=[ch,pulse,ms]
+            self.invalidate()
+            self.draw()
+        if self.world.robot['servos']:
+            menu.add_command(label='到着後にアームを動かす',command=arm)
+            menu.add_command(label='アーム指定を外す',command=lambda:(target.pop('arm',None),self.invalidate(),self.draw()))
+        def delivery():
+            obj=next((t['pushId'] for t in reversed(self.m['targets']) if t.get('pushId')),None)
+            if not obj: return messagebox.showinfo('搬送先','先に前進で押す物体を指定してください')
+            raw=simpledialog.askstring('搬送後の判定',f'{obj} 中心の目標 X Y 許容半径（mm）')
+            if raw is None: return
+            try:
+                x,y,r=map(float,raw.split())
+                w,h=self.world.field['size_mm']
+                if not (0<=x<=w and 0<=y<=h and 0<r<=500): raise ValueError
+            except ValueError: return messagebox.showerror('入力エラー','場内の座標と500 mm以下の正の半径を指定してください')
+            target['delivery']=dict(id=obj,xy=[x,y],radius=r)
+            self.invalidate()
+            self.draw()
+        if target is self.m['targets'][-1]:
+            menu.add_command(label='搬送物の位置で判定',command=delivery)
+        menu.add_command(label='車体の位置で判定',command=lambda:(target.pop('delivery',None),self.invalidate(),self.draw()))
         menu.add_command(label='向きの指定',command=heading)
         menu.add_command(label='向きを自由にする',command=lambda:(target.update(yaw_rad=None),self.invalidate(),self.draw()))
         menu.add_command(label='この点を削除',command=lambda:(self.m['targets'].remove(target),self.invalidate(),self.draw()))
@@ -492,6 +715,10 @@ class Studio:
         w,h = self.world.field['size_mm']
         x = w/2+(event.x-self.canvas.winfo_width()/2-self.pan[0])/self.scale
         y = h/2-(event.y-self.canvas.winfo_height()/2-self.pan[1])/self.scale/(.72 if self.view.get() else 1)
+        if self.renderer:
+            v=self.camera
+            pixel=[event.x*2/self.canvas.winfo_width()-1,1-event.y*2/self.canvas.winfo_height()]
+            x,y=map(float,np.linalg.solve(v[:2,:2],pixel-v[:2,3]))
         if 0<=x<=w and 0<=y<=h:
             self.m['targets'].append(dict(id='g'+uuid4().hex,xy_mm=[x,y],yaw_rad=None,mode='auto',stop=True))
             self.invalidate()
@@ -512,16 +739,24 @@ class Studio:
         self.status.set('経路検索中')
         def work():
             try:
+                started=time.perf_counter()
                 result = candidates(self.world.robot,self.world.field,self.m['targets'],self.stop,self.world.reflectance)
+                self.search_seconds=time.perf_counter()-started
                 self.events.put((result,'route'))
             except Exception as e:
                 self.events.put((self.state(),str(e) or '検索失敗'))
         threading.Thread(target=work).start()
 
     def generated_run(self):
+        if self.folder.is_file():
+            self.status.set('生成コードには現行MOTIONの制御フォルダーが必要です')
+            return
         if self.running: return
         if self.ranked and self.ranked[self.choice.current()][0]:
             self.status.set('試験不成立の候補です')
+            return
+        if self.commands and self.commands[0].get('compensated') and not self.ranked:
+            self.status.set('補償候補は先に「候補の走行比較」で確認してください')
             return
         if not self.commands:
             self.status.set('先に経路を検索してください')
@@ -531,20 +766,24 @@ class Studio:
             self.run(path)
         except Exception as e: messagebox.showerror('生成失敗',str(e))
 
-    def run(self,path=None):
+    def run(self,path=None,external=False):
         if self.running: return
         program = path.read_bytes() if path else None
         try: digest,files = snapshot(self.folder,program)
         except Exception as e:
             messagebox.showerror('制御コードを確認してください',str(e))
             return
+        if len(self.world.sensors)!=4 and not self.folder.is_file():
+            self.status.set('現行MOTIONはライン4chが必要です。2chは参考ZIPを選択してください')
+            return
+        label=path or ('ZIP内drive.cpp と試験用 line(100,50)・60mm/720カウント' if self.folder.is_file() else self.folder/'program.h')
         key = (self.m['id'],str(self.folder),digest)
-        if key not in self.trusted and not messagebox.askyesno('信頼の確認',f'{path or self.folder / "program.h"}\n{self.folder}\n{digest}\nこのフォルダーの C++ を信頼し、PC 権限でビルド・実行しますか？\n合成設定のみ。実機への書き込みはありません。'):
+        if key not in self.trusted and not messagebox.askyesno('信頼の確認',f'{label}\n{self.folder}\n{digest}\nこのフォルダーの C++ を信頼し、PC 権限でビルド・実行しますか？\n合成設定のみ。実機への書き込みはありません。'):
             return
         self.trusted.add(key)
         self.reset()
         try:
-            source = files['program.h']
+            source = files.get('program.h',files.get('selected.h'))
             if self.correct.get():
                 if not self.cal: raise ValueError('補正ファイルを選択してください')
                 self.world.calibrate(self.cal,digest)
@@ -552,7 +791,9 @@ class Studio:
                 if not messagebox.askyesno('補正の測定条件',conditions+'\n荷重などの条件が一致し、補正を試用しますか？'):
                     self.world.calibrate()
                     return
-            if program:
+                from records import remember_calibration
+                remember_calibration(ROOT/'local-data/calibration-history',self.assets[self.m['calibration']['path']])
+            if program and not external:
                 self.m,self.assets = replace_asset(self.m,self.assets,'source',source)
         except Exception as e:
             messagebox.showerror('実行準備失敗',str(e))
@@ -561,28 +802,35 @@ class Studio:
         self.running = True
         self.status.set('ビルド中')
         cal_id = self.cal['id'] if self.correct.get() else None
-        threading.Thread(target=self.worker,args=(digest,program,cal_id)).start()
+        threading.Thread(target=self.worker,args=(digest,program,cal_id,external)).start()
 
-    def worker(self,digest,program,cal_id=None):
+    def worker(self,digest,program,cal_id=None,external=False):
         try:
-            with launch(self.folder,digest,self.stop,True,program) as p:
-                start = time.monotonic()
+            with launch(self.folder,digest,self.stop,True,program) as p, playback_timer():
+                start = time.perf_counter()
                 while not self.world.tick(p):
-                    if self.world.seq%16==0:
+                    # 物理は1 ms刻みを維持し、描画には最新の完了状態を渡す。
+                    if self.world.seq%10==0:
                         self.events.put((self.state(),None))
-                        self.stop.wait(max(0,start+self.world.seq*.001-time.monotonic()))
+                        delay=start+self.world.seq*.001-time.perf_counter()
+                        if delay>0: time.sleep(min(.010,delay))
                 if p.wait(timeout=1): raise RuntimeError('異常終了')
             result = '完了'
-            if program and self.m['targets']:
-                error,angle,failed=assess(self.world,self.m['targets'][-1])
-                if failed:
+            if program and not external and self.m['targets']:
+                error,angle,failed=assess(self.world,self.m['targets'])
+                if 'delivery' in self.m['targets'][-1]:
+                    x,y=self.m['targets'][-1]['xy_mm']
+                    body=((self.world.x-x)**2+(self.world.y-y)**2)**.5
+                    result=('搬送不成立' if failed else '搬送完了')+f' 物体差 {error:.1f} mm・車体差 {body:.2f} mm'
+                elif failed:
                     result=f'経路不成立　終点差 {error:.2f} mm・{angle:.2f} 度'
         except Exception as e:
             result = str(e) or '実行失敗'
         if self.world.seq:
-            status = 'finished' if result=='完了' else ('stopped' if self.stop.is_set() else 'error')
+            status = 'finished' if result=='完了' or result.startswith('搬送完了') else ('stopped' if self.stop.is_set() else 'error')
             try:
-                self.record = run_file(self.world,digest,self.m['seed'],status,cal_id)
+                self.record = run_file(self.world,digest,self.m['seed'],status,cal_id,self.cal['revision'] if cal_id else None,
+                                       self.m['targets'][-1] if program and not external and self.m['targets'] else None)
                 result += f'  接触 {self.world.collisions} 回'
                 score=self.world.score()
                 if score is not None: result+=f'  暫定 {score:g} 点'
@@ -600,6 +848,15 @@ class Studio:
         self.choice.configure(state='disabled' if self.running else 'readonly')
         while not self.events.empty():
             pose,msg = self.events.get()
+            if msg=='cad':
+                self.running=False
+                if self.close_pending: return self.close()
+                self.status.set('待機中')
+                if self.reset_pending:
+                    self.reset_pending=False
+                    self.reset()
+                elif not self.stop.is_set(): self.finish_cad(pose)
+                continue
             if msg=='comparison':
                 self.running=False
                 if self.close_pending: return self.close()
@@ -626,13 +883,16 @@ class Studio:
                 self.choice.configure(values=[f'候補 {i+1}　{len(cs)} 動作' for i,cs in enumerate(pose)])
                 self.choice.current(0)
                 self.select_candidate()
-                self.status.set('経路候補を表示中')
+                self.status.set(f'経路探索 {self.search_seconds:.3f} 秒')
                 self.draw()
                 continue
             self.pose = pose
             self.trail.append(self.pose[:2])
+            if msg is None and not self.events.empty():
+                continue
             self.draw()
             self.status.set(f'{self.pose[3]/1000:.3f} 秒  '+(msg or '走行中')[:80])
+            if msg is None: break
             if msg:
                 self.running = False
                 if self.close_pending: return self.close()
@@ -640,7 +900,7 @@ class Studio:
                     self.reset_pending = False
                     self.reset()
                 elif len(msg)>80: messagebox.showerror('実行失敗',msg)
-        self.root.after(6 if self.running else 40,self.poll)
+        self.root.after(1 if self.running else 40,self.poll)
 
     def draw(self,*_):
         canvas = self.canvas
@@ -654,37 +914,76 @@ class Studio:
         cx,cy=width/2+self.pan[0],height/2+self.pan[1]
         def point(x,y,z=0):
             return (cx+(x-w/2)*scale,cy+((h/2-y)*(.72 if tilted else 1)-z*(.69 if tilted else 0))*scale)
+        if self.renderer:
+            if min(width,height)<2: return
+            from viewport import matrix
+            v,self.scale=matrix(w,h,width,height,self.zoom,self.pan,self.angle if tilted else 0,self.tilt if tilted else 0)
+            self.camera=v
+            def point(x,y,z=0,v=v):
+                return ((v[0,0]*x+v[0,1]*y+v[0,3]+1)*width/2,
+                        (1-v[1,0]*x-v[1,1]*y-v[1,2]*z-v[1,3])*height/2)
+            shapes=self.pose[5]
+            if 'official_frame' in self.visuals:
+                idx=next((i for i,o in enumerate(self.world.field['objects']) if o.get('role')=='frame'),None)
+                if idx is not None:
+                    shapes=[item for item in shapes if not item[0].startswith(f'item{idx}v')]
+                    shapes.append(('official_frame',np.array(self.world.field['objects'][idx]['pose'][:3]),np.eye(3),np.ones(3)))
+            data=self.renderer.render((width,height),(w,h),v,shapes)
+            from PIL import Image,ImageTk
+            top,rows=self.renderer.band
+            if data is not None:
+                left,offset,pw,ph=self.renderer.patch
+                frame=Image.frombuffer('RGBA',(pw,ph),data,'raw','RGBA',0,1)
+                if (pw,ph)==(width,rows):
+                    if self.frame_size==(width,rows):
+                        self.texture.paste(frame)
+                    else:
+                        self.texture=ImageTk.PhotoImage(frame)
+                        self.frame_size=width,rows
+                else:
+                    patch=ImageTk.PhotoImage(frame)
+                    self.root.tk.call(str(self.texture),'copy',str(patch),'-to',left,offset-top)
+            canvas.create_image(0,top,image=self.texture,anchor='nw')
+        else:
+            self.project_point=point
+            canvas.create_rectangle(*point(0,0),*point(w,h),fill='white',outline='#778899')
+            mw,mh = max(1,round(w*scale)),max(1,round(h*scale*(.72 if tilted else 1)))
+            if self.cached != (mw,mh):
+                sw,sh,data = self.mat
+                rows = {}
+                image = bytearray(f'P6\n{mw} {mh}\n255\n'.encode())
+                indices = [3*(x*sw//mw) for x in range(mw)]
+                for y in range(mh):
+                    offset = (y*sh//mh)*sw*3
+                    if offset not in rows:
+                        rows[offset] = b''.join(data[offset+i:offset+i+3] for i in indices)
+                    image.extend(rows[offset])
+                self.texture = tk.PhotoImage(data=bytes(image),format='ppm')
+                self.cached = mw,mh
+            canvas.create_image(cx,cy,image=self.texture)
         self.project_point=point
-        canvas.create_rectangle(*point(0,0),*point(w,h),fill='white',outline='#778899')
-        mw,mh = max(1,round(w*scale)),max(1,round(h*scale*(.72 if tilted else 1)))
-        if self.cached != (mw,mh):
-            sw,sh,data = self.mat
-            rows = {}
-            image = bytearray(f'P6\n{mw} {mh}\n255\n'.encode())
-            indices = [3*(x*sw//mw) for x in range(mw)]
-            for y in range(mh):
-                offset = (y*sh//mh)*sw*3
-                if offset not in rows:
-                    rows[offset] = b''.join(data[offset+i:offset+i+3] for i in indices)
-                image.extend(rows[offset])
-            self.texture = tk.PhotoImage(data=bytes(image),format='ppm')
-            self.cached = mw,mh
-        canvas.create_image(cx,cy,image=self.texture)
         for rule in self.world.field['scoreRules']:
             x1,y1,x2,y2=rule['zone_mm']
             canvas.create_rectangle(*point(x1,y1),*point(x2,y2),outline='#45945a',dash=(5,3))
-        if self.commands:
+        if self.commands and self.commands[0].get('trialPath'):
+            canvas.create_line([point(*xy) for xy in self.commands[0]['trialPath']],fill='#315b96',dash=(6,4),width=2)
+        elif self.commands and not self.commands[0].get('approach'):
             points = [point(*self.world.field['startPose'][:2])]+[point(*xy) for c in self.commands for xy in c.get('samples',[(c['x'],c['y'])])]
             canvas.create_line(points,fill='#315b96',dash=(6,4),width=2)
         for i,t in enumerate(self.m['targets']):
-            canvas.create_text(*point(*t['xy_mm']),text='◎ '+str(i+1)+{'straight':' 前','reverse':' 後','line':' 線'}.get(t['mode'],''),fill='#095b56')
+            if 'delivery' in t:
+                d=t['delivery']
+                canvas.create_text(*point(*d['xy']),text='搬送先 '+d['id'],fill='#a33917')
+            canvas.create_text(*point(*t['xy_mm']),text='◎ '+str(i+1)+{'straight':' 前','reverse':' 後','line':' 線'}.get(t['mode'],'')+(' 押 '+t['pushId'] if t.get('pushId') else '')+(f" 腕{t['arm'][0]}" if 'arm' in t else ''),fill='#095b56')
         if len(self.trail)>1:
-            canvas.create_line([point(*v) for v in self.trail],fill='#108e87',width=2)
+            step=max(1,len(self.trail)//300)
+            canvas.create_line([point(*v) for v in self.trail[:-1:step]]+[point(*self.trail[-1])],fill='#108e87',width=2)
         x,y,yaw,_,_,shapes = self.pose
         faces = []
-        for name,center,rotation,size in shapes:
+        for name,center,rotation,size in ([] if self.renderer else shapes):
             color = ('#e39b47' if name.startswith('item') else '#233343' if name.startswith('wheel')
                      else '#46b4ab' if name.startswith('arm') else '#146f82')
+            color=self.world.scene.colors.get(name,color)
             if name in self.visuals:
                 mesh = self.visuals[name] @ rotation.T + center
                 if len(mesh)<=1200:
@@ -721,4 +1020,3 @@ if __name__ == '__main__':
     root = tk.Tk()
     Studio(root)
     root.mainloop()
-

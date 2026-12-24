@@ -24,6 +24,14 @@ def trace(data):
     return output
 
 
+def dynamics(rows):
+    t,x,y,theta=rows[-1]
+    overshoot=max((a-x)*cos(theta)+(b-y)*sin(theta) for _,a,b,_ in rows)
+    speeds=[((u+t)/2,hypot(a-x,b-y)/(u-t)) for (t,x,y,_),(u,a,b,_) in zip(rows,rows[1:])]
+    accelerations=[(b-a)/(u-t) for (t,a),(u,b) in zip(speeds,speeds[1:])]
+    return max([0]+accelerations),min([0]+accelerations),overshoot
+
+
 def compare(physical,simulation):
     a,assets,_=physical
     b,files,_=simulation
@@ -48,7 +56,8 @@ def compare(physical,simulation):
     if len(errors)<2: raise ValueError('共通時刻の観測が不足しています')
     angle=sim[-1][3]-ref[-1][3]
     differences=sorted(sqrt(e) for e in errors)
-    return dict(p95_mm=differences[ceil(.95*len(errors))-1],max_mm=differences[-1],
+    accel,brake,overshoot=[abs(x-y) for x,y in zip(dynamics(ref),dynamics(sim))]
+    return dict(accel_delta=accel,brake_delta=brake,overshoot_delta=overshoot,p95_mm=differences[ceil(.95*len(errors))-1],max_mm=differences[-1],
                 lateral_mm=max(lateral),n=len(errors),rmse_mm=sqrt(sum(errors)/len(errors)),
                 endpoint_mm=hypot(sim[-1][1]-ref[-1][1],sim[-1][2]-ref[-1][2]),
                 endpoint_rad=abs(atan2(sin(angle),cos(angle))),

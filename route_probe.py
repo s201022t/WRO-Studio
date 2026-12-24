@@ -1,3 +1,4 @@
+import environment
 from probe import ROOT, demo, launch, Event
 from host import snapshot
 from route import search,generate
@@ -5,7 +6,7 @@ from packages import read_package
 
 
 w=demo()
-folder=ROOT.parent/'WRO2027/Robot/include'
+folder=environment.motion()
 trusted,original=snapshot(folder)
 if trusted!='42cce79e807c8b3f521d9f047c6b5be9c0af5eec2eb9bc87d8a23ae676048ea4':
     raise PermissionError

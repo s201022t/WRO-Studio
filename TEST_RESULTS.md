@@ -17,3 +17,48 @@ Python 3.12、MSVC 14.28、WRO2027 d43dae1。python -m unittest 10/10 (0.429s)�
 - python -X utf8 ui_probe.py 24.786秒、接触0、終点449.608424,700.098268,1.571327。保存seed51、版2。実画面の検索操作は docs/evidence/route-3d.jpg と route-2d.jpg（候補選択追加前）。A22成功。実機A23未検証。
 23:28 JST。python -X utf8 visible_benchmark.py 60秒×2、2D 5171描画FPS p5/50/95=53.73/93.85/180.60、CPU 59.44秒、105.2MiB、3D 5120描画60.01/84.46/165.19、CPU59.45秒、104.5MiB。同一ハッシュ64472c72ee7c。合成入力の描画ループで実ディスプレイの更新回数ではない。python -X utf8 comparison_probe.py 3動作24.79秒0.4mm、6動作50.06秒0.3mm、いずれも接触0。実画面でタブと検索を再確認。
 23:29 JST 最終再試験。Windows 64ビット、Python3.12、PYTHONPATH=.deps。python -X utf8 -m unittest 33/33（5.793秒）、python -X utf8 tools/validate_examples.py 5/5、node --test legacy/diffdrive-cad/tests/v7.test.mjs 14/14（2.801秒）。python -X utf8 ui_probe.py は新レイアウトで24.786秒、接触0、終点449.608424,700.098268,1.571327、seed51・版2保存復元成功。git diff --check 終了0、改行コードの警告のみ。WRO2027 main変更なし。
+12/24 Windows Python3.12。path_probe.py 初回座標変換とグラフ接続失敗後修正しcurve(200,-90)14.08秒・shift(400,-100)14.73秒・line(200)6.33秒。import_season.py 初回PDF context manager非対応、Junior盤外の予備部品除外後成功。Senior初期28点、Junior27物体。senior_probe.py 開始(1058,140,π) 318/425mmで33点、関節自重対策後490mm指令＋60mm後進で17.364秒、工具中心(585.96,50.91)、暫定43点。接触チャタリングあり。
+## 配布と描画の再試験
+Windows / Intel UHD / ./python.cmd visible_benchmark.py --senior --short、各10秒。初回約19 FPS。形状キャッシュ、RGBA転送・画像再利用後、2D p5/中央値/p95=28.33/31.18/32.35、3D=22.65/31.84/33.46。CPU秒8.97/8.95、RSS 237.1/229.2 MiB、軌跡両方2aed2e6eca21。60未達。./python.cmd build_release.py --test は既存.deps使用の日本語別パス、40件中36成功、公式資料依存4スキップ。
+## 12/24 統合再検証
+Windows x64、Python 3.12、MSVC、隣接d43dae1、合成反射率。以下は ./python.cmd 経由。
+- junction_probe.py は交差・左T・右Tの順に検出して停止。x=390.56/390.27/390.27 mm。spin(90/-180/37,5) は -90.034/+180.006/-37.112度で期待符号、差2度未満。
+- senior_probe.py の旧43点は開始時s26_35と接触していたため採用しない。mission_probe.py は (1035,145,π) で初期干渉0を確認。生成tank(467,5)→停止→tank(-60,5)→停止。探索0.109秒、予測16.60875秒、シム16.631秒、PC13.696秒。接触相手s26_34のみ、2回（離隔50 ms超で再計数）。中心639.00,56.10、(600,85)から48.54 mm、60 mm内で解放、28→43点。機体は776.80,153.33、車体を評価する場合は約149 mm差で不成立。公式開始位置からの全走行ではない。
+- -m unittest test_share は2件成功。合成ホールドアウト、既知係数でRMSE 0、取り消し時の基準CSV完全一致、異なる版と走行拒否。-m unittest は追加試験前42件成功。
+- layout_probe.py でTk倍率100/125/150%、800×510、1080×620、1366×768、4タブのスクロール範囲成功。OS設定の変更はしていない。Windows実画面で立体→平面切替。local-data/senior-3d.jpg、senior-2d.jpg はローカル限定。
+- -m unittest test_season.Season.test_scoring は合成配置で当初223点。セメント10個のはみ出しを修正し満点233、色違い228成功。import_season.machine() でSeason.stepの28ソリッドを抽出。
+## 12/24 走行・性能追加分（Windows x64、Python3.12、d43dae1）
+- ./python.cmd visible_benchmark.py --senior 各60秒。初回2D/3D中央値24.76/25.33 FPS。色キャッシュ、RGBAバッファ、軌跡の表示点削減後、2D p5/50/95=26.75/30.40/34.26、1824描画、CPU 56.91秒、RSS 244.4 MiB。3D 15.54/30.84/35.15、1605描画、CPU 57.23秒、RSS 244.5 MiB。両方6785d4987e22。Intel UHD、GPU負荷率未計測。平均FPSは30.4/26.75、60未達、常時30未達。
+- ./python.cmd carry_probe.py は載荷済み合成機体のC++実行。100 mm保持後に1番腕で排出し最高88.2 mm、着地7.5 mm。./python.cmd pallet_probe.py は別の床置きパレットで生成C++を検証。95 mm接近→1430 μs→100 mm搬送→1500 μs→80 mm後退。荷物高さ8→13.23→8 mm。最終X601.05、目標600±15、接触なしで解放。予測10.054秒、実行10.090秒。
+- ./python.cmd distance_probe.py は15 mmで15.837 mm、1000 mm単発はREJECT 1 6。1命令30秒制限のため500 mmずつに分け1000.578 mm、31.566秒、左右差1 mm未満、負方向の速度なし。実機は変更なし。
+- ./python.cmd integrated_probe.py 非表示Tkで検索→生成→実行→記録を確認。フォーク10.090秒、工具16.631秒、Senior 9.253秒・初期28点、Junior 5.223秒、すべてfinished。事前に固定した同じ入力のみ信頼。
+- 旧ZIPの drive.cpp、合成 line(100,50) は1426周期、X250→431.27。60 mm/720と仮想機体62 mm/420の不一致で距離精度は不合格。実機精度検証には使わない。
+- 補正履歴・センサー設定、汎用区域、支持点付き合成機体の浮上着地、バリア25への接触と減点、球落下21点→リセット28点の試験を追加。初回支持点モデルの直進ずれを接触時定数で改善。
+## 12/24 最終ローカル検証
+
+- ./python.cmd archive_probe.py は確認済みZIP入力01d3ff83…の試験。同じ合成デモ上で2ch、60 mm、720カウントに合わせた機体は1,112周期、X353.017、100 mm指令に対し+3.017 mm（判定±5 mm）。
+- ./python.cmd -m unittest は52/52成功、失敗0、7.245秒。./python.cmd tools/validate_examples.py は5/5。node --test legacy/diffdrive-cad/tests/v7.test.mjs は14/14、2.596秒。git diff --check はエラーなし。
+- ./python.cmd layout_probe.py は1366×768、1920×1080、2560×1440と100/125/150%の9通りに対し、4タブでTk換算と描画幅を指定し平面・立体で同じ状態と画像サイズを確認。OSの物理解像度と拡大率の全組合せは未実施。
+- ./python.cmd build_release.py --test は dist/WRO-Studio-19e57df100d59d1b.zip（102142バイト）、同じPCの別パスで45成功、失敗0、公式資料依存7スキップ、5.569秒。./python.cmd release_probe.py dist/WRO-Studio-19e57df100d59d1b.zip は許可リストと全ファイルの同一性検証後、試験ハーネス2本のみを足してフォーク搬送を実行。10.090秒、搬送差1.1 mm、車体差0.2 mm、接触1回。外部依存、MSVC、d43dae1 は同一PCの既存導入分を参照。クリーンな別PC未検証。
+- 採点明細追加後の ./python.cmd integrated_probe.py 再試験は4/4成功。全走行記録のfinished、Senior通常28点・工具43点のprovisionalScoreを検査。合成フォーク10.090秒、工具16.631秒、Senior9.253秒、Junior5.223秒で再現。
+## 追加試験の経過
+旧実装で mission_probe.py 相当の制御を再実行しX776.80、Y153.33を再現。追加直進でも車輪と底板が接触し位置差が残る。試験中の簡略場面は採否に使わず、最終判定は全88物体で実施する。MuJoCo 3.8.1静止物休止のみでは初期得点が0になり失敗。別データで接触を再計算し28に復帰。短時間平均62.4/63.8 FPS、距離探索を同時に走らせた60秒平均59.32/59.15 FPS。後者は単独試験と区別する。
+## 追試の確定値（Windows x64、Intel UHD、Python 3.12、MuJoCo 3.8.1）
+
+- ./python.cmd visible_benchmark.py --senior 単独、60秒ずつ、CAD表示・1 ms固定・左右入力0.12/0.15、計12万周期。2D 3854描画、平均64.20、p5/50/95=52.20/65.69/76.12 FPS、物理185.82 μs/周期、CPU55.50秒、RSS242.2 MiB。3D 4455描画、平均74.22、p5/50/95=47.49/85.48/108.57 FPS、物理211.04 μs/周期、CPU55.86秒、RSS243.4 MiB。軌跡ハッシュは両方1be69b5caba8。旧平均30.40/26.75。両方平均60以上、常時60未達。測定対象は合成入力による画面更新完了で実C++の処理速度やモニター表示回数ではない。休止導入前の軌跡とは異なる。
+- ./python.cmd mission_probe.py はd43dae1で全88物体、開始(1035,145,π)、物体目標(600,85)半径60、車体目標(628,145,π)を固定。元の467/-60 mmは旧環境149.03 mm、新環境124.3 mm。新環境で467/-7は72.0、490/-7は76.5、520/-7は57.2、580/-7は51.16 mm。いずれも暫定43点。最良は車体(678.52,153.06)、工具(593.32,57.35)、工具差28.45 mm、角度差0.073度、接触対象s26_34のみ、解放成功。探索0.574秒、予測18.506秒、走行18.813秒、PC9.42秒、再実行4.26秒。元走行16.631秒より2.182秒長い。目標での工具干渉を別状態で確認。物体条件は成立、車体の5 mm条件は未達。
+- ./python.cmd -m unittest は57成功、0失敗、10.381秒。./python.cmd layout_probe.py で範囲を切り抜いた画像と画面座標の整合を再試験。./python.cmd build_release.py --test は配布版47成功、0失敗、資料依存10スキップ（5.794秒）。配布ZIPのSHA256は E9DD1F9B66671B4A7E216C8CBA047EE1F9A75A86945284E0C9E03BF3C30ACF3F。
+- ./python.cmd release_probe.py dist/WRO-Studio-e9dd1f9b66671b4a.zip --fresh で開発用PYTHONPATHを外しユーザーサイト無効で新規展開。公式PyPIからsetup.cmdで導入し47成功、失敗0、資料依存10スキップ。配布コードのC++フォーク搬送は10.090秒、物体差1.0 mm、車体差0.2 mm。同一Windows・既存Python、Node.js、MSVC、許可済み制御ヘッダーを利用。別PCそのものではない。
+- ./python.cmd integrated_probe.py 4/4成功。5候補すべてで目標姿勢に置くと工具s26_34と干渉。保存記録で51.1621 mm・干渉IDを確認。Senior通常9.253秒、Junior5.223秒。./python.cmd tools/validate_examples.py 5/5、node --test legacy/diffdrive-cad/tests/v7.test.mjs 14/14。git diff --check成功。
+
+## Senior 工具の向きと離脱経路の追試
+
+Windows、MuJoCo 3.8.1、d43dae1、./python.cmd mission_probe.py。Senior 88物体のまま7候補を実行。105 mm後退は車体 (630.019,148.429) mm、誤差3.9797 mm、角度差1.268°、工具 (554.273,58.870) mm、向き0.139°、搬送差52.666 mm、s26_34のみ接触3回、終了時離脱。暫定43点。予測28.436秒、走行29.369秒、PC 8.32秒、再試行6.157秒。106 mm後退も4.383 mmで43点。旧51.162 mm案は18.813秒・搬送差28.445 mm。./python.cmd -m unittest test_ui は初回に寸法参照順、上下帯の消去漏れで失敗。修正後3件成功。移動後の差分転送と全描画が3視点で画素一致。
+
+## 描画と回帰試験
+Windows Intel UHD Graphics、./python.cmd visible_benchmark.py --senior、各60秒、合成連続入力。2D 7468フレーム、平均124.44 FPS、下位5%点90.65 FPS、16.67 ms超0.17%、最大23.88 ms。3D 7918フレーム、平均131.93 FPS、下位5%点94.57 FPS、16.67 ms超0.06%、最大24.42 ms。物理1ステップ178.93 / 179.35 μs、RSS 243.1 MiB、両ログ先頭1be69b5caba8。実ディスプレイのリフレッシュ計測は含まない。
+./python.cmd integrated_probe.py --live 初回は4例完走。時間源がGetTickCount64（15.625 ms）で描画の下位値が量子化したため初回FPSは採用せず、走行同期と試験をperf_counterに変更。./python.cmd -m unittest 57件、./python.cmd tools/validate_examples.py 5件、node --test legacy/diffdrive-cad/tests/v7.test.mjs 14件成功。
+
+## 2026-12-24　画面更新と配布確認
+
+./python.cmd integrated_probe.py --live 高分解能時計で4例成功（fork、工具43点、Senior 28点、Junior）。1280×800、工具搬送のTkアイドル到達間隔で平均89.27 FPS、p5 38.70、60未満19.06%。タイマーとイベント処理調整後 ./python.cmd integrated_probe.py --live --delivery --timing で105 mm案を再生成・実行、29.369秒、43点、3.9797 mm、平均97.81 FPS、p5 85.57、60未満0.44%。最終 ./python.cmd -m unittest 58件成功。./python.cmd build_release.py --test は48件成功、ローカル資料等に依存する10件スキップ。./python.cmd release_probe.py dist/WRO-Studio-41586657c64a1904.zip は同じPCの別フォルダー、既存依存でfork走行10.090秒、車体差0.19 mm。別PC未検証。

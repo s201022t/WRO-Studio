@@ -1,0 +1,184 @@
+from pathlib import Path
+from threading import Event
+from math import pi
+from copy import deepcopy
+import unittest
+from packages import ROOT,read_package
+from contacts import layout,box,contact,inside
+from world import World
+from route import search,generate,candidates
+from test_world import demo
+from line_network import topology
+from competition import STORAGE,COLORS
+from io import BytesIO
+from PIL import Image
+
+DATA=ROOT/'local-data'
+
+
+class Paths(unittest.TestCase):
+    def test_arcs(self):
+        w=demo()
+        for x,y,a,kind in [(450,450,pi/2,'curve'),(650,350,0,'shift')]:
+            target=dict(xy_mm=[x,y],mode='auto',stop=True,yaw_rad=a)
+            cmd=search(w.robot,w.field,[target],Event(),strategy='bend')[0]
+            self.assertEqual(cmd['kind'],kind)
+            self.assertAlmostEqual(cmd['samples'][-1][1],y)
+            self.assertLess(cmd['second'],0)
+
+    def test_graph(self):
+        w=demo()
+        sample=lambda x,y:.5 if abs(y-250)<=20 else 1
+        graph=topology(w.field,sample,Event())
+        target=dict(xy_mm=[450,250],mode='auto',stop=True,yaw_rad=0)
+        result=search(w.robot,w.field,[target],Event(),sample,'graph',graph)
+        self.assertEqual(result[0]['kind'],'line')
+
+    def test_two(self):
+        w=demo()
+        r=w.robot
+        r['lineSensors']=r['lineSensors'][1:3]
+        for i,s in enumerate(r['lineSensors']): s['channel']=i
+        self.assertEqual(World(r,w.field,lambda x,y:1).adc(),[4095,4095])
+
+
+@unittest.skipUnless((DATA/'senior.wproject').exists(),'season.cmd 未実施')
+class Season(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r=read_package(DATA/'season.wrobot')[0]
+        cls.f,cls.assets,_=read_package(DATA/'senior.wfield')
+
+    def test_materials(self):
+        self.assertEqual(len(self.f['objects']),88)
+        self.assertEqual(len(self.r['servos']),3)
+        self.assertIn('frame.stl',self.assets)
+        mat=Image.open(BytesIO(self.assets[self.f['mat']])).convert('L')
+        self.assertEqual(mat.size,(2362,1143))
+        self.assertLess(mat.getpixel((500,600)),45)
+        self.assertGreater(mat.getpixel((460,600)),200)
+
+    def test_random(self):
+        for seed in range(12):
+            field=layout(self.r,self.f,seed)
+            self.assertEqual(field,layout(self.r,self.f,seed))
+            values=field['objects']
+            for color,zone in zip(COLORS,STORAGE):
+                parts=[box(o) for o in values if o['role']=='cement' and o['color']==color]
+                self.assertEqual(len(parts),10)
+                x,y,u,v=zone
+                for i,b in enumerate(parts):
+                    self.assertTrue(inside((b[0]-x,b[1]-y,*b[2:]),(u-x,v-y)))
+                    self.assertFalse(any(contact(b,k) for k in parts[:i]))
+            self.assertEqual(sorted(o['color'] for o in values if o['role']=='cell'),sorted(COLORS*3))
+
+    def test_physics(self):
+        w=World(self.r,self.f,lambda x,y:1)
+        self.assertGreater(w.scene.model.ngeom,300)
+        for _ in range(150): w.step(0,0)
+        self.assertEqual(w.score(),28)
+        self.assertFalse(w.touching)
+        self.assertLess(-min(c.dist for c in w.scene.scoring_state().contact),.002)
+        w.reset()
+        self.assertEqual(w.seq,0)
+
+    def test_junior(self):
+        j=read_package(DATA/'junior.wfield')[0]
+        w=World(self.r,j,lambda x,y:1)
+        self.assertEqual(len(w.boxes),27)
+        for _ in range(300): w.step(0,0)
+        self.assertIsNone(w.score())
+
+    def test_scoring(self):
+        from competition import DEST
+        f=deepcopy(self.f)
+        objects=f['objects']
+        slots=[o for o in objects if o['role']=='cell']
+        tiles=[o for o in objects if o['role']=='tile']
+        used=[]
+        for slot in slots:
+            tile=next(t for t in tiles if t['color']==slot['color'])
+            tiles.remove(tile)
+            tile['pose'][:3]=[*slot['pose'][:2],16.5]
+            used.append(tile)
+        for color,(x,y,u,v) in zip(COLORS,DEST):
+            for i,obj in enumerate(o for o in objects if o['role']=='cement' and o['color']==color):
+                obj['pose']=[x+10+i%(10 if u-x>200 else 5)*15,y+28+i//(10 if u-x>200 else 5)*55,4.9,0,0,0]
+        for o in objects:
+            if o['role'] in ('rectangular','masonry','bowl'):
+                o['pose'][:2]={'rectangular':[600,85],'masonry':[186,180],'bowl':[1680,425]}[o['role']]
+        f['startPose']=[525,405,0,0,0,0]
+        w=World(self.r,f,lambda x,y:1)
+        for _ in range(300): w.step(0,0)
+        self.assertEqual(w.score(),233)
+        from competition import score_sheet
+        self.assertEqual(score_sheet(f,w.scene),dict(masonry=15,bowl=15,rectangular=15,
+                                                     mosaic=120,cement=40,barriers=28,total=233))
+        used[0]['color']='other'
+        self.assertEqual(w.score(),228)
+
+    def test_barrier_contact(self):
+        w=World(self.r,self.f,lambda x,y:1)
+        # バリアの球を別の床位置に落として減点を確認する
+        d=w.scene.data
+        body=w.scene.body_ids[28]
+        index=w.scene.model.jnt_qposadr[w.scene.model.body_jntadr[body]]
+        d.qpos[index:index+3]=[.6,.4,.04]
+        for _ in range(250): w.step(0,0)
+        self.assertEqual(w.score(),21)
+        w.reset()
+        for _ in range(250): w.step(0,0)
+        self.assertEqual(w.score(),28)
+
+    def test_barrier_impact(self):
+        f=deepcopy(self.f)
+        f['startPose']=[650,950,0,0,0,0]
+        w=World(self.r,f,lambda x,y:1)
+        w.step(0,0)
+        self.assertFalse(w.touching)
+        for _ in range(1350): w.step(.6,.6)
+        self.assertIn('s26_25',w.touched)
+        self.assertLess(w.score(),28)
+
+    def test_sleep_snapshot(self):
+        import numpy as np
+        from competition import score_sheet
+        w=World(self.r,self.f,lambda x,y:1)
+        for _ in range(1000): w.step(0,0)
+        d=w.scene.data
+        q,v,t=d.qpos.copy(),d.qvel.copy(),d.time
+        if w.scene.sleeping:
+            self.assertLess(d.nv_awake,w.scene.model.nv)
+        self.assertEqual(score_sheet(w.field,w.scene)['barriers'],28)
+        np.testing.assert_array_equal(d.qpos,q)
+        np.testing.assert_array_equal(d.qvel,v)
+        self.assertEqual(d.time,t)
+        for _ in range(300): w.step(.25,.25)
+        self.assertGreater(w.x,self.f['startPose'][0]+5)
+
+    def test_delivery_candidates(self):
+        m,a,c=read_package(DATA/'delivery.wproject')
+        original=deepcopy(m['targets'])
+        result=candidates(c[m['robot']['path']],c[m['field']['path']],m['targets'],Event())
+        self.assertEqual(original,m['targets'])
+        self.assertEqual([cmd['value'] for cmd in result[0]],[467,-60])
+        self.assertTrue(all(cmds[0].get('compensated') and any(c['kind']=='tank' and c['value']<0 for c in cmds) for cmds in result[1:]))
+        self.assertTrue(any(cmds[0]['value']==520 for cmds in result))
+        angled=[cs for cs in result if cs[0].get('approach')]
+        self.assertEqual(len(angled),2)
+        self.assertTrue(all(cs[1]['second']==1500 for cs in angled))
+
+    def test_delivery_interference(self):
+        from evaluation import delivery_report
+        import numpy as np
+        f=deepcopy(self.f)
+        o=f['objects'][33]
+        o['pose'][:2]=[593.32,57.35]
+        o['pose'][5]=.13835
+        w=World(self.r,f,lambda x,y:1)
+        q=w.scene.data.qpos.copy()
+        t=dict(xy_mm=[628,145],yaw_rad=pi,delivery=dict(id=o['id'],xy=[600,85],radius=60))
+        report=delivery_report(w,t)
+        self.assertEqual(report['targetOverlaps'],['s26_34'])
+        np.testing.assert_array_equal(q,w.scene.data.qpos)
+        self.assertEqual(w.scene.target_contacts(700,153,pi),[])

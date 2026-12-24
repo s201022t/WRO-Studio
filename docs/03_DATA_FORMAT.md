@@ -11,3 +11,10 @@
 ## 状態と妥当性
 parameter status measured / specified / estimated / synthetic / unknown。unknownのみnull、その他は根拠必須。estimatedは信頼区間や注意を保持。schemasは構造検証、アプリは参照存在、寸法正/整合、ID重複、衝突形状・関節参照、左右輪、4センサー、bounds、API対応、hash一致、ZIP path traversal/シンボリックリンク/展開サイズ・個数制限、未知バージョン拒否を追加する。暫定上限: 500MB展開、2000 entries、単一200MB、圧縮比200（画像等で超過は明示レビュー）。ユーザーの元ファイルは非破壊。
 CSV trajectory: t_s,x_mm,y_mm,yaw_rad,left_mm_s,right_mm_s,quality。時刻昇順、欠測は空欄、quality=observed/estimated/missing/synthetic。動画から未観測の左右速度は空欄。ファイルはUTF-8、列名固定。
+## 互換拡張（任意項目）
+
+- robot の supportOffset_mm を指定すると車輪2点と前後の支持点を使い、車体の高さ・ロール・ピッチを含めて計算する。前後距離は中心からの正値。未指定は平面3自由度。motorParameters.equivalent_drive_mass_kg は駆動系1輪の有効質量で、接地反力を回転に反映する試験用係数。未指定は従来の速度応答。
+- wheels の gearRatio は軸回転数/車輪回転数。counts_per_rev が車輪1回転あたりなら1。encoderSign は生カウントの符号、imu.rateSign は角速度の符号（既定1）。lineSensors は2または4個。spotReferenceHeight_mm 指定時は spot_mm を基準高さでの径として現在の height_mm に比例させる。未指定なら現在の測定径。
+- field の shuffle.zones_mm は物体IDごとの [左,下,右,上] 。外接矩形が入るよう抽選する。scoreRules[].placement は center（既定）、inside（全体）、overlap（正の面積で交差）。すべて平面外接矩形の判定。profile は実装済み競技の列挙型のみで、外部コードの実行はない。
+- project の targets で pushId は前進で扱う物体、arm は [チャンネル,パルスμs,待機ms]、最終点の delivery は id、xy、radius（mm）。examples/fork.wproject が実例。旧版は追加項目を解釈できないため同じStudio版で共有する。
+- run の conditions.json は付帯資産。calibration の conditions に robotSha256、fieldSha256、fieldId、fieldRevision を文字列で含めると適用時に照合する。ID と版、路面、ソースは常に検査する。

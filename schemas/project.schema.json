@@ -173,6 +173,23 @@
               "null"
             ]
           },
+          "delivery": {
+            "type":"object",
+            "properties":{
+              "id":{"type":"string","minLength":1},
+              "xy":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number","minimum":0}},
+              "radius":{"type":"number","exclusiveMinimum":0,"maximum":500}
+            },
+            "required":["id","xy","radius"],"additionalProperties":false
+          },
+          "arm": {
+            "type":"array","prefixItems":[
+              {"type":"integer","minimum":1,"maximum":4},
+              {"type":"integer","minimum":1000,"maximum":2000},
+              {"type":"integer","minimum":40,"maximum":5000}
+            ],"minItems":3,"maxItems":3
+          },
+          "pushId": {"type":"string","minLength":1},
           "mode": {
             "enum": [
               "auto",

@@ -52,3 +52,16 @@ class Routes(unittest.TestCase):
         targets=[dict(xy_mm=[111,250],yaw_rad=1.57079632679,mode='auto',stop=True)]
         with self.assertRaises(ValueError):
             search(self.world.robot,self.world.field,targets,Event())
+
+    def test_long(self):
+        cmds=self.route(1250,250.2,'straight')
+        self.assertEqual([c['kind'] for c in cmds],['tank','tank'])
+        self.assertEqual([c['value'] for c in cmds],[500,500])
+
+    def test_fork(self):
+        from packages import ROOT,read_package
+        from route import generate
+        m,a,c=read_package(ROOT/'examples/fork.wproject')
+        plan=search(c[m['robot']['path']],c[m['field']['path']],m['targets'],Event())
+        self.assertEqual([k['kind'] for k in plan],['tank','arm','tank','arm','tank'])
+        self.assertEqual(generate(plan).read_bytes().replace(b'\r\n',b'\n'),a[m['source']['path']].replace(b'\r\n',b'\n'))

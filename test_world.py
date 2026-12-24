@@ -135,3 +135,46 @@ class Physics(unittest.TestCase):
         self.assertIsNone(w.score())
         w.field['scoreRules']=[dict(id='r',objectId='block',zone_mm=[900,400,1100,600],points=12)]
         self.assertEqual(w.score(),12)
+
+    def test_sensor_config(self):
+        base=demo()
+        robot=base.robot
+        robot['wheels'][0].update(gearRatio=2,encoderSign=-1)
+        robot['imu']['rateSign']=-1
+        robot['lineSensors'][0]['spotReferenceHeight_mm']=2.5
+        w=World(robot,base.field,lambda x,y:float(x>326))
+        self.assertEqual(w.adc(),[819,0,0,0])
+        for _ in range(200): w.step(.3,.3)
+        frame=w.measure()
+        self.assertLessEqual(abs(frame[6]+2*frame[7]),1)
+        self.assertGreater(frame[1],0)
+        w.rate=1
+        self.assertGreater(w.measure()[3],0)
+
+    def test_chassis(self):
+        base=demo()
+        base.robot['supportOffset_mm']=70
+        base.robot['motorParameters']['equivalent_drive_mass_kg']=dict(base.robot['mass_kg'],value=.5)
+        w=World(base.robot,base.field,base.reflectance)
+        for _ in range(1000): w.step(.25,.25)
+        d=w.scene.data
+        self.assertGreater(w.x,270)
+        self.assertLess(abs(w.yaw),.02)
+        d.qvel[3]=1
+        for _ in range(50): w.step(0,0)
+        self.assertGreater(d.qpos[3],.025)
+        for _ in range(600): w.step(0,0)
+        self.assertLess(abs(d.qpos[3]),.003)
+        self.assertLess(max(abs(d.qpos[4:6])),.02)
+
+    def test_zones(self):
+        from contacts import layout
+        w=demo()
+        w.field['shuffle']['zones_mm']={'block':[800,400,870,470]}
+        x,y=layout(w.robot,w.field,1)['objects'][0]['pose'][:2]
+        self.assertTrue(830<=x<=840 and 430<=y<=440)
+        rule=dict(id='r',objectId='block',zone_mm=[1010,490,1100,600],points=3,placement='inside')
+        w.field['scoreRules']=[rule]
+        self.assertEqual(w.score(),0)
+        rule['placement']='overlap'
+        self.assertEqual(w.score(),3)

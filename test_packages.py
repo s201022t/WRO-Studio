@@ -66,3 +66,12 @@ class Packages(unittest.TestCase):
                 if case=='duplicate': z.writestr('MANIFEST.JSON','{}')
             with self.subTest(case=case),self.assertRaises((ValueError,KeyError,ValidationError)):
                 read_package(b)
+
+    def test_generic_field(self):
+        from packages import encode_package
+        f,a,_=read_package(ROOT/'examples/demo.wfield')
+        f.update(id='custom',scoreRules=[dict(id='full',objectId='block',zone_mm=[100,200,500,600],points=8,placement='inside')])
+        f['shuffle']['zones_mm']={'block':[110,210,480,560]}
+        self.assertEqual(read_package(BytesIO(encode_package(f,a)))[0],f)
+        f['shuffle']['zones_mm']['block'][2]=3000
+        with self.assertRaises(ValueError): encode_package(f,a)
