@@ -55,7 +55,12 @@ def load_mesh(data,ext,scale=1,inventory=None):
     if len(data)>64*1024**2: raise ValueError('CADは64 MiB以下にしてください')
     if ext in ('step','stp'):
         triangles=step_mesh(data,inventory)
-    elif ext in ('glb','stl'):
+    elif ext=='io':
+        triangles=studio_triangles(data)
+    elif ext in ('glb','stl','obj'):
+        if ext=='obj':
+            if any(row.split()[0].lower() not in (b'v',b'vn',b'vt',b'f',b'g',b'o',b's',b'usemtl') for row in data.splitlines() if row.strip() and not row.lstrip().startswith(b'#')):
+                raise ValueError('外部参照や特殊命令を含まないOBJを指定してください')
         import trimesh
         if ext=='glb':
             if data[:4]!=b'glTF': raise ValueError('GLB形式ではありません')
@@ -69,7 +74,7 @@ def load_mesh(data,ext,scale=1,inventory=None):
             triangles=triangles[:,:,[0,2,1]]*[1000,-1000,1000]
         else:
             triangles*=scale
-    else: raise ValueError('STL、GLB、STEPに対応しています')
+    else: raise ValueError('STL、GLB、OBJ、自己完結した.io、STEPに対応しています')
     if not 0<len(triangles)<=500000 or not np.isfinite(triangles).all():
         raise ValueError('CAD形状が空、非有限または50万面超です')
     low,high=triangles.min(axis=(0,1)),triangles.max(axis=(0,1))
@@ -90,3 +95,41 @@ def outline(points):
     for angle in np.linspace(0,2*np.pi,64,endpoint=False):
         vertices.append(points[np.argmax(points[:,0]*np.cos(angle)+points[:,1]*np.sin(angle))])
     return vertices
+
+
+def studio_triangles(data):
+    """自己完結したStudio .io内のLDraw三角形・四角形・部品変換を展開する。"""
+    from zipfile import ZipFile
+    with ZipFile(io.BytesIO(data)) as archive:
+        if len(archive.infolist())>4096 or sum(x.file_size for x in archive.infolist())>64*1024**2:
+            raise ValueError('Studioの展開サイズが上限を超えます')
+        files={}
+        for info in archive.infolist():
+            key=info.filename.lower().replace('\\','/').rsplit('/',1)[-1]
+            if not key.endswith(('.ldr','.dat','.mpd')): continue
+            if key in files or info.flag_bits&1: raise ValueError('重複または暗号化された部品です。OBJで書き出してください')
+            files[key]=archive.read(info).decode('utf-8-sig').splitlines()
+    result=[]
+    budget=600000
+    def visit(key,transform,origin,ancestors):
+        nonlocal budget
+        if key not in files: raise ValueError('未同梱の部品 '+key[:60]+'。OBJで書き出してください')
+        if key in ancestors or len(ancestors)>32: raise ValueError('部品参照が循環または深すぎます')
+        for line in files[key]:
+            budget-=1
+            if budget<0: raise ValueError('部品の展開数が多すぎます')
+            row=line.split()
+            if not row or row[0] in ('0','2','5'): continue
+            if row[0]=='1':
+                ref=' '.join(row[14:]).lower().replace('\\','/').rsplit('/',1)[-1]
+                if not ref.endswith(('.ldr','.dat','.mpd')): ref+='.dat'
+                local=np.asarray(row[5:14],float).reshape(3,3)
+                visit(ref,transform@local,origin+transform@np.asarray(row[2:5],float),ancestors|{key})
+            elif row[0] in ('3','4'):
+                points=np.asarray(row[2:],float).reshape(int(row[0]),3)@transform.T+origin
+                result.append(points[:3])
+                if len(points)==4: result.append(points[[0,2,3]])
+            else: raise ValueError('未知のLDraw行です')
+    visit('model.ldr',np.eye(3),np.zeros(3),set())
+    if not result: raise ValueError('部品形状を含むStudioファイルが必要です')
+    return np.array(result)[:,:,[0,2,1]]*[.4,.4,-.4]

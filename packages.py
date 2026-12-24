@@ -73,6 +73,17 @@ def read_package(source, expected=None, depth=0, budget=None):
         ids = {o['id'] for o in m['objects']}
         if len(ids)!=len(m['objects']) or not set(m['shuffle']['movableIds']) <= ids:
             raise ValueError('物体IDまたは配置参照が不正です')
+        for item in m['objects']:
+            joint=item.get('joint')
+            if joint:
+                lo,hi=joint['limits']
+                if not item['dynamic'] or not lo<=0<=hi or lo==hi or not math.hypot(*joint['axis'])>1e-9:
+                    raise ValueError('関節の可動範囲または軸が不正です')
+            for path in (item.get('visual'),item['shape'].get('mesh')):
+                if path and (path not in assets or path.rsplit('.',1)[-1].lower() not in ('glb','stl','obj','io','step','stp')):
+                    raise ValueError('物体のモデルが見つかりません')
+            if item['shape']['kind']=='hull' and not item['shape'].get('mesh'):
+                raise ValueError('凸包用のメッシュが必要です')
         if m.get('profile')=='senior-2026':
             from collections import Counter
             from competition import COLORS

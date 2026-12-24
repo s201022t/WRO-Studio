@@ -18,3 +18,9 @@ CSV trajectory: t_s,x_mm,y_mm,yaw_rad,left_mm_s,right_mm_s,quality。時刻昇�
 - field の shuffle.zones_mm は物体IDごとの [左,下,右,上] 。外接矩形が入るよう抽選する。scoreRules[].placement は center（既定）、inside（全体）、overlap（正の面積で交差）。すべて平面外接矩形の判定。profile は実装済み競技の列挙型のみで、外部コードの実行はない。
 - project の targets で pushId は前進で扱う物体、arm は [チャンネル,パルスμs,待機ms]、最終点の delivery は id、xy、radius（mm）。examples/fork.wproject が実例。旧版は追加項目を解釈できないため同じStudio版で共有する。
 - run の conditions.json は付帯資産。calibration の conditions に robotSha256、fieldSha256、fieldId、fieldRevision を文字列で含めると適用時に照合する。ID と版、路面、ソースは常に検査する。
+
+## 統合改修の任意項目
+
+- project.fixedPoints は id、name、source（manual、line、slot）、x、y と任意の hidden を持つ。targets[].pointId を指定した場合は座標一致が必要。座標はV7と同じ左下原点のmm。stop=false は同方向への直進通過。
+- field.objects[].visual は同梱モデルのパス。表示専用で、物理には shape または colliders を用いる。自己完結した三角形・四角形と部品変換の .io、外部参照のないOBJ、STL、GLB、STEPを読み込む。暗号化ファイル、未同梱の標準部品、外部材質は拒否する。OBJとSTLは物体追加時mm。GLBはmから変換、LDrawは0.4 mm/単位。UIで取り込んだ物体はGLBと外接箱を保存する。
+- centerOfMass_mm は物体座標内の慣性中心。restitution は0〜1から接触減衰へ近似変換する。実効反発は未校正。joint は地面に対する単一の hinge または slide。axis は局所軸、anchor_mm は局所支点、limits は0を含む下限・上限（rad または mm）、damping はSIの粘性係数。dynamic=true が必要。指定なしは従来の自由物体または固定物体。

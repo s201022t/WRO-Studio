@@ -49,3 +49,16 @@ class Dimensions(unittest.TestCase):
         coarse=overview_mesh(tri)
         self.assertEqual(len(coarse),1)
         np.testing.assert_array_equal(tri,old)
+
+    def test_object_formats(self):
+        from zipfile import ZipFile
+        from io import BytesIO
+        import trimesh
+        raw=trimesh.creation.box(extents=[11,22,33]).export(file_type='obj').encode()
+        np.testing.assert_allclose(np.ptp(load_mesh(raw,'obj'),axis=(0,1)),[11,22,33])
+        with self.assertRaises(ValueError): load_mesh(b'mtllib external.mtl\n'+raw,'obj')
+        data=BytesIO()
+        with ZipFile(data,'w') as z:
+            z.writestr('model.ldr','1 16 0 0 0 1 0 0 0 1 0 0 0 1 block.dat')
+            z.writestr('block.dat','3 16 0 0 0 10 0 0 0 10 0\n3 16 0 0 0 10 0 0 0 0 10')
+        np.testing.assert_allclose(np.ptp(load_mesh(data.getvalue(),'io'),axis=(0,1)),[4,4,4])

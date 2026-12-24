@@ -170,6 +170,7 @@ class Studio:
         button(field,'寸法と開始位置',self.field_settings)
         button(field,'配置をシャッフル',self.shuffle)
         button(field,'シード指定',lambda:self.shuffle(True))
+        button(field,'物体モデルを追加',self.add_model)
         button(field,'物体を移動',self.move_item)
         button(field,'フィールドを書き出す',lambda:self.export_file('field','wfield'))
         button(field,'合成フォーク搬送',lambda:self.open_season(ROOT/'examples/fork.wproject'))
@@ -340,7 +341,7 @@ class Studio:
 
     def cad(self):
         if self.running: return
-        path=filedialog.askopenfilename(filetypes=[('車体CAD','*.glb *.stl *.step *.stp')])
+        path=filedialog.askopenfilename(filetypes=[('車体CAD','*.glb *.stl *.step *.stp *.obj *.io')])
         if not path: return
         try:
             ext=Path(path).suffix[1:].lower()
@@ -434,6 +435,46 @@ class Studio:
         f['size_mm'] = [w,h]
         pose[0],pose[1],pose[5] = x,y,radians(t)
         self.commit_field(f)
+
+    def add_model(self):
+        if self.running: return
+        if self.world.field.get('profile'):
+            return self.status.set('公式構成を保護しています。合成フィールドで追加してください')
+        path=filedialog.askopenfilename(filetypes=[('物体モデル','*.glb *.stl *.step *.stp *.obj *.io')])
+        if not path: return
+        try:
+            file=Path(path)
+            if file.stat().st_size>64*1024**2: raise ValueError('モデルは64 MiB以下にしてください')
+            tri=load_mesh(file.read_bytes(),file.suffix[1:].lower())
+            dims=np.ptp(tri,axis=(0,1))
+            values=simpledialog.askstring('物体の配置','寸法 %.1f × %.1f × %.1f mm（箱で接触）\n中心 X Y（mm） 質量（kg） 摩擦係数'%tuple(dims),
+                initialvalue=' '.join(str(v/2) for v in self.world.field['size_mm'])+' 0.1 0.5')
+            if not values: return
+            x,y,mass,friction=map(float,values.split())
+            self.install_model(tri,x,y,mass,friction)
+        except Exception as e: messagebox.showerror('物体の取込失敗',str(e)[:300])
+
+    def install_model(self,tri,x,y,mass,friction):
+        from uuid import uuid4
+        field=deepcopy(self.world.field)
+        if field.get('profile') or not all(map(isfinite,(x,y,mass,friction))) or mass<=0 or friction<0:
+            raise ValueError('追加先・質量・摩擦を確認してください')
+        dims=np.ptp(tri,axis=(0,1)).tolist()
+        key='model-'+uuid4().hex[:12]
+        data=visual_glb(tri)
+        name=key+'.glb'
+        def param(value):
+            return dict(value=value,status='estimated',evidence='モデル追加時の入力',uncertainty=None)
+        obj=dict(id=key,pose=[x,y,dims[2]/2,0,0,0],dynamic=True,shape=dict(kind='box',size_mm=dims),
+                 visual=name,mass_kg=param(mass),friction=param(friction))
+        field['objects'].append(obj)
+        field=layout(self.world.robot,field)
+        field['revision']+=1
+        _,files,_=read_package(BytesIO(self.assets[self.m['field']['path']]),'field')
+        field['assets'].append(dict(path=name,sha256=sha256(data).hexdigest()))
+        files[name]=data
+        self.install(*replace_asset(self.m,self.assets,'field',encode_package(field,files)))
+        self.status.set('物体モデルを追加しました。別名保存で保持できます')
 
     def move_item(self):
         if self.running: return
@@ -533,6 +574,9 @@ class Studio:
         shapes.extend(('item'+str(i),o,assets) for i,o in enumerate(f['objects']))
         for name,obj,files in shapes:
             shape=obj['shape']
+            if name.startswith('item') and obj.get('visual'):
+                path=obj['visual']
+                visuals[name]=load_mesh(files[path],path.rsplit('.',1)[-1].lower())
             if shape['kind']=='hull':
                 path=shape.get('mesh')
                 if not path or path not in files: raise ValueError('凸包用の資産が必要です')

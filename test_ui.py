@@ -138,3 +138,16 @@ class Window(unittest.TestCase):
             self.assertAlmostEqual(xx,400)
             self.assertAlmostEqual(yy,250)
         self.assertEqual(start,s.state()[:5])
+
+    def test_visual_object(self):
+        import trimesh
+        root=tk.Tk()
+        self.addCleanup(root.destroy)
+        root.withdraw()
+        s=Studio(root,False)
+        mesh=trimesh.creation.box(extents=[22,34,10]).triangles
+        s.install_model(mesh,700,700,.15,.4)
+        self.assertEqual(s.world.field['objects'][-1]['shape']['size_mm'],[22,34,10])
+        self.assertIn('item1',s.visuals)
+        with self.assertRaises(ValueError): s.install_model(mesh,700,700,.15,.4)
+        self.assertEqual(len(s.world.field['objects']),2)

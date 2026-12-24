@@ -106,7 +106,12 @@ class Scene:
         for i,o in enumerate(field['objects']):
             name='item'+str(i)
             b=sub(space,'body',name=name,**pose_attrs(o['pose']))
-            if o['dynamic']: sub(b,'freejoint')
+            joint=o.get('joint')
+            if joint:
+                limits=joint['limits'] if joint['kind']=='hinge' else meters(joint['limits'])
+                sub(b,'joint',type=joint['kind'],axis=nums(joint['axis']),pos=nums(meters(joint['anchor_mm'])),
+                    limited='true',range=nums(limits),damping=str(joint.get('damping',0)))
+            elif o['dynamic']: sub(b,'freejoint')
             name='item'+str(i)
             if 'colliders' in o:
                 from math import prod
@@ -130,9 +135,26 @@ class Scene:
             else:
                 self.visual_parts.append(name)
                 solid(b,o,resources,meshes,name=name,friction=nums([o['friction']['value'],.002,.0001]),conaffinity='3')
+            if 'restitution' in o:
+                # 接触の減衰比への近似変換。衝突速度や時間刻みでも実効反発は変化する。
+                from math import log,pi
+                ln=log(max(1e-6,o['restitution']))
+                ratio=max(.05,-ln/hypot(pi,ln)) if o['restitution'] else 1.
+                for geom in b.findall('geom'):
+                    geom.set('solref',nums([.002,ratio]))
+                    geom.set('priority','1')
+            if o.get('visual') and 'colliders' in o:
+                self.visual_parts=[n for n in self.visual_parts if not n.startswith(name+'v')]
+                self.visual_parts.append(name)
+                sub(b,'geom',name=name,type='box',size=nums(meters(o['shape']['size_mm'])/2),mass='0',contype='0',conaffinity='0')
             self.objects.append(name)
         self.model=mj.MjModel.from_xml_string(tostring(xml,encoding='unicode'))
         self.data=mj.MjData(self.model)
+        for name,obj in zip(self.objects,field['objects']):
+            if 'centerOfMass_mm' in obj:
+                self.model.body_ipos[self.model.body(name).id]=meters(obj['centerOfMass_mm'])
+        if any('centerOfMass_mm' in o for o in field['objects']):
+            mj.mj_setConst(self.model,self.data)
         if self.support:
             self.drive_points=[self.model.geom('support'+str(i)).id for i in (2,3)]
             com=robot.get('centerOfMass_mm')

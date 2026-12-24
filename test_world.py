@@ -178,3 +178,28 @@ class Physics(unittest.TestCase):
         self.assertEqual(w.score(),0)
         rule['placement']='overlap'
         self.assertEqual(w.score(),3)
+
+class Mechanism(unittest.TestCase):
+    def test_joint(self):
+        from packages import encode_package,read_package
+        from io import BytesIO
+        from world import World
+        w=demo()
+        f=w.field
+        f['assets']=[]
+        f.pop('mat',None)
+        obj=f['objects'][0]
+        obj.update(restitution=.35,centerOfMass_mm=[1,0,0],joint=dict(kind='slide',axis=[1,0,0],anchor_mm=[0,0,0],limits=[-12,12]))
+        raw=encode_package(f,{})
+        field=read_package(BytesIO(raw))[0]
+        s=World(w.robot,field,lambda x,y:1)
+        j=s.scene.model.body('item0').jntadr[0]
+        self.assertAlmostEqual(s.scene.model.jnt_range[j,1],.012)
+        self.assertAlmostEqual(s.scene.model.body('item0').ipos[0],.001)
+        s.scene.data.qvel[-1]=.3
+        for _ in range(200): s.step(0,0)
+        self.assertLessEqual(abs(s.scene.data.qpos[-1]),.013)
+        s.reset()
+        self.assertEqual(s.scene.data.qpos[-1],0)
+        obj['joint']['axis']=[0,0,0]
+        with self.assertRaises(ValueError): read_package(BytesIO(encode_package(f,{})))
