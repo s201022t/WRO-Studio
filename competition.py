@@ -119,6 +119,20 @@ def randomize_junior(field,seed):
     field['shuffle']['seed']=seed
 
 
+def cobblestone(x,y):
+    """印刷図の茶色領域を折れ線で近似。バリア下を含め、青線と来場者枠を除く。"""
+    if 2077<=x<=2268 and (238<=y<=339 or 782<=y<=883): return False
+    if 1904<=x<=1924 and 422<=y<=723: return False
+    if 2278<=x<=2342 and 438<=y<=709: return True
+    # 左右の輪郭は印刷図上端からの距離で補間する。
+    row=1143-y
+    if row<308 or row>908: return False
+    left=np.interp(row,[308,336,364,399,407,418,723,770,797,850,908],
+                       [2020,1970,1918,1893,1892,1911,1913,1877,1874,2077,2356])
+    right=np.interp(row,[308,340,365,420,908],[2020,2300,2354,2356,2356])
+    return left<=x<=right
+
+
 def junior_scores(objects,floor,links,pos,upright):
     """2026国際ルール。座標は印刷マットからmmで読み取った近似値。"""
     from collections import Counter
@@ -138,7 +152,7 @@ def junior_scores(objects,floor,links,pos,upright):
     for i,o in enumerate(objects):
         key=o['id']
         if key.startswith('j26_peg_'):
-            if floor[i] and not any(1924<=x<=2362 and 339<=y<=782 for x,y in floor[i]):
+            if floor[i] and not any(cobblestone(x,y) for x,y in floor[i]):
                 scores['dirt']+=2
         elif key.startswith('j26_shuffle_'):
             x=exhibits.get(o.get('color'))

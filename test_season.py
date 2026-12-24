@@ -250,6 +250,13 @@ class Season(unittest.TestCase):
         self.assertEqual(w.scene.target_contacts(700,153,pi),[])
 
 class JuniorShuffle(unittest.TestCase):
+    def test_cleanup_edges(self):
+        from competition import cobblestone
+        for p in [(2300,600),(2020,830),(1900,350),(2000,500)]:
+            self.assertTrue(cobblestone(*p),p)
+        for p in [(1915,550),(2170,310),(2170,810),(1900,830)]:
+            self.assertFalse(cobblestone(*p),p)
+
     @unittest.skipUnless((DATA/'junior.wfield').is_file(),'Junior資料なし')
     def test_draw(self):
         field=read_package(DATA/'junior.wfield')[0]
