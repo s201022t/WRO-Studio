@@ -88,3 +88,11 @@ class Routes(unittest.TestCase):
         self.assertIn('tank(180.30000000, 10); stop();',generate([release]).read_text())
         for invalid in (dict(release,percent=15),dict(release,kind='line')):
             with self.assertRaises(ValueError): generate([invalid])
+
+    def test_filter(self):
+        from route import restrict
+        a=[dict(kind='tank',through=True),dict(kind='tank')]
+        b=[dict(kind='spin')]
+        self.assertEqual(restrict([a,b],['tank','spin']),[b])
+        self.assertEqual(restrict([a,b],['tank','pass']),[a])
+        with self.assertRaisesRegex(ValueError,'必要な動作'): restrict([a,b],['arm'])

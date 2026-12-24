@@ -145,6 +145,7 @@ class Studio:
         self.drag_target=None
         button(routebar,'固定ドット一覧',lambda:dots.manager(self))
         button(routebar,'固定ドットを置く',self.place_marker)
+        button(routebar,'使用する動作',self.configure_motions)
         button(routebar,'最後の点を削除',self.remove)
         button(routebar,'経路検索',self.search_route,True)
         self.choice=ttk.Combobox(routebar,width=17,state='readonly')
@@ -731,7 +732,7 @@ class Studio:
         info='\n'.join(r[1] for r in inputs)
         keys={(self.m['id'],str(self.folder),r[1]) for r in inputs}
         if not keys<=self.trusted and not messagebox.askyesno('候補の信頼確認',
-                f'{self.folder}\n{info}\nこの制御コードと生成した{len(inputs)}件の候補を信頼して、PC権限でビルド・仮想走行しますか？'):
+                f'{len(inputs)}件の候補と制御コードをPC権限でビルド・仮想走行しますか？',detail=f'{self.folder}\n{info}'):
             return
         self.trusted.update(keys)
         self.running=True
@@ -974,6 +975,26 @@ class Studio:
             self.invalidate()
             self.draw()
 
+    def configure_motions(self):
+        if self.running: return
+        from route import MOTIONS
+        dialog=tk.Toplevel(self.root)
+        dialog.transient(self.root)
+        dialog.title('経路検索で使う動作')
+        dialog.grab_set()
+        enabled=self.m.get('motions',MOTIONS)
+        options={key:tk.BooleanVar(value=key in enabled) for key in MOTIONS}
+        for key,label in MOTIONS.items():
+            ttk.Checkbutton(dialog,text=f'{label}　{key}',variable=options[key]).pack(anchor='w',padx=14,pady=4)
+        def apply():
+            motions=[key for key,option in options.items() if option.get()]
+            if not motions: return messagebox.showerror('設定','1つ以上選んでください',parent=dialog)
+            self.m['motions']=motions
+            dialog.destroy()
+            self.invalidate()
+            self.draw()
+        ttk.Button(dialog,text='適用',command=apply).pack(fill='x',padx=10,pady=10)
+
     def search_route(self):
         if self.running: return
         self.invalidate()
@@ -984,7 +1005,7 @@ class Studio:
         def work():
             try:
                 started=time.perf_counter()
-                result = candidates(self.world.robot,self.world.field,self.m['targets'],self.stop,self.world.reflectance)
+                result = candidates(self.world.robot,self.world.field,self.m['targets'],self.stop,self.world.reflectance,self.m.get('motions'))
                 self.search_seconds=time.perf_counter()-started
                 self.events.put((result,'route'))
             except Exception as e:
@@ -1178,7 +1199,7 @@ class Studio:
                 self.choice.configure(values=labels)
                 self.choice.current(0)
                 self.select_candidate()
-                messagebox.showinfo('走行比較（合成条件）','\n'.join(k+'　'+r[4] for k,r in zip(labels,pose)))
+                self.show_text('走行比較（合成条件）','\n'.join(k+'　'+r[4] for k,r in zip(labels,pose)))
                 continue
             if msg=='route':
                 self.running = False

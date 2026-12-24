@@ -123,7 +123,24 @@ def push_trials(robot,field,targets,stop,sample,base):
             yield cmds
 
 
-def candidates(robot,field,targets,stop,sample=None):
+MOTIONS={'tank':'直進・後進','spin':'旋回','curve':'円弧','shift':'S字移動','line':'ライン直進','arm':'アーム','pass':'連続直進'}
+
+
+def restrict(plans,enabled):
+    allowed=set(enabled)
+    valid=[]
+    missing=set()
+    for plan in plans:
+        used={c['kind'] for c in plan}
+        if any(c.get('through') for c in plan): used.add('pass')
+        if used<=allowed: valid.append(plan)
+        else: missing.update(used-allowed)
+    if not valid:
+        raise ValueError('利用できる経路がありません。必要な動作 '+ '・'.join(MOTIONS[k] for k in sorted(missing)))
+    return valid
+
+
+def candidates(robot,field,targets,stop,sample=None,enabled=None):
     results={}
     errors=[]
     modes=['auto','straight','reverse']
@@ -147,14 +164,14 @@ def candidates(robot,field,targets,stop,sample=None):
         results[key]=commands
     if not results:
         trials=list(contact_trials(robot,field,targets,stop,sample))
-        if trials: return trials
+        if trials: return restrict(trials,MOTIONS if enabled is None else enabled)
         raise ValueError(errors[0])
     original=sorted(results.values(),key=lambda cmds:sum(c['seconds'] for c in cmds))
     for trial in (*push_trials(robot,field,targets,stop,sample,original[0]),
                   *contact_trials(robot,field,targets,stop,sample)):
         key=tuple((c['kind'],round(c['value'],6),c.get('second'),c['seconds']) for c in trial)
         results.setdefault(key,trial)
-    return original+list(results.values())[len(original):]
+    return restrict(original+list(results.values())[len(original):],MOTIONS if enabled is None else enabled)
 
 
 def cpp(commands):

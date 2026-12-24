@@ -150,6 +150,7 @@
         "3d"
       ]
     },
+    "motions":{"type":"array","uniqueItems":true,"minItems":1,"items":{"enum":["tank","spin","curve","shift","line","arm","pass"]}},
     "fixedPoints": {
       "type":"array","maxItems":5000,
       "items":{"type":"object","additionalProperties":false,

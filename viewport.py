@@ -8,24 +8,27 @@ uniform mat4 camera, model;
 in vec3 vertex;
 in vec3 normal;
 out vec2 uv;
-out vec3 n;
+flat out float light;
 void main(){
     vec4 p=model*vec4(vertex,1.);
     gl_Position=camera*p;
     uv=vec2(vertex.x+.5,.5-vertex.y);
-    n=normalize(transpose(inverse(mat3(model)))*normal);
+    vec3 N=normalize(transpose(inverse(mat3(model)))*normal);
+    light=.48+.44*abs(dot(N,normalize(vec3(-.35,-.55,1))))+.08*abs(N.z);
+    float highlight=abs(dot(N,normalize(vec3(-.3,-.2,1))));
+    float square=highlight*highlight;
+    float fourth=square*square;
+    float eighth=fourth*fourth;
+    light+=.12*eighth*eighth*square;
 }
 """
 FRAGMENT="""#version 330
 uniform sampler2D mat;
 uniform vec3 tint;
 in vec2 uv;
-in vec3 n;
+flat in float light;
 out vec4 frag;
 void main(){
-    vec3 N=normalize(n);
-    float light=.48+.44*abs(dot(N,normalize(vec3(-.35,-.55,1))))+.08*abs(N.z);
-    light+=.12*pow(abs(dot(N,normalize(vec3(-.3,-.2,1)))),18.);
     frag=vec4(tint.r<0.?texture(mat,uv).rgb:tint*light,1.);
 }
 """
@@ -175,6 +178,10 @@ class Renderer:
         target.use()
         self.ctx.scissor=rect if visible is not None else None
         target.clear(.906,.929,.945,1,viewport=self.ctx.scissor if visible is not None else None)
+        # 正射影では床の縮小率の比が傾きから決まる。
+        if visible is None:
+            cosine=abs(m[2,2])/max(1.e-10,np.linalg.norm(m[2,:3]))
+            self.texture.anisotropy=min(self.ctx.max_anisotropy,8.,max(1.,float(np.ceil(1/max(.1,cosine)))))
         self.texture.use()
         self.ctx.enable(gl.DEPTH_TEST)
         gpu=m.copy()
