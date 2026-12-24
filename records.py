@@ -48,7 +48,7 @@ def run_file(world,source_hash,seed,status,calibration_id=None,revision=None,goa
     if goal and 'delivery' in goal:
         from evaluation import delivery_report
         conditions['delivery']=delivery_report(world,goal)
-    if status=='finished' and field.get('profile')=='senior-2026':
+    if status=='finished' and field.get('profile') in ('senior-2026','junior-2026'):
         from competition import score_sheet
         conditions['provisionalScore']=score_sheet(field,world.scene)
     data=json.dumps(conditions,ensure_ascii=False,allow_nan=False).encode()

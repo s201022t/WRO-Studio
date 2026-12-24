@@ -48,6 +48,8 @@ def score_sheet(field,scene):
         return sum(x<=a<=u and y<=b<=v for a,b in floor[i])
     def pos(i): return d.body(scene.objects[i]).xpos*1000
     def upright(i): return d.body(scene.objects[i]).xmat[8]>.995
+    if field.get('profile')=='junior-2026':
+        return junior_scores(objects,floor,links,pos,upright)
     scores={}
     for role,zone in TOOLS.items():
         for i in groups[role]:
@@ -115,3 +117,51 @@ def randomize_junior(field,seed):
                 break
         else: raise ValueError('粒が重ならない配置を作れませんでした')
     field['shuffle']['seed']=seed
+
+
+def junior_scores(objects,floor,links,pos,upright):
+    """2026国際ルール。座標は印刷マットからmmで読み取った近似値。"""
+    from collections import Counter
+    visitors={'#d20e00':(878,963,1669,1143),'#1a7935':(923,0,1624,180),
+              '#000612':(2077,782,2268,883),'#0150c6':(2077,238,2268,339)}
+    exhibits=dict(zip(('#d20e00','#1a7935','#1e2228','#0150c6','#ffd630'),
+                      (1010,1142,1274,1406,1538)))
+    barriers={11:(1969,1054,2240,1118),12:(2278,438,2342,709),13:(1917,200,1981,280)}
+    scores=dict(visitors=0,red=0,yellow=0,artefacts=0,dirt=0,barriers=0,parrot=0)
+    def inside(p,z):
+        return z[0]<=p[0]<=z[2] and z[1]<=p[1]<=z[3]
+    def points(i,z,full,partial):
+        hits=sum(inside(p,z) for p in floor[i])
+        if not hits: return 0
+        return full if hits==len(floor[i]) and upright(i) else partial
+    ids={}
+    for i,o in enumerate(objects):
+        key=o['id']
+        if key.startswith('j26_peg_'):
+            if floor[i] and not any(1924<=x<=2362 and 339<=y<=782 for x,y in floor[i]):
+                scores['dirt']+=2
+        elif key.startswith('j26_shuffle_'):
+            x=exhibits.get(o.get('color'))
+            if x: scores['artefacts']+=points(i,(x-24,1048,x+24,1096),15,5)
+        elif key.startswith('j26_') and key[4:6].isdigit():
+            ids[int(key[4:6])]=i
+    used=set()
+    for n,i in ids.items():
+        if n<=4:
+            colors=Counter(b.get('color') for b in objects[i].get('blocks',[]) if b.get('color') in visitors)
+            if colors: scores['visitors']+=points(i,visitors[colors.most_common(1)[0][0]],10,5)
+        elif n in (5,9) and upright(i):
+            scores['red']+=max(points(i,(1592,y-40,1672,y+40),15,10) for y in (404,739))
+        elif n in (7,8) and upright(i):
+            for top in (6,10):
+                k=ids.get(top)
+                if k in links[i] and k not in used and upright(k) and not floor[k] and pos(k)[2]>pos(i)[2]+40:
+                    score=max(points(i,(1772,y-32,1836,y+32),25,15) for y in (232,911))
+                    if score:
+                        scores['yellow']+=score
+                        used.add(k)
+                        break
+        elif n in barriers:
+            scores['parrot' if n==13 else 'barriers']+=points(i,barriers[n],10,0)
+    scores['total']=sum(scores.values())
+    return scores

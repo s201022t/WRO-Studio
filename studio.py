@@ -501,10 +501,11 @@ class Studio:
     def show_score(self):
         if self.running: return self.status.set('走行終了後に採点できます')
         w=self.world
-        if w.field.get('profile')=='senior-2026':
+        if w.field.get('profile') in ('senior-2026','junior-2026'):
             from competition import score_sheet
             scores=score_sheet(w.field,w.scene)
-            names=dict(rectangular='角ごて',masonry='左官ごて',bowl='セメント容器',
+            names=dict(visitors='来場者',red='赤い塔',yellow='黄色い塔',artefacts='展示物',dirt='石畳の清掃',parrot='オウム',
+                       rectangular='角ごて',masonry='左官ごて',bowl='セメント容器',
                        mosaic='モザイク',cement='セメント',barriers='バリア',total='合計')
             rows=[f'{names[k]}　{v} 点' for k,v in scores.items()]
             rows.append('位置と接触からの暫定判定です。破損と失格は判定しません。')

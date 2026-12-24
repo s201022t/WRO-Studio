@@ -121,7 +121,33 @@ class Season(unittest.TestCase):
         w=World(self.r,j,lambda x,y:1)
         self.assertEqual(len(w.boxes),27)
         for _ in range(300): w.step(0,0)
-        self.assertIsNone(w.score())
+        self.assertEqual(w.score(),30)
+        for i,xy in {0:(2170,290),1:(1000,996),2:(1100,100),3:(2170,820),
+                     4:(1632,404),8:(1632,739),13:(1538,1072),17:(2000,200)}.items():
+            j['objects'][i]['pose'][:2]=xy
+        w=World(self.r,j,lambda x,y:1)
+        for _ in range(300): w.step(0,0)
+        from competition import score_sheet
+        scores=score_sheet(j,w.scene)
+        self.assertEqual(scores['total'],117,scores)
+        for i,x in enumerate((1010,1142,1406),14):
+            j['objects'][i]['pose'][:2]=[x,1072]
+        for i in range(17,27): j['objects'][i]['pose'][:2]=[300+i*50,350]
+        for i,base in [(5,6),(9,7)]:
+            j['objects'][i]['pose'][:3]=[*j['objects'][base]['pose'][:2],94]
+        w=World(self.r,j,lambda x,y:1)
+        for _ in range(500): w.step(0,0)
+        scores=score_sheet(j,w.scene)
+        self.assertEqual(scores['total'],230,scores)
+        for _ in range(1500): w.step(0,0)
+        self.assertEqual(w.score(),230)
+        j['objects'][10]['pose'][0]-=160
+        j['objects'][13]['pose'][0]=1518
+        w=World(self.r,j,lambda x,y:1)
+        for _ in range(500): w.step(0,0)
+        scores=score_sheet(j,w.scene)
+        self.assertEqual(scores['barriers'],10)
+        self.assertEqual(scores['artefacts'],50)
 
     def test_scoring(self):
         from competition import DEST

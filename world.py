@@ -142,7 +142,7 @@ class World:
             self.history.pop(0)
 
     def score(self):
-        if self.field.get('profile')=='senior-2026':
+        if self.field.get('profile') in ('senior-2026','junior-2026'):
             from competition import evaluate_field
             return evaluate_field(self.field,self.scene)
         rules=self.field['scoreRules']

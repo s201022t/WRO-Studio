@@ -69,6 +69,12 @@ def check(name,points,start=None):
     wait()
     print(name,len(s.world.field['objects']),s.m['targets'][-1]['xy_mm'],s.status.get(),flush=True)
     assert s.diagnostic['exitCode']==0 and s.status.get().split()[2] in ('完了','搬送完了'),s.status.get()
+    if name.startswith('Junior'):
+        from packages import read_package,BytesIO
+        import json
+        _,assets,_=read_package(BytesIO(s.record),'run')
+        assert json.loads(assets['conditions.json'])['provisionalScore']['total']==30
+        assert '暫定 30 点' in s.status.get()
     if points:
         x,y=s.m['targets'][-1]['xy_mm']
         assert hypot(s.world.x-x,s.world.y-y)<=5

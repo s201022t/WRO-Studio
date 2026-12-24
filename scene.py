@@ -45,7 +45,11 @@ class Scene:
         opt=sub(xml,'option',timestep='.001',integrator='implicitfast',cone='elliptic')
         self.sleeping=bool(field.get('profile')) and hasattr(mj.mjtEnableBit,'mjENBL_SLEEP')
         if self.sleeping: sub(opt,'flag',sleep='enable')
-        sub(sub(xml,'default'),'geom',solref='.002 1',solimp='.98 .999 .001')
+        # 多数の接触点を持つ積み重ねで硬すぎる拘束による跳ね上がりを防ぐ。
+        if field.get('profile')=='junior-2026':
+            sub(sub(xml,'default'),'geom',solref='.006 1',solimp='.9 .95 .001')
+        else:
+            sub(sub(xml,'default'),'geom',solref='.002 1',solimp='.98 .999 .001')
         resources=sub(xml,'asset')
         meshes=meshes or {}
         space=sub(xml,'worldbody')
