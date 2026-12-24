@@ -6,7 +6,7 @@ import tempfile, subprocess, sys, os
 
 root=Path(__file__).resolve().parent
 modules="""first_run test_example dots data_tool cad competition contacts environment evaluation host import_season line_network metrics
-packages probe records route scene studio viewport winjob world test_dots test_diagnostics test_cad test_job test_packages
+packages probe records route scene studio viewport winjob world test_dots test_environment test_diagnostics test_cad test_job test_packages
 test_share test_route test_season test_ui test_world""".split()
 files="""sample.cpp start.cmd setup.cmd python.cmd environment.cmd season.cmd requirements.txt
 route.mjs portable.mjs bends.mjs runner.cpp hal/archive.cpp hal/Arduino.h hal/CS.h

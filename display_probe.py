@@ -26,6 +26,11 @@ def compare(s, name):
     t=perf_counter()
     ui.click('90°')
     print(name,frames[0].size,round((perf_counter()-t)*1000,2),'ms')
+    ui.click('機体')
+    preview=ImageTk.getimage(s.texture).convert('RGB')
+    assert any(abs(r-181)<=1 and abs(g-194)<=1 and abs(b-201)<=1
+               for r,g,b in preview.getdata())
+    preview.save(out/f'{name}-robot.png')
 
 
 if __name__=='__main__':

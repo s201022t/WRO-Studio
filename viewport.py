@@ -29,6 +29,7 @@ in vec2 uv;
 flat in float light;
 out vec4 frag;
 void main(){
+    if(tint.r < -1.) { frag=vec4(.71,.76,.79,1.); return; }
     frag=vec4(tint.r<0.?texture(mat,uv).rgb:tint*light,1.);
 }
 """
@@ -150,13 +151,14 @@ class Renderer:
             last=top+rows if last<=top+rows else min(height,last+16)
         else:
             first,last=max(0,first-16),min(height,last+16)
+        if preview: first,last=0,height
         self.band=(first,last-first)
         # 前回と今回の外接球の投影を両方含む部分を再描画する。
         # 奥に隠れていた物体も同じ深度テストで描き直す。
         key=(*view,self.band)
         rect=(0,first,width,last-first)
         visible=None
-        if shapes:
+        if shapes and not preview:
             rotations=np.asarray([q[2] for q in shapes])
             radius=self.bounds[1]*np.linalg.norm(m[0,:3])*width*.5+2
             x=(1+m[0,3]+centers@m[0,:3])*width*.5
@@ -174,6 +176,7 @@ class Renderer:
                 visible=(boxes[:,0]<x1)&(boxes[:,2]>x0)&(boxes[:,1]<y1)&(boxes[:,3]>y0)
             self.previous=key,centers,rotations,boxes
         self.patch=rect
+        if preview: self.previous=None
         target=self.aa if preview and self.aa else self.fbo
         target.use()
         self.ctx.scissor=rect if visible is not None else None
@@ -195,8 +198,22 @@ class Renderer:
             self.program['model'].write(model.T.tobytes())
             self.program['tint'].value=tint
             self.meshes[levels.get(name,name)].render()
+        def mesh_key(name):
+            if name in self.meshes: return name
+            if name.startswith('wheel'): return 'wheel'
+            return 'ball' if name in self.spheres else 'box'
         eye=np.eye(3)
-        if not preview: draw('box',[w/2,h/2,-1],eye,[w,h,2],(-1.,0.,0.))
+        if preview:
+            # 光線方向に床へ投影。表示用の行列だけを変更する。
+            floor=np.eye(4)
+            floor[:3,2]=(.35,.55,0)
+            floor[2,3]=-.1
+            self.program['camera'].write((gpu@floor).T.astype('f4').tobytes())
+            for name,pos,rot,half in shapes:
+                key=mesh_key(name)
+                draw(key,pos,rot,1 if key==name else half*2,(-2.,0.,0.))
+            self.program['camera'].write(gpu.T.astype('f4').tobytes())
+        else: draw('box',[w/2,h/2,-1],eye,[w,h,2],(-1.,0.,0.))
         for pos,dims in [] if preview else [([-5,h/2,14],[10,h,28]),([w+5,h/2,14],[10,h,28]),
                          ([w/2,-5,14],[w,10,28]),([w/2,h+5,14],[w,10,28])]:
             draw('box',pos,eye,dims,(.27,.35,.39))
@@ -206,7 +223,7 @@ class Renderer:
                 key,tint=self.style[name]
                 draw(key,pos,rot,1 if key==name else half*2,tint)
                 continue
-            key=name if name in self.meshes else ('wheel' if name.startswith('wheel') else 'ball' if name in self.spheres else 'box')
+            key=mesh_key(name)
             color=self.colors.get(name,'#efad44' if name.startswith('item') else '#2c3541' if key=='wheel' else '#27afaa' if name.startswith('arm') else '#12748a')
             if name=='official_frame': color='#263446'
             tint=tuple(v/255 for v in bytes.fromhex(color[1:]))

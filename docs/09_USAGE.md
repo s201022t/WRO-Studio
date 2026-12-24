@@ -1,6 +1,8 @@
 # WRO Studio 開発中の操作手順
 
-Windows x64 に Tk 付き Python 3.12 と Node.js 24 を用意し、ZIPを新規フォルダーに展開します。初回はネット接続して setup.cmd を実行し、以降は start.cmd で起動します。環境確認は environment.cmd を使います。外部MOTIONのビルドには Visual Studio の「C++ によるデスクトップ開発」と Windows SDK が必要です。コンパイラは同梱しません。
+Windows x64 に Tk 付き Python 3.12 と Node.js 24 を用意し、ZIPを新規フォルダーに展開します。初回はネット接続して setup.cmd を実行し、以降は start.cmd で起動します。環境確認は environment.cmd を使います。外部MOTIONのビルドには Visual Studio の「C++ によるデスクトップ開発」と Windows SDK が必要です。コンパイラは同梱しません。配布版のサンプルは x64 VC ランタイムを使用します。
+
+最初は「シミュレーション」でサンプルを選び「実行」します。「停止」「リセット」でやり直せます。独立した直進確認用で、外部MOTIONの試験とは別です。
 
 
 Node が PATH にあり、隣の WRO2027/Robot/include にヘッダーがあるか確認してください。別の場所なら「制御フォルダー」から include を選びます。確認済みの版は d43dae1。起動後の動作にサーバーは不要です。
