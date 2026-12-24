@@ -45,7 +45,7 @@ def launch(folder, trusted_hash, stop, synthetic=False, program=None):
     digest, files = snapshot(folder,program)
     if digest != trusted_hash:
         raise PermissionError('ソース変更のため信頼確認が必要です')
-    if not VC: raise RuntimeError('C++用の Visual Studio Build Tools が必要です')
+    if not VC: raise RuntimeError('MSVC未検出。Visual Studio Installerで「C++ によるデスクトップ開発」と Windows SDK を追加し再起動してください。')
     build = ROOT/'.build'
     build.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=build) as tmp:
@@ -63,7 +63,7 @@ def launch(folder, trusted_hash, stop, synthetic=False, program=None):
                 if len(log)>1024*1024:
                     raise RuntimeError('コンパイル出力が1 MiBを超えました')
                 if compiler.wait():
-                    raise RuntimeError(log.decode('utf8','replace')[-3000:])
+                    raise RuntimeError("コンパイル失敗 "+log.decode('utf8','replace')[-3000:])
             binary=(Path(tmp)/'runner.exe').read_bytes()
             if len(binary)<=8*1024*1024:
                 _binaries[digest]=binary

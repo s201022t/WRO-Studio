@@ -183,10 +183,15 @@ class World:
         p.stdin.write((' '.join(map(str,frame))+'\n').encode())
         p.stdin.flush()
         reply = p.stdout.readline(256).split()
+        if hasattr(self,'diagnostics'):
+            self.diagnostics.append((frame,b' '.join(reply).decode('utf8','replace')))
         if len(reply)!=8 or int(reply[0])!=self.seq:
             raise RuntimeError('制御応答の周期が一致しません')
         if int(reply[7]):
-            raise RuntimeError(f'動作 {int(reply[5])} で制御異常 {int(reply[7])}')
+            number=int(reply[7])
+            labels='正常 中断 エンコーダ IMU 期限超過 時間超過 無効な動作 古い計測値 失速 ライン逸脱 ライン異常 交差未検出 停止条件 逆方向 開始時に移動 速度超過 コア応答なし ログ容量超過 緊急停止 校正 設定 センサー'.split()
+            reason=labels[number] if 0<number<len(labels) else '未定義。制御版と詳細ログを確認'
+            raise RuntimeError(f'動作 {int(reply[5])} で制御異常 {number}（{reason}）')
         if int(reply[4]):
             self.scene.command(int(reply[3]),int(reply[4]))
         self.step(float(reply[1]),float(reply[2]))

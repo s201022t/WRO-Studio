@@ -117,6 +117,8 @@ class Studio:
         button(sim,'制御フォルダー',self.choose)
         button(sim,'参考ZIPを選択',self.select_archive)
         button(sim,'外部C++を実行',self.external_run)
+        self.diagnostic=None
+        button(sim,'実行ログ',self.show_log)
         button(sim,'環境情報',lambda:messagebox.showinfo('実行環境',environment.report()))
         button(sim,'走行結果を保存',self.export_run)
         button(sim,'走行を比較',self.compare_runs)
@@ -752,6 +754,9 @@ class Studio:
             self.status.set('生成コードには現行MOTIONの制御フォルダーが必要です')
             return
         if self.running: return
+        if self.choice.current()<0 or not self.results or self.commands is not self.results[self.choice.current()]:
+            self.status.set('経路検索後に実行候補を選んでください')
+            return
         if self.ranked and self.ranked[self.choice.current()][0]:
             self.status.set('試験不成立の候補です')
             return
@@ -765,6 +770,18 @@ class Studio:
             path = generate(self.commands)
             self.run(path)
         except Exception as e: messagebox.showerror('生成失敗',str(e))
+
+    def show_text(self,title,body):
+        window=tk.Toplevel(self.root)
+        window.title(title)
+        box=tk.Text(window,width=90,height=28,wrap='char')
+        box.pack(fill='both',expand=True)
+        box.insert('1.0',body)
+        box.configure(state='disabled')
+
+    def show_log(self):
+        if not self.diagnostic: return self.status.set('実行ログはまだありません')
+        self.show_text('実行ログ（このPCのみ）',json.dumps(self.diagnostic,ensure_ascii=False,indent=2))
 
     def run(self,path=None,external=False):
         if self.running: return
@@ -800,7 +817,15 @@ class Studio:
             return
         self.stop.clear()
         self.running = True
-        self.status.set('ビルド中')
+        from collections import deque
+        self.world.diagnostics=deque(maxlen=512)
+        self.diagnostic=dict(project=self.m['id'],robot=self.world.robot['id'],field=self.world.field['id'],
+            start=self.world.field['startPose'],calibration=self.correct.get(),compiler=str(environment.compiler()),
+            target=str(label),digest=digest,source=source.decode('utf8','replace') if program and not external else None,
+            track=self.world.track,scale=self.world.scale,step_s=self.world.dt,seed=self.m['seed'],
+            virtualSettings='runner.cpp 170 mm / 0.463759 mm per count' if not self.folder.is_file() else '旧ZIP',
+            columns='入力 seq,mm,deg,deg/s,左右速度,左右カウント,ADC4ch / 応答 seq,左右PWM,サーボch,us,区間,完了,異常')
+        self.status.set('ビルド中　'+Path(label).name)
         # 候補比較で作った循環参照を走行中にまとめて回収しない。
         import gc
         gc.collect()
@@ -809,6 +834,7 @@ class Studio:
 
     def worker(self,digest,program,cal_id=None,external=False):
         final_pose=None
+        p=None
         try:
             with launch(self.folder,digest,self.stop,True,program) as p, playback_timer():
                 start = time.perf_counter()
@@ -839,10 +865,20 @@ class Studio:
                 self.record = run_file(self.world,digest,self.m['seed'],status,cal_id,self.cal['revision'] if cal_id else None,
                                        self.m['targets'][-1] if program and not external and self.m['targets'] else None)
                 result += f'  接触 {self.world.collisions} 回'
-                score=self.world.score()
+                score=self.world.score() if status=='finished' else None
                 if score is not None: result+=f'  暫定 {score:g} 点'
             except Exception as e:
                 result += ' 記録失敗 '+str(e)
+        if self.stop.is_set(): result='停止しました'
+        elif not (result.startswith('完了') or result.startswith('搬送完了')):
+            result=('実行異常　' if p else 'ビルド・準備失敗　')+result
+        self.diagnostic.update(result=result,exitCode=p.poll() if p else None,
+            time_ms=self.world.seq,io=list(self.world.diagnostics))
+        try:
+            folder=ROOT/'.build'/'diagnostics'
+            folder.mkdir(parents=True,exist_ok=True)
+            (folder/(str(time.time_ns())+'.json')).write_text(json.dumps(self.diagnostic,ensure_ascii=False),encoding='utf8')
+        except OSError: result+=' ログ保存失敗'
         self.events.put((final_pose or self.state(),result))
 
     def close(self):

@@ -16,12 +16,13 @@ def compiler():
         parent=Path(os.environ[key])/'Microsoft Visual Studio'
         vswhere=parent/'Installer/vswhere.exe'
         if vswhere.exists():
-            result=subprocess.run([str(vswhere),'-latest','-products','*','-requires',
+            try: result=subprocess.run([str(vswhere),'-latest','-products','*','-requires',
                 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64','-property','installationPath','-utf8'],
                 stdout=subprocess.PIPE,timeout=5,creationflags=subprocess.CREATE_NO_WINDOW)
-            location=result.stdout.decode('utf-8-sig').strip()
+            except (OSError,subprocess.TimeoutExpired): location=''
+            else: location=result.stdout.decode('utf-8-sig','replace').strip() if result.returncode==0 else ''
             vc=Path(location)/'VC/Auxiliary/Build/vcvars64.bat'
-            if location and vc.exists(): return vc
+            if location and vc.is_file(): return vc
         for vc in sorted(parent.glob('*/*/VC/Auxiliary/Build/vcvars64.bat'),reverse=True): return vc
     return None
 

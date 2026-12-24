@@ -1,0 +1,74 @@
+"""実ウィンドウのTkイベント回帰。信頼範囲はcontrol_probeと同じ。"""
+from control_probe import original,snapshot,folder
+from studio import Studio,tk,ttk,ROOT
+from route import generate
+from time import perf_counter
+from math import hypot
+from tempfile import TemporaryDirectory
+from pathlib import Path
+
+def children(widget):
+    for child in widget.winfo_children():
+        yield child
+        yield from children(child)
+
+def click(text):
+    button=next(w for w in children(root) if isinstance(w,(ttk.Button,ttk.Checkbutton,ttk.Radiobutton))
+                and w.winfo_ismapped() and str(w.cget('text'))==text)
+    button.invoke()
+    root.update()
+
+def wait():
+    start=perf_counter()
+    while s.running:
+        root.after(30,root.quit)
+        root.mainloop()
+        if perf_counter()-start>65:
+            s.stop.set()
+            raise TimeoutError(s.status.get())
+    root.update()
+
+def check(name,points):
+    click('フィールド')
+    click(name)
+    click('経路')
+    if points:
+        while s.m['targets']: click('最後の点を削除')
+        if not s.edit.get(): click('クリックで目標追加')
+        for xy in points:
+            x,y=s.project_point(*xy)
+            s.canvas.event_generate('<Button-1>',x=round(x),y=round(y))
+            s.canvas.event_generate('<ButtonRelease-1>',x=round(x),y=round(y))
+            root.update()
+        assert len(s.m['targets'])==2
+    click('経路検索')
+    wait()
+    assert s.commands and s.choice.current()==0,s.status.get()
+    key,files=snapshot(folder,generate(s.commands).read_bytes())
+    if any(files[k]!=v for k,v in original.items() if k!='program.h'): raise PermissionError
+    s.trusted.add((s.m['id'],str(folder),key))
+    click('生成して実行')
+    wait()
+    print(name,len(s.world.field['objects']),s.m['targets'][-1]['xy_mm'],s.status.get(),flush=True)
+    assert s.diagnostic['exitCode']==0 and s.status.get().split()[2] in ('完了','搬送完了'),s.status.get()
+    if points:
+        x,y=s.m['targets'][-1]['xy_mm']
+        assert hypot(s.world.x-x,s.world.y-y)<=5
+    else: assert not s.world.touching and s.world.touched=={'block'}
+    before=len(s.m['targets'])
+    click('リセット')
+    assert s.world.seq==0 and len(s.m['targets'])==before
+
+if __name__=='__main__':
+    root=tk.Tk()
+    root.geometry('1280x800')
+    try:
+        s=Studio(root,False)
+        root.geometry('1280x800')
+        root.update()
+        with TemporaryDirectory(dir=ROOT/'.build') as tmp:
+            s.local=Path(tmp)/'preferences.json'
+            check('合成フォーク搬送',[])
+            check('Senior 2026 機体付き',[(325,187),(451,187)])
+            check('Junior 2026 機体付き',[(566,573),(628,573)])
+    finally: root.destroy()
