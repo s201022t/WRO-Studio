@@ -23,7 +23,9 @@ in vec2 uv;
 in vec3 n;
 out vec4 frag;
 void main(){
-    float light=.52+.48*abs(dot(normalize(n),normalize(vec3(-.25,-.5,1))));
+    vec3 N=normalize(n);
+    float light=.48+.44*abs(dot(N,normalize(vec3(-.35,-.55,1))))+.08*abs(N.z);
+    light+=.12*pow(abs(dot(N,normalize(vec3(-.3,-.2,1)))),18.);
     frag=vec4(tint.r<0.?texture(mat,uv).rgb:tint*light,1.);
 }
 """
@@ -83,6 +85,7 @@ class Renderer:
         w,h,data=mat
         self.texture=self.ctx.texture((w,h),3,data,alignment=1)
         self.texture.build_mipmaps()
+        self.texture.anisotropy=min(8.,self.ctx.max_anisotropy)
         self.texture.repeat_x=self.texture.repeat_y=False
         self.mesh('box',trimesh.creation.box().triangles)
         self.mesh('wheel',trimesh.creation.cylinder(radius=.5,height=1,sections=24).triangles)
@@ -102,7 +105,7 @@ class Renderer:
         self.bounds=None
         self.previous=None
 
-    def render(self,pixels,field,m,shapes):
+    def render(self,pixels,field,m,shapes,preview=False):
         if not self.fbo or self.fbo.size!=pixels:
             if self.fbo:
                 for item in (*self.fbo.color_attachments,self.fbo.depth_attachment): item.release()
@@ -130,7 +133,7 @@ class Renderer:
         if first>=last: first,last=0,height
         # 1画素の変動で全幅を転送しない。視点固定中は余白込みの帯を
         # 保持し、はみ出す側だけ拡張する。カメラ・サイズ変更時は再計算。
-        view=(pixels,m.tobytes(),names)
+        view=(pixels,m.tobytes(),(names,preview))
         if self.previous is not None and self.previous[0][:3]==view:
             top,rows=self.band
             first=top if top<=first else max(0,first-16)
@@ -178,8 +181,8 @@ class Renderer:
             self.program['tint'].value=tint
             self.meshes[levels.get(name,name)].render()
         eye=np.eye(3)
-        draw('box',[w/2,h/2,-1],eye,[w,h,2],(-1.,0.,0.))
-        for pos,dims in [([-5,h/2,14],[10,h,28]),([w+5,h/2,14],[10,h,28]),
+        if not preview: draw('box',[w/2,h/2,-1],eye,[w,h,2],(-1.,0.,0.))
+        for pos,dims in [] if preview else [([-5,h/2,14],[10,h,28]),([w+5,h/2,14],[10,h,28]),
                          ([w/2,-5,14],[w,10,28]),([w/2,h+5,14],[w,10,28])]:
             draw('box',pos,eye,dims,(.27,.35,.39))
         for i,(name,pos,rot,half) in enumerate(shapes):

@@ -40,6 +40,17 @@ def motion():
     return next((ROOT/'references/test-robot/source').glob('WRO2027-main*.zip'),ROOT/'local-data/motion/include')
 
 
+def editor():
+    cmd=which('code.cmd')
+    paths=[Path(cmd).parent.parent/'Code.exe'] if cmd else []
+    for key in ('LOCALAPPDATA','ProgramFiles','ProgramFiles(x86)'):
+        if os.getenv(key):
+            base=Path(os.environ[key])
+            if key=='LOCALAPPDATA': base/='Programs'
+            paths.append(base/'Microsoft VS Code/Code.exe')
+    return next((p for p in paths if p.is_file()),None)
+
+
 def report():
     return '\n'.join(f'{name}　{v or "未検出"}' for name,v in [
         ('Python',sys.version.split()[0]),('Node.js',node()),('MSVC',compiler()),

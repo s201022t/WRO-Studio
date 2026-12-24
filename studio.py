@@ -52,6 +52,10 @@ class Studio:
         self.trusted = set()
         self.renderer=None
         self.angle=0
+        self.flat_angle=0
+        self.preview_active=False
+        self.field_edit=tk.BooleanVar()
+        self.moving_item=None
         self.tilt=.76
         self.zoom = 1
         self.pan = (0,0)
@@ -116,6 +120,7 @@ class Studio:
             ttk.Button(parent,text=label,command=cmd,style='Main.TButton' if main else 'TButton').pack(fill='x',pady=3)
         ttk.Label(sim,textvariable=self.details,wraplength=168,justify='left').pack(anchor='w',pady=(0,12))
         button(sim,'制御フォルダー',self.choose)
+        button(sim,'VS Code で開く',self.open_code)
         button(sim,'参考ZIPを選択',self.select_archive)
         button(sim,'外部C++を実行',self.external_run)
         self.diagnostic=None
@@ -139,9 +144,14 @@ class Studio:
         button(routebar,'動作と生成コード',self.preview_route)
         button(routebar,'候補の走行比較',self.compare_routes)
         button(routebar,'生成して実行',self.generated_run,True)
+        self.library(robot,'robot')
+        self.library(field,'field')
+        ttk.Checkbutton(field,text='配置を直接編集',variable=self.field_edit).pack(anchor='w')
+        ttk.Label(field,text='ドラッグで移動・右クリックで回転').pack(anchor='w')
         button(robot,'機体を開く',lambda:self.import_file('robot','wrobot'))
         button(robot,'車体CADを取り込む',self.cad)
         button(robot,'機体寸法',self.dimensions)
+        button(robot,'構成・測定条件',self.robot_info)
         button(robot,'機体を書き出す',lambda:self.export_file('robot','wrobot'))
         ttk.Separator(robot).pack(fill='x',pady=10)
         button(robot,'補正を開く',lambda:self.import_file('calibration','wcal'))
@@ -155,6 +165,7 @@ class Studio:
         button(field,'フィールドを開く',lambda:self.import_file('field','wfield'))
         button(field,'寸法と開始位置',self.field_settings)
         button(field,'配置をシャッフル',self.shuffle)
+        button(field,'シード指定',lambda:self.shuffle(True))
         button(field,'物体を移動',self.move_item)
         button(field,'フィールドを書き出す',lambda:self.export_file('field','wfield'))
         button(field,'合成フォーク搬送',lambda:self.open_season(ROOT/'examples/fork.wproject'))
@@ -188,7 +199,10 @@ class Studio:
         root.bind('<Home>',lambda e:self.home())
         self.canvas.bind('<Button-1>',self.add)
         self.canvas.bind('<B1-Motion>',self.move_target)
-        self.canvas.bind('<ButtonRelease-1>',lambda e:setattr(self,'drag_target',None))
+        self.canvas.bind('<ButtonRelease-1>',self.drop)
+        self.root.bind('<Key-r>',lambda e:self.rotate_view())
+        ttk.Button(bar,text='全体',width=5,command=self.home).pack(side='right')
+        ttk.Button(bar,text='90°',width=5,command=self.rotate_view).pack(side='right')
         self.canvas.bind('<Configure>',self.draw)
         root.protocol('WM_DELETE_WINDOW',self.close)
         root.after(20,self.poll)
@@ -199,6 +213,18 @@ class Studio:
         self.options.yview_moveto(0)
         self.place_dot=False
         self.drag_target=None
+        self.moving_item=None
+        self.field_edit.set(False)
+        preview=self.mode.get()=='機体'
+        if preview!=self.preview_active:
+            self.preview_active=preview
+            if preview:
+                self.previous_camera=self.zoom,self.pan,self.angle,self.tilt,self.view.get()
+                self.zoom,self.pan,self.angle,self.tilt=1.25,(0,0),-.55,.83
+                self.view.set(True)
+            else:
+                self.zoom,self.pan,self.angle,self.tilt,view=self.previous_camera
+                self.view.set(view)
         if self.mode.get()!='経路': self.edit.set(False)
         if hasattr(self,'world'): self.draw()
 
@@ -215,12 +241,48 @@ class Studio:
         except OSError:
             self.status.set('次回起動用のパスを保存できませんでした')
 
-    def import_file(self,key,ext):
+    def open_code(self):
+        import subprocess
+        from environment import editor
+        exe=editor()
+        if not exe: return self.status.set('VS Code が見つかりません。インストールとPATHを確認してください')
+        if not self.folder.is_dir(): return self.status.set('制御フォルダーを選んでください')
+        project=self.folder.parent if self.folder.name.lower()=='include' else self.folder
+        program=self.folder/'program.h'
+        try:
+            subprocess.Popen([str(exe),'--new-window',str(project)]+([str(program)] if program.is_file() else []))
+        except OSError as e: self.status.set('起動できません '+str(e))
+
+    def library(self,parent,key):
+        ext='.w'+key
+        files=[ROOT/'examples'/('demo'+ext)]
+        files.extend(sorted((ROOT/'local-data').glob('*'+ext)))
+        files.append(ROOT/'examples/fork.wproject')
+        labels=[('合成デモ' if p.stem=='demo' else 'フォーク搬送' if p.stem=='fork' else
+                 'Blaze Logic Berry 2026' if p.stem=='season' else
+                 p.stem.title()+' 2026' if p.stem in ('senior','junior') else p.stem) for p in files]
+        picker=ttk.Combobox(parent,values=labels,state='readonly',width=20)
+        picker.set('登録機体を選択' if key=='robot' else 'コースだけを選択')
+        picker.pack(fill='x',pady=4)
+        def select(event):
+            if self.running: return
+            self.import_file(key,ext,files[picker.current()])
+        picker.bind('<<ComboboxSelected>>',select)
+
+    def import_file(self,key,ext,path=None):
         if self.running: return
-        path = filedialog.askopenfilename(filetypes=[(ext,'*.'+ext)])
+        path = path or filedialog.askopenfilename(filetypes=[(ext,'*.'+ext)])
         if not path: return
         try:
-            m,a=replace_asset(self.m,self.assets,key,Path(path).read_bytes())
+            if Path(path).suffix=='.wproject':
+                project,files,_=read_package(path,'project')
+                data=files[project[key]['path']]
+            else: data=Path(path).read_bytes()
+            m,a=replace_asset(self.m,self.assets,key,data)
+            if key in ('robot','field') and 'calibration' in m:
+                ref=m.pop('calibration')['path']
+                a.pop(ref,None)
+                m['assets']=[item for item in m['assets'] if item['path']!=ref]
             if key=='field' and m['field']['id']!=self.m['field']['id']:
                 if m['targets'] and not messagebox.askokcancel('経路点の初期化','別のフィールドに切り替えるため、現在の経路点を外します。'):
                     return
@@ -259,6 +321,12 @@ class Studio:
                 except Exception as e: messagebox.showerror('復元失敗',str(e)[:300])
             ttk.Button(popup,text='この版を読み込む',command=apply).pack(fill='x')
         except Exception as e: messagebox.showerror('履歴の読込失敗',str(e)[:300])
+
+    def robot_info(self):
+        data=dict(self.world.robot)
+        data['CAD寸法の根拠']=self.fit
+        data['補正']=self.cal
+        self.show_text('機体構成・単位と出典',json.dumps(data,ensure_ascii=False,indent=2))
 
     def dimensions(self):
         r=self.world.robot
@@ -342,9 +410,10 @@ class Studio:
             self.install(m,a)
         except Exception as e: messagebox.showerror('配置できません',str(e)[:300])
 
-    def shuffle(self):
+    def shuffle(self,explicit=False):
         if self.running: return
-        seed = simpledialog.askinteger('配置','シード',minvalue=0,maxvalue=2147483647,initialvalue=self.m['seed'])
+        import secrets
+        seed = secrets.randbelow(2**31) if not explicit else simpledialog.askinteger('配置','シード',minvalue=0,maxvalue=2147483647,initialvalue=self.m['seed'])
         if seed is not None: self.commit_field(self.world.field,seed)
 
     def field_settings(self):
@@ -475,6 +544,7 @@ class Studio:
         self.m,self.assets,self.world,self.photo = m,a,world,photo
         world.seed=m['seed']
         self.cal = cal
+        self.fit=json.loads(robot_assets['fit.json']) if r['id']=='blb-season-2026' and 'fit.json' in robot_assets else None
         self.correct.set(False)
         self.visuals=visuals
         self.mat = width,height,data
@@ -490,7 +560,9 @@ class Studio:
         self.invalidate()
         self.title.set('合成デモ' if m['id']=='demo-project' and m['name']=='合成デモ project' else m['name'])
         self.details.set(f"機体\n{r['name']}\n\nフィールド\n{f['name']}\n{w:g} × {h:g} mm")
-        self.view.set(m['view']=='3d')
+        if self.fit: self.details.set(self.details.get()+'\nCADと衝突寸法は未整合')
+        if self.preview_active: self.zoom=1.25
+        self.view.set(self.preview_active or m['view']=='3d')
         self.reset()
 
     def open_season(self,path):
@@ -637,14 +709,21 @@ class Studio:
             self.draw()
         return 'break'
 
+    def rotate_view(self):
+        if not self.renderer: return self.status.set('回転にはOpenGLが必要です')
+        if self.view.get(): self.angle+=radians(90)
+        else: self.flat_angle+=radians(90)
+        self.draw()
+
     def home(self):
+        self.flat_angle=0
         self.angle,self.tilt=0,.76
         self.zoom,self.pan=1,(0,0)
         self.draw()
 
     def wheel(self,event):
         factor=1.2 if event.delta>0 else 1/1.2
-        z=min(2.5,max(.5,self.zoom*factor))
+        z=min(8 if self.renderer else 2.5,max(.5,self.zoom*factor))
         ratio=z/self.zoom
         dx=event.x-self.canvas.winfo_width()/2
         dy=event.y-self.canvas.winfo_height()/2
@@ -656,7 +735,38 @@ class Studio:
         self.pan=event.x-self.origin[0],event.y-self.origin[1]
         self.draw()
 
+    def picked_pose(self,event):
+        field=self.world.field
+        poses=[field['startPose']]+[o['pose'] for o in field['objects']]
+        def dist(i):
+            x,y=self.project_point(*poses[i][:2])
+            return (x-event.x)**2+(y-event.y)**2
+        i=min(range(len(poses)),key=dist)
+        return i if dist(i)<28**2 else None
+
+    def change_pose(self,i,xy=None,angle=None):
+        if self.running or i is None: return
+        f=deepcopy(self.world.field)
+        pose=f['startPose'] if i==0 else f['objects'][i-1]['pose']
+        if xy is not None: pose[:2]=xy
+        if angle is not None: pose[5]=radians(angle)
+        self.commit_field(f)
+
+    def drop(self,event):
+        self.drag_target=None
+        if self.moving_item is not None:
+            i,self.moving_item=self.moving_item,None
+            self.canvas.delete('drag')
+            xy=self.coordinate(event)
+            if xy and self.field_edit.get(): self.change_pose(i,xy=xy)
+
     def edit_target(self,event):
+        if self.field_edit.get() and not self.running:
+            i=self.picked_pose(event)
+            if i is None: return
+            angle=simpledialog.askfloat('配置','向き（度・反時計回り）',minvalue=-360,maxvalue=360)
+            if angle is not None: self.change_pose(i,angle=angle)
+            return
         if self.mode.get()!='経路' or self.running or not self.m['targets']: return
         def distance(t):
             x,y=self.project_point(*t['xy_mm'])
@@ -758,6 +868,9 @@ class Studio:
             return [x,y]
 
     def add(self,event):
+        if self.field_edit.get() and not self.running:
+            self.moving_item=self.picked_pose(event)
+            return
         if not self.edit.get() or self.running: return
         xy=self.coordinate(event)
         if not xy: return
@@ -768,6 +881,11 @@ class Studio:
         if self.drag_target is None: dots.target_at(self,*xy,dots.snap(self,event))
 
     def move_target(self,event):
+        if self.moving_item is not None and not self.running:
+            self.canvas.delete('drag')
+            x,y=event.x,event.y
+            self.canvas.create_oval(x-12,y-12,x+12,y+12,outline='#096854',width=3,tags='drag')
+            return
         if self.drag_target is None or not self.edit.get() or self.running: return
         xy=self.coordinate(event)
         if not xy: return
@@ -1010,6 +1128,10 @@ class Studio:
             self.overlay_key=None
         width,height = canvas.winfo_width(),canvas.winfo_height()
         w,h = self.world.field['size_mm']
+        preview=self.preview_active and self.renderer is not None
+        if preview:
+            w=h=max(300,2.6*max(self.world.extent))
+            if self.fit: w=h=max(w,480 if self.fit.get('scale')==[1,1,1] else 310)
         tilted = self.view.get()
         scale = max(.001,min((width-48)/w,(height-60)/h))
         scale *= self.zoom
@@ -1020,18 +1142,21 @@ class Studio:
         if self.renderer:
             if min(width,height)<2: return
             from viewport import matrix
-            v,self.scale=matrix(w,h,width,height,self.zoom,self.pan,self.angle if tilted else 0,self.tilt if tilted else 0)
+            v,self.scale=matrix(w,h,width,height,self.zoom,self.pan,self.angle if tilted else self.flat_angle,self.tilt if tilted else 0)
             self.camera=v
             def point(x,y,z=0,v=v):
                 return ((v[0,0]*x+v[0,1]*y+v[0,3]+1)*width/2,
                         (1-v[1,0]*x-v[1,1]*y-v[1,2]*z-v[1,3])*height/2)
             shapes=self.pose[5]
-            if 'official_frame' in self.visuals:
+            if preview:
+                offset=np.array([w/2-self.pose[0],h/2-self.pose[1],0])
+                shapes=[(name,pos+offset,rot,size) for name,pos,rot,size in shapes if name in self.world.scene.robot_geoms]
+            elif 'official_frame' in self.visuals:
                 idx=next((i for i,o in enumerate(self.world.field['objects']) if o.get('role')=='frame'),None)
                 if idx is not None:
                     shapes=[item for item in shapes if not item[0].startswith(f'item{idx}v')]
                     shapes.append(('official_frame',np.array(self.world.field['objects'][idx]['pose'][:3]),np.eye(3),np.ones(3)))
-            data=self.renderer.render((width,height),(w,h),v,shapes)
+            data=self.renderer.render((width,height),(w,h),v,shapes,preview)
             from PIL import Image,ImageTk
             top,rows=self.renderer.band
             if data is not None:
@@ -1072,6 +1197,12 @@ class Studio:
                 self.texture = tk.PhotoImage(data=bytes(image),format='ppm')
                 self.cached = mw,mh
             canvas.create_image(cx,cy,image=self.texture)
+        if preview:
+            if not reuse:
+                canvas.create_text(18,18,text=self.world.robot['name'],anchor='nw',font=('Yu Gothic UI',13,'bold'),fill='#123947')
+                canvas.create_text(18,height-22,text='Shift＋ドラッグで回転　ホイールで拡大　中央ボタンで移動',anchor='w',fill='#335465')
+                if self.fit: canvas.create_text(18,53,text='CADの外寸と衝突モデルは未整合です',anchor='nw',fill='#894315')
+            return
         self.project_point=point
         if not reuse:
             for rule in self.world.field['scoreRules']:

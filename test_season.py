@@ -186,3 +186,23 @@ class Season(unittest.TestCase):
         self.assertEqual(report['targetOverlaps'],['s26_34'])
         np.testing.assert_array_equal(q,w.scene.data.qpos)
         self.assertEqual(w.scene.target_contacts(700,153,pi),[])
+
+class JuniorShuffle(unittest.TestCase):
+    @unittest.skipUnless((DATA/'junior.wfield').is_file(),'Junior資料なし')
+    def test_draw(self):
+        field=read_package(DATA/'junior.wfield')[0]
+        robot=read_package(DATA/'season.wrobot')[0]
+        missing=set()
+        for seed in range(20):
+            f=layout(robot,field,seed)
+            self.assertEqual(layout(robot,f,seed),f)
+            colors={o['color'] for o in f['objects'] if o['id'].startswith('j26_shuffle_')}
+            self.assertEqual(len(colors),4)
+            expected={'#ffd630','#d20e00','#1a7935','#0150c6','#1e2228'}
+            self.assertTrue(colors<=expected)
+            missing.update(expected-colors)
+            dirt=[box(o) for o in f['objects'] if o['id'].startswith('j26_peg_')]
+            self.assertEqual(len(dirt),10)
+            for i,a in enumerate(dirt):
+                self.assertFalse(any(contact(a,b) for b in dirt[:i]))
+        self.assertEqual(len(missing),5)

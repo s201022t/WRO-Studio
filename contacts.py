@@ -65,6 +65,9 @@ def layout(robot,field,seed=None):
         if seed is not None and field['profile']=='senior-2026':
             from competition import randomize
             randomize(result,seed)
+        elif seed is not None and field['profile']=='junior-2026':
+            from competition import randomize_junior
+            randomize_junior(result,seed)
         # 立体の積み重ねとフレーム内の色紙を許可する
         for item in result['objects']:
             x,y=item['pose'][:2]

@@ -91,3 +91,27 @@ def score_sheet(field,scene):
 
 def evaluate_field(field,scene):
     return score_sheet(field,scene)['total']
+
+
+def randomize_junior(field,seed):
+    """2026 Juniorの4枠と石畳。位置範囲はマット内側に限定。"""
+    from contacts import box,contact
+    rng=Random(seed)
+    markers=[o for o in field['objects'] if o['id'].startswith('j26_shuffle_')]
+    dirt=[o for o in field['objects'] if o['id'].startswith('j26_peg_')]
+    if len(markers)!=4 or len(dirt)!=10 or field['size_mm']!=[2362,1143]:
+        raise ValueError('Junior 2026の4枠と粒10個を確認できません')
+    for obj,color in zip(markers,rng.sample(['#ffd630','#d20e00','#1a7935','#0150c6','#1e2228'],4)):
+        obj['color']=color
+        for block in obj['blocks']+obj['colliders']: block['color']=color
+    occupied=[box(o) for o in field['objects'] if o not in dirt]
+    for obj in dirt:
+        for attempt in range(500):
+            obj['pose'][:2]=[rng.uniform(1980,2180),rng.uniform(420,740)]
+            obj['pose'][5]=rng.uniform(0,radians(180))
+            body=box(obj)
+            if all(contact(body,b) is None for b in occupied):
+                occupied.append(body)
+                break
+        else: raise ValueError('粒が重ならない配置を作れませんでした')
+    field['shuffle']['seed']=seed

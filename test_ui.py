@@ -112,3 +112,29 @@ class Window(unittest.TestCase):
             mm.timeBeginPeriod.return_value=1
             with playback_timer(): pass
             self.assertEqual(mm.timeEndPeriod.call_count,1)
+
+    def test_camera_and_robot(self):
+        root=tk.Tk()
+        self.addCleanup(root.destroy)
+        root.withdraw()
+        s=Studio(root,False)
+        if not s.renderer: self.skipTest('OpenGL非対応')
+        s.canvas.winfo_width=lambda:900
+        s.canvas.winfo_height=lambda:600
+        start=s.state()[:5]
+        s.mode.set('機体')
+        s.switch()
+        self.assertTrue(s.preview_active)
+        self.assertEqual(set(s.renderer.bounds[0]),set(s.world.scene.robot_geoms))
+        s.rotate_view()
+        s.mode.set('経路')
+        s.switch()
+        s.view.set(False)
+        for _ in range(4):
+            s.rotate_view()
+            x,y=s.project_point(400,250)
+            from types import SimpleNamespace
+            xx,yy=s.coordinate(SimpleNamespace(x=x,y=y))
+            self.assertAlmostEqual(xx,400)
+            self.assertAlmostEqual(yy,250)
+        self.assertEqual(start,s.state()[:5])

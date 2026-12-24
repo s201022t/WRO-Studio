@@ -110,11 +110,11 @@ def machine():
     triangles=triangles[:,:,[1,0,2]]*[1,-1,1]
     dims=np.array([180,158,95])
     original=np.ptp(triangles,axis=(0,1))
-    triangles*=dims/original
+    # CAD表示はmm原寸。衝突用の暫定寸法は別管理。
     base.update(visual='season.glb',pose=[0,0,75,0,0,0])
     base['shape']['size_mm']=dims.tolist()
     attach(m,assets,'season.glb',visual_glb(triangles))
-    attach(m,assets,'fit.json',json.dumps(dict(original_mm=original.tolist(),scale=(dims/original).tolist(),
+    attach(m,assets,'fit.json',json.dumps(dict(original_mm=original.tolist(),scale=[1,1,1],collision_mm=dims.tolist(),
             specified_mm=[190,225,235],status='provisional',source='Season.step')).encode())
     attach(m,assets,'sources.json',json.dumps({k:sha256((REF/'test-robot'/k).read_bytes()).hexdigest()
             for k in ('cad/Season.step','specs.txt')}).encode())
