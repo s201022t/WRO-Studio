@@ -74,3 +74,7 @@ Windows、MuJoCo 3.8.1、WRO2027 d43dae1、./python.cmd mission_probe.py で全8
 ## 9区間の再現と切り分け
 
 ./python.cmd integrated_probe.py --live --delivery --timing。旧短縮経路の3552、4064、4664、5304、8160、12416、13784、13816、13848 msで幅1047画素、帯高375〜380画素を毎回全転送。高さ±1画素、描画14 ms超。上下16画素余白導入後は該当区間0回、別の2736 msで状態到着間隔21.45 ms、描画5.96 ms、更新間隔23.94 msの1回。平均124.89 FPS、60未満0.033%。./python.cmd -m unittest test_ui 5件成功。
+
+## 統合改修
+
+起点 dcfcc5d と origin/main 一致。V7対応表 docs/14_V7.md。Windowsの隣接WRO2027およびリモートは d43dae1。control.h の Fault は0〜21、旧ZIPのHAL応答は0。報告22はこの版で未再現。次に実行診断を追加し実画面で検証。

@@ -50,3 +50,7 @@ main、最新 dist/WRO-Studio-41586657c64a1904.zip。工具43点、車体差3.98
 main、最新 dist/WRO-Studio-b64e1b69db1dc139.zip。短縮案24.155秒、43点、工具50.507 mm、車体4.919 mm。試験終了。./python.cmd mission_probe.py で9案を再比較。./python.cmd integrated_probe.py --live --delivery --timing は短縮105 mm案のみ。次は60 FPSを下回った9区間の再計測と別PCでの確認。実機未検証。
 
 viewport.py の帯高変化対策、test_ui、integrated_probe.py の区間別計測を実装。工具の新経路を探索中。
+
+## 統合改修
+
+起点 dcfcc5d と origin/main 一致。V7対応表 docs/14_V7.md。Windowsの隣接WRO2027およびリモートは d43dae1。control.h の Fault は0〜21、旧ZIPのHAL応答は0。報告22はこの版で未再現。次に実行診断を追加し実画面で検証。
