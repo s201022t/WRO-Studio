@@ -2,7 +2,11 @@
 
 main。git rev-parse --show-toplevel、git status -sb、git ls-remote origin refs/heads/main で照合する。以下の旧記録は時系列の履歴。最新の受入判定は docs/10_ACCEPTANCE_STATUS.md の「統合改修の受入再判定」。
 
-13ab9c9のアプリとZIP 28efa573c204946bを検証済み。続く回帰試験の変更は配布対象外。Windowsで ./python.cmd integrated_probe.py --live --delivery --timing を実行。17.77度の回帰専用案で暫定43点、24.140秒、車体4.8901mm、工具50.1923mm、終了時非接触。次は6480msの描画54.98msをGPU読戻し・Tk転送・スレッド待ちに分けて計測。物体搬送の汎用探索と固定回帰例を混ぜない。./python.cmd course_ui_probe.py と --changed で両部門を再検証する。22の再現資料・動画・別PCは未入手。比較画像は .build/comparison、配布物は dist に限定。
+最新アプリは f263b9d。配布版 dist/WRO-Studio-ec7ba2cd802c34fd.zip は同一PCで展開確認済み。Gitに資料・画像・ZIPは含めない。試験は ./python.cmd を使用。
+
+- course_ui_probe.py --carry で汎用比較。合成フォークの把持・解放は成功。通常Seniorの最上位は暫定43点・車体51.16mm、指定位置で工具と干渉する。次は接触後の工具姿勢から干渉しない離脱方向を絞り、同じ工具目標・車体目標で比較。試験専用の regression_routes.py を通常探索に混ぜない。
+- integrated_probe.py --live --delivery --timing は回帰例で43点、24.140秒、車体4.8901mm、工具50.1923mm。course_ui_probe.py --junior と --changed も含む直近4走は60未満0回。WindowsのTk idle間隔。連続負荷・異なる端末は未保証。
+- display_probe.py で原寸CADと衝突を比較。片側118.32mm差。実装済みのJunior暫定採点は印刷図境界と実審判で相違し得る。異常22の発生版、動画、取付寸法、別PCは未入手。
 
 ## 初期状態（履歴）
 更新日：2026-12-23 JST

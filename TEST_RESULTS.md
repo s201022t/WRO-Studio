@@ -152,3 +152,11 @@ e38e58dからJunior石畳境界を矩形から印刷図の折れ線近似へ変�
 ## 統合改修
 
 086be50から姿勢を配列で渡し休止物体の反映を分散。course_ui_probe.py --junior 最終更新17.771msから13.185ms、--changed Senior 1518302654 最大14.134ms・Junior 1029537303 最大11.337ms。integrated_probe.py --live --delivery --timing 平均124.66 FPS、最大13.730ms、43点24.140秒。4走とも60未満0回（Tk idle間隔）。test_ui 7件成功。
+
+## f263b9d 統合再試験
+
+Windows x64、Python 3.12、MOTION d43dae1、MSVC 2019。各スクリプトを ./python.cmd から実行。
+
+- -m unittest 78/78、tools/validate_examples.py 5/5、node --test legacy/diffdrive-cad/tests/v7.test.mjs 14/14 PASS。
+- display_probe.py 原寸と物理形状をSenior/Juniorで切替。カメラ・物理状態不変。90度操作は22.97/26.16ms。走行中のFPSとは別測定。
+- build_release.py --test 65成功、資料なし13除外。release_probe.py dist/WRO-Studio-ec7ba2cd802c34fd.zip で再ビルド照合・展開後フォーク搬送10.090秒、物体1.0mm・車体0.19mm PASS。SHA256 ec7ba2cd802c34fd41daad7dd57e52355e82cfdd9a7f93dae07d11a5999eb241。別PCはBLOCKED。
