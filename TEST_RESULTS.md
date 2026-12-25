@@ -148,3 +148,7 @@ abbc63fからJunior暫定採点を画面・走行記録に接続。./python.cmd 
 ## 統合改修
 
 e38e58dからJunior石畳境界を矩形から印刷図の折れ線近似へ変更。./python.cmd -m unittest test_season.JuniorShuffle test_season.Season.test_junior 3件PASS。茶色領域の上端試験は緑地の座標を指定したため初回失敗し印刷図と照合して補正。青線と来場者枠を除外、赤バリア下を含む。
+
+## 統合改修
+
+086be50から姿勢を配列で渡し休止物体の反映を分散。course_ui_probe.py --junior 最終更新17.771msから13.185ms、--changed Senior 1518302654 最大14.134ms・Junior 1029537303 最大11.337ms。integrated_probe.py --live --delivery --timing 平均124.66 FPS、最大13.730ms、43点24.140秒。4走とも60未満0回（Tk idle間隔）。test_ui 7件成功。

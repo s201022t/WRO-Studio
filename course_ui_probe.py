@@ -65,8 +65,32 @@ def check(name,points,start=None):
     key,files=snapshot(folder,generate(s.commands).read_bytes())
     if any(files[k]!=v for k,v in original.items() if k!='program.h'): raise PermissionError
     s.trusted.add((s.m['id'],str(folder),key))
-    click('生成して実行')
-    wait()
+    frames=[]
+    stages={}
+    draw=s.draw
+    def monitor(*args):
+        start_draw=perf_counter()
+        draw(*args)
+        if s.running and s.pose[3]>0:
+            stages[s.pose[3]]=(start_draw,perf_counter(),*s.draw_times)
+            root.after_idle(lambda seq=s.pose[3]:frames.append((seq,perf_counter())))
+    s.draw=monitor
+    try:
+        click('生成して実行')
+        wait()
+    finally:
+        s.draw=draw
+    assert frames and frames[-1][0]==s.world.seq
+    intervals=[b[1]-a[1] for a,b in zip(frames,frames[1:])]
+    assert intervals
+    for i,seconds in enumerate(intervals):
+        if seconds>1/60:
+            seq,end=frames[i+1]
+            begin,done,render,copy=stages[seq]
+            print('遅延',seq,'ms 前フレーム後の待ち・描画・転送・その他・idle',
+                  *(round(t*1000,2) for t in (begin-frames[i][1],render,copy,done-begin-render-copy,end-done)))
+    print(name,'frames',len(frames),'avg FPS',round(len(intervals)/sum(intervals),2),
+          'worst ms',round(1000*max(intervals),3),'slow',sum(t>1/60 for t in intervals),flush=True)
     print(name,len(s.world.field['objects']),s.m['targets'][-1]['xy_mm'],s.status.get(),flush=True)
     assert s.diagnostic['exitCode']==0 and s.status.get().split()[2] in ('完了','搬送完了'),s.status.get()
     if name.startswith('Junior'):
@@ -133,6 +157,9 @@ if __name__=='__main__':
         with TemporaryDirectory(dir=ROOT/'.build') as tmp:
             s.local=Path(tmp)/'preferences.json'
             import sys
+            if '--junior' in sys.argv:
+                check('Junior 2026 機体付き',[(566,573),(628,573)])
+                sys.exit(0)
             if '--carry' in sys.argv:
                 compare_carry('合成フォーク搬送')
                 compare_carry('工具搬送例')

@@ -71,6 +71,11 @@ class Window(unittest.TestCase):
             self.assertEqual(len(s.canvas.find_all()),count)
             self.assertLess(s.renderer.patch[2],800)
             partial=np.asarray(ImageTk.getimage(s.texture))
+            batch=s.pose[5]
+            prior=batch.centers.copy()
+            s.draw()
+            np.testing.assert_array_equal(batch.centers,prior)
+            s.pose=(*s.pose[:5],list(batch))
             s.renderer.previous=None
             s.draw()
             np.testing.assert_array_equal(partial,np.asarray(ImageTk.getimage(s.texture)))
@@ -110,6 +115,18 @@ class Window(unittest.TestCase):
         prior=renderer.previous
         render(24.13)
         self.assertIsNot(renderer.previous,prior)
+        from scene import Shapes
+        names,centers,rotations,_=renderer.previous
+        shifted=centers.copy()
+        shifted[:,0]+=.04/scale
+        batch=Shapes(names[2][0],shifted,rotations,np.full((1,3),10.))
+        renderer.refresh_tick=0
+        renderer.pixel_threshold=.1
+        for _ in range(7):
+            self.assertIsNone(renderer.render(size,field,camera,batch))
+        self.assertIsNotNone(renderer.render(size,field,camera,batch))
+        renderer.pixel_threshold=0
+        self.assertIsNone(renderer.render(size,field,camera,batch))
 
     @unittest.skipUnless(__import__('sys').platform=='win32','Windows専用')
     def test_timer_cleanup(self):

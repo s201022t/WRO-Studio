@@ -628,6 +628,15 @@ class Studio:
         self.bounds_report,self.collision_names=report,aliases
         self.correct.set(False)
         self.visuals=visuals
+        self.frame_parts=None
+        if 'official_frame' in visuals:
+            idx=next((i for i,o in enumerate(f['objects']) if o.get('role')=='frame'),None)
+            if idx is not None:
+                scene=world.scene
+                ids=[i for i,n in enumerate(scene.drawnames) if not n.startswith(f'item{idx}v')]
+                names=tuple(scene.drawnames[i] for i in ids)+('official_frame',)
+                sizes=np.vstack((scene.sizes[ids],np.ones(3)))
+                self.frame_parts=(names,np.array(ids),sizes,np.array(f['objects'][idx]['pose'][:3]))
         self.mat = width,height,data
         if f.get('profile') and (width,height)==(2362,1143):
             display=ROOT/'local-data'/('display-'+sha256(data).hexdigest()+'.png')
@@ -1297,11 +1306,11 @@ class Studio:
                 offset=np.array([w/2-self.pose[0],h/2-self.pose[1],0])
                 aliases=self.collision_names if self.collision_view.get() else {}
                 shapes=[(aliases.get(name,name),pos+offset,rot,size) for name,pos,rot,size in shapes if name in self.world.scene.robot_geoms]
-            elif 'official_frame' in self.visuals:
-                idx=next((i for i,o in enumerate(self.world.field['objects']) if o.get('role')=='frame'),None)
-                if idx is not None:
-                    shapes=[item for item in shapes if not item[0].startswith(f'item{idx}v')]
-                    shapes.append(('official_frame',np.array(self.world.field['objects'][idx]['pose'][:3]),np.eye(3),np.ones(3)))
+            elif self.frame_parts is not None:
+                from scene import Shapes
+                names,ids,sizes,center=self.frame_parts
+                shapes=Shapes(names,np.vstack((shapes.centers[ids],center)),
+                              np.concatenate((shapes.rotations[ids],np.eye(3)[None])),sizes)
             if not self.running: self.renderer.pixel_threshold=0
             started=time.perf_counter()
             data=self.renderer.render((width,height),(w,h),v,shapes,preview)

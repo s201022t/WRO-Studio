@@ -126,7 +126,8 @@ class Renderer:
             self.aa=self.ctx.simple_framebuffer(pixels,components=4,samples=4)
         # マットと各物体の投影範囲を全て含め、空白の上下帯はTkへ転送しない。
         width,height=pixels
-        names=tuple(q[0] for q in shapes)
+        batched=hasattr(shapes,'centers')
+        names=shapes.names if batched else tuple(q[0] for q in shapes)
         if self.bounds is None or names!=self.bounds[0]:
             self.is_robot=np.array([n in self.robot_names for n in names])
             self.bounds=names,np.array([self.radii.get(name,np.linalg.norm(half))
@@ -137,7 +138,7 @@ class Renderer:
         extent=np.abs(row)@[w/2+10,h/2+10,16]
         low,high=center-extent,center+extent
         if shapes:
-            centers=np.asarray([q[1] for q in shapes])
+            centers=shapes.centers.copy() if batched else np.asarray([q[1] for q in shapes])
             yy=centers@row+m[1,3]
             margin=self.bounds[1]*np.linalg.norm(row)
             low=min(low,(yy-margin).min())
@@ -162,7 +163,7 @@ class Renderer:
         rect=(0,first,width,last-first)
         visible=None
         if shapes and not preview:
-            rotations=np.asarray([q[2] for q in shapes])
+            rotations=shapes.rotations.copy() if batched else np.asarray([q[2] for q in shapes])
             radius=self.bounds[1]*np.linalg.norm(m[0,:3])*width*.5+2
             x=(1+m[0,3]+centers@m[0,:3])*width*.5
             y=(1-yy)*height*.5
@@ -175,6 +176,15 @@ class Renderer:
                 delta=np.linalg.norm(centers-pos,axis=1)*pixels_per_mm
                 delta+=np.linalg.norm(rotations-rot,axis=(1,2))*radius
                 moving=(delta>getattr(self,'pixel_threshold',0))|(self.is_robot & (delta>0))
+                # 休止に入った物体を順に確定し、最終フレームへの一括転送を避ける。
+                if batched and getattr(self,'pixel_threshold',0):
+                    self.refresh_tick=getattr(self,'refresh_tick',0)+1
+                    if self.refresh_tick%8==0:
+                        pending=np.flatnonzero((delta>0)&~moving)
+                        if len(pending):
+                            i=pending[np.searchsorted(pending,getattr(self,'refresh_from',0))%len(pending)]
+                            moving[i]=True
+                            self.refresh_from=i+1
                 if not moving.any(): return None
                 bounds=np.vstack((boxes[moving],old[moving]))
                 x0,y0=np.maximum([0,first],np.floor(bounds[:,:2].min(axis=0))).astype(int)
@@ -230,8 +240,8 @@ class Renderer:
         for pos,dims in [] if preview else [([-5,h/2,14],[10,h,28]),([w+5,h/2,14],[10,h,28]),
                          ([w/2,-5,14],[w,10,28]),([w/2,h+5,14],[w,10,28])]:
             draw('box',pos,eye,dims,(.27,.35,.39))
-        for i,(name,pos,rot,half) in enumerate(shapes):
-            if visible is not None and not visible[i]: continue
+        parts=shapes if visible is None else (shapes[i] for i in np.flatnonzero(visible))
+        for name,pos,rot,half in parts:
             if name in self.style:
                 key,tint=self.style[name]
                 draw(key,pos,rot,1 if key==name else half*2,tint)

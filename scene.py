@@ -38,6 +38,21 @@ def solid(parent,obj,resources,meshes,**args):
     return sub(parent,'geom',mass=nums([obj['mass_kg']['value']]),**args)
 
 
+class Shapes:
+    """描画用の座標スナップショット。必要な部品だけをインデックスで展開する。"""
+    def __init__(self,names,centers,rotations,sizes):
+        self.names,self.centers,self.rotations,self.sizes=names,centers,rotations,sizes
+
+    def __len__(self):
+        return len(self.names)
+
+    def __getitem__(self,i):
+        return self.names[i],self.centers[i],self.rotations[i],self.sizes[i]
+
+    def __iter__(self):
+        return zip(self.names,self.centers,self.rotations,self.sizes)
+
+
 class Scene:
     def __init__(self,robot,field,meshes=None):
         xml=Element('mujoco')
@@ -187,6 +202,7 @@ class Scene:
                 correction=np.zeros(9)
                 mj.mju_quat2Mat(correction,self.model.mesh_quat[mid])
                 self.corrections.append((i,correction.reshape(3,3).T,self.model.mesh_pos[mid]*1000))
+        self.drawnames=tuple(self.drawnames)
         self.start=field['startPose']
         self.reset()
 
@@ -284,4 +300,4 @@ class Scene:
         for i,correction,offset in self.corrections:
             rot[i]=rot[i]@correction
             pos[i]-=rot[i]@offset
-        return list(zip(self.drawnames,pos,rot,self.sizes))
+        return Shapes(self.drawnames,pos,rot,self.sizes)
