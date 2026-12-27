@@ -8,14 +8,22 @@ from world import sensor_radius
 
 
 def search(robot,field,targets,stop,sample=None,strategy=None,network=None):
-    request = json.dumps(dict(robot=robot,field=field,targets=targets,strategy=strategy,network=network),allow_nan=False)
+    commands=_solve(dict(robot=robot,field=field,targets=targets,strategy=strategy,network=network),stop)
+    return _validate(commands,robot,field,stop,sample)
+
+
+def _solve(payload,stop):
+    request = json.dumps(payload,allow_nan=False)
     node=environment.node()
     if not node: raise ValueError('経路検索には Node.js が必要です')
     with child([str(node),'route.mjs'],ROOT,stop,10) as p:
         data = p.communicate(request.encode())[0].decode()
         if p.returncode:
             raise ValueError(data.strip())
-        commands=json.loads(data)
+        return json.loads(data)
+
+
+def _validate(commands,robot,field,stop,sample):
     from math import hypot,ceil
     x,y=field['startPose'][:2]
     for cmd in commands:
@@ -204,12 +212,25 @@ def candidates(robot,field,targets,stop,sample=None,enabled=None):
             from line_network import topology
             network=topology(field,sample,stop)
             if network['lines']: modes.append('graph')
+    variants=[]
     for mode in modes:
         if mode!='auto' and not any(t['mode']=='auto' for t in targets):
             break
         variant=[dict(t,mode=mode) if t['mode']=='auto' and mode in ('straight','reverse') else t for t in targets]
+        variants.append(dict(targets=variant,strategy=mode,network=network if mode=='graph' else None))
+    # 通常は一度の起動で比較。遅い戦略があっても他の候補を失わない。
+    try:
+        rows=_solve(dict(robot=robot,field=field,variants=variants),stop)
+    except TimeoutError:
+        rows=[None]*len(variants)
+    for variant,row in zip(variants,rows,strict=True):
+        if stop.is_set(): raise InterruptedError('停止しました')
         try:
-            commands=search(robot,field,variant,stop,sample,mode,network if mode=='graph' else None)
+            if row is None:
+                commands=search(robot,field,stop=stop,sample=sample,**variant)
+            else:
+                if 'error' in row: raise ValueError(row['error'])
+                commands=_validate(row['commands'],robot,field,stop,sample)
         except (ValueError,TimeoutError) as e:
             errors.append(str(e))
             continue

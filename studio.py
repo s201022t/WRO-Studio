@@ -110,6 +110,27 @@ class Studio:
         def reflow(event):
             self.options.configure(width=event.width,scrollregion=(0,0,event.width,event.height))
         self.panelbox.bind('<Configure>',reflow)
+        def reveal(event):
+            widget=event.widget
+            if not str(widget).startswith(str(self.panelbox)+'.'): return
+            # スクロール直後はウィンドウの画面座標が更新されていない。
+            top=-int(self.options.canvasy(0))
+            current=widget
+            while current is not self.panelbox:
+                top+=current.winfo_y()
+                current=current.master
+            overflow=top+widget.winfo_height()-self.options.winfo_height()
+            step=int(self.options.cget('yscrollincrement'))
+            if top<0:
+                self.options.yview_scroll(top//step,'units')
+            elif overflow>0:
+                self.options.yview_scroll((overflow+step-1)//step,'units')
+        root.bind('<FocusIn>',reveal,add='+')
+        def scroll_panel(event):
+            if event.widget is self.options or str(event.widget).startswith(str(self.panelbox)+'.'):
+                if event.delta and not isinstance(event.widget,ttk.Combobox):
+                    self.options.yview_scroll(-3 if event.delta>0 else 3,'units')
+        root.bind('<MouseWheel>',scroll_panel,add='+')
         self.panels={}
         for title in ('シミュレーション','経路','機体','フィールド'):
             ttk.Radiobutton(left,text=title,value=title,variable=self.mode,style='Nav.TRadiobutton',

@@ -7,6 +7,27 @@ from time import monotonic
 
 
 class Window(unittest.TestCase):
+    def test_sidebar_focus(self):
+        root=tk.Tk()
+        self.addCleanup(root.destroy)
+        root.tk.call('tk','scaling',2)
+        s=Studio(root,False)
+        root.geometry('1100x510')
+        s.mode.set('フィールド')
+        s.switch()
+        root.update()
+        controls=s.panels['フィールド'].winfo_children()
+        controls[0].event_generate('<MouseWheel>',delta=-120,x=4,y=4)
+        root.update()
+        self.assertGreater(s.options.yview()[0],0)
+        for button in (controls[-1],controls[1]):
+            button.focus_force()
+            root.update()
+            self.assertEqual(root.focus_get(),button)
+            y=button.winfo_rooty()-s.options.winfo_rooty()
+            self.assertGreaterEqual(y,0)
+            self.assertLessEqual(y+button.winfo_height(),s.options.winfo_height())
+
     def test_views(self):
         root = tk.Tk()
         root.withdraw()

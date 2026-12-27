@@ -12,6 +12,23 @@ class Routes(unittest.TestCase):
         return search(self.world.robot,self.world.field,
                       [dict(xy_mm=[x,y],yaw_rad=0,mode=mode,stop=True)],Event())
 
+    def test_batch_equivalence(self):
+        from route import candidates, _solve
+        from unittest.mock import patch
+        goal=dict(xy_mm=[450,250],yaw_rad=0,mode='auto',stop=True)
+        args=self.world.robot,self.world.field,[goal],Event()
+        with patch('route._solve',wraps=_solve) as solve:
+            plans=candidates(*args)
+            self.assertEqual(solve.call_count,1)
+        def slow(payload,stop):
+            if 'variants' in payload: raise TimeoutError
+            return _solve(payload,stop)
+        with patch('route._solve',side_effect=slow):
+            self.assertEqual(candidates(*args),plans)
+        self.assertIn(self.route(450,250),plans)
+        args[-1].set()
+        with self.assertRaises(InterruptedError): candidates(*args)
+
     def test_reverse(self):
         result=self.route(150,250,'reverse')
         self.assertEqual(result[0]['value'],-100)

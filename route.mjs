@@ -129,7 +129,14 @@ function route({robot,field,targets,strategy,network}) {
     return {kind,value,seconds,second,samples,through,x:to.x,y:to.y};
   });
 }
-try { console.log(JSON.stringify(route(JSON.parse(readFileSync(0,'utf8'))))); }
+try {
+  const request=JSON.parse(readFileSync(0,'utf8'));
+  const result=request.variants ? request.variants.map(variant=>{
+    try { return {commands:route({...request,...variant})}; }
+    catch(error) { return {error:error.message}; }
+  }) : route(request);
+  console.log(JSON.stringify(result));
+}
 catch(error) { console.error(error.message); process.exitCode=1; }
 
 

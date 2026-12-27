@@ -6,8 +6,9 @@ from time import monotonic
 
 folder=environment.motion()
 trusted,original=snapshot(folder)
-if trusted!='42cce79e807c8b3f521d9f047c6b5be9c0af5eec2eb9bc87d8a23ae676048ea4':
-    raise PermissionError
+EXPECTED='42cce79e807c8b3f521d9f047c6b5be9c0af5eec2eb9bc87d8a23ae676048ea4'
+if trusted!=EXPECTED:
+    raise PermissionError(f'MOTIONとrunner.cppの組み合わせが承認済み版と異なります。実行を中止しました。照合値 {trusted} / 承認値 {EXPECTED}')
 
 
 def execute(body,reflectance=lambda x,y:1):

@@ -1,5 +1,8 @@
 # 受入確認表
 
+## 2026-12-27 Windows再検証
+REWORK-A04/A05は合成探索時間短縮を確認。A09/A10は右欄操作・実画面比較を確認、標準機体の分離部品と原寸CADは未決。BASE-A21は同一PCのSenior各60秒で目標達成。A02/A03と搬送精度は制御版不一致のため再判定不可。
+
 ## 2026-12-27 開発ハーネス監査（アプリの再受入ではない）
 Linuxでportable 4ゲートPASS。Windows UI、MOTION、Senior/Junior、GPU・配布・実機は今回再検証不可。REWORK-A02/A03/A04/A05/A09/A10/A15/A16は新たにPASSとしない。現行route.pyはbend候補をsynthetic機体に限定し、cpp()は通常速度5%を生成する。これらはソースで確認した制約であり、速さや実機対応の改善は未実施。次の試験はdocs/16とSESSION_HANDOFF冒頭。
 

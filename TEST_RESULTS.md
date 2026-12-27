@@ -1,5 +1,12 @@
 # 試験台帳
 
+## 2026-12-27 Windows 10 19045 / Python 3.12.10 / GTX 970（ad78a56＋差分）
+./python.cmd tools/quality_gate.py の各scope。証跡は .build/quality/20261227T 以下相当の各UTCフォルダ（末尾Z）。
+- 071245104656 ui/visual 初回。071336298453 route/e2e → 071729431606 portable/route/ui/visual。portable 4件、route 3件成功。route-metrics.log の同一合成入力でライン0.742→0.209秒、curve 0.533→0.144秒、shift 0.686→0.143秒。各1回、候補・停止数・予測秒一致。実走行時間は未測定。
+- 071438482510 performance 成功（UI修正前）。Senior各60秒 p5/50/95 fps 2D 78.71/158.67/200.12、3D 86.44/159.25/186.06、状態hash一致。
+- 150%相当でボタン下端667pxに対し表示398px。初回ホイール試験は選択欄を対象にして失敗。見出しに変更後も442pxで失敗し、Canvas座標に修正。マット画像不足は公式PDFからprepare_displayで生成。071910666912 core/ui/visual 物理25・経路18・安全6・UI10・layout成功。visualは自動判定BLOCKED、撮影成功。独立再レビューで初回と16枚一致、.build/comparisonの両コース8枚確認。P0/P1残なし、P2標準機体左部品。Tk倍率試験でありOS倍率全条件未確認。
+- 072042805523 e2e --trusted-motion 再試験。course-data成功、通常・変更・搬送・固定の4件FAIL。照合値5e5ed2d6と承認値42cce79eの不一致で実行前停止。異常22の再現ではない。
+
 ## 2026-12-27 ハーネス整備（基準 6ac9eece392d、作業差分込み）
 Linux / Python 3.12.16 / Node 24.24.0。`python tools/quality_gate.py --scope portable` 終了0、harness/schema/packages/V7の4ゲートPASS。その他scopeはWindows/ライブラリ不足でBLOCKED（終了2）。実UI・GPU・MSVC・MOTION・実機・CIは未確認。静的デザイン検査は余白と指定色のコントラストに限定。独立レビュー未実施。ログはローカル `.build/quality/`。
 

@@ -520,9 +520,8 @@
       ],
       "files": [
         "local-data/senior.wproject",
-        "local-data/junior.wfield"
+        "local-data/junior.wproject"
       ],
-      "trusted_motion": true,
       "visual_review": true
     },
     {

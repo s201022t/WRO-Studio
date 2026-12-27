@@ -1,5 +1,4 @@
 """実ウィンドウのTkイベント回帰。信頼範囲はcontrol_probeと同じ。"""
-from control_probe import original,snapshot,folder
 from studio import Studio,tk,ttk,ROOT
 from route import generate
 from time import perf_counter
@@ -29,6 +28,7 @@ def wait(timeout=65):
     root.update()
 
 def check(name,points,start=None):
+    from control_probe import original,snapshot,folder
     click('フィールド')
     click(name)
     if start:
@@ -108,6 +108,7 @@ def check(name,points,start=None):
     assert s.world.seq==0 and len(s.m['targets'])==before
 
 def compare_carry(name):
+    from control_probe import original,snapshot,folder
     click('フィールド')
     click(name)
     click('経路')

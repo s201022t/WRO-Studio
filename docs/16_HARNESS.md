@@ -15,7 +15,7 @@
 | core | `--scope core` | 物理/CAD/センサー/経路/Windows安全 |
 | ui | `--scope ui` | 実Tk操作、固定ドット、サンプル走行、レイアウト |
 | e2e | `--scope e2e --trusted-motion` | 公式ローカルデータ・MSVC・検証済み固定MOTION版。任意開始姿勢・通常/搬送、固定回帰は別 |
-| visual | `--scope visual --trusted-motion` | 全タブ2D/3Dとマット比較、実画面の目視が必須 |
+| visual | `--scope visual` | 全タブ2D/3Dとマット比較。実画面の目視が必須。制御コードは実行しない |
 | performance | `--scope performance` | Senior各60秒、p5/p50/p95、CPU/メモリ/物理、2D/3D状態hash。p50 2D60/3D30未満はFAIL、3D60は目標 |
 | release | `--scope release` | MSVC、配布ZIP展開試験。別PC検証は別 |
 | all | `--scope all --trusted-motion` | 節目のみ。実機・外部検証を置き換えない |
@@ -23,6 +23,8 @@
 `--list`/`--dry-run` で実行内容を確認、scopeは複数指定可。`.build/quality/<UTC>/report.json` に対象commit、dirty、OS、Python、コマンド、秒数、結果、ログ名を出す。stdoutは短く、失敗末尾だけ表示。終了0=選択ゲートすべてPASS、1=FAILあり、2=BLOCKEDあり。中断時は既完了結果を保持。依存未導入、Windows不在、未信頼MOTION、必要データなし、skip、目視未完はPASSにしない。scopeのPASSは受入IDの全条件PASSを意味しない。別PC、実機動画、ライセンスは人の証拠が必要。`tools/quality_gates.json` のacceptanceは追跡対象であり判定の置換ではない。
 
 CIはpush/mainでportableとWindows coreを実行。最小読み取り権限、外部MOTIONコード・実機・公式資料の自動アップロードなし。GUI/GPU/実機は実環境で実行。CIを成功させるため不足依存や不合格を黙ってskipしない。GitHub Actionsのbranch protection自体はこの変更では設定しない。
+
+マット比較には両コースのwprojectと対応する表示用PNGが必要。公式印刷PDFがローカルにある場合は `python.cmd -c "from import_season import prepare_display; prepare_display('senior'); prepare_display('junior')"` で生成できる。原寸CAD未配置時の比較は標準機体のみ。
 
 ## 独立レビュー（PR不要）
 実装者と異なるCodexレビューセッション、または利用者/別レビュアーに **差分・対象要件・report.json・実画面** のみを渡す。レビュアーは変更を自動修正せず、重大度P0/P1/P2・ファイル行・再現方法・根拠・修正条件を返す。実装者が修正して対象だけ再試験。P0/P1未解決は完成不可。独立担当が使えない場合は SELF REVIEW と記載し、独立済みとはしない。レビュー自体を全小変更で強制せず、機能区切り・リリース・安全境界/UI設計変更で実施。結果はTEST_RESULTSに一行と証跡参照。

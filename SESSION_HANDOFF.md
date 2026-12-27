@@ -1,5 +1,9 @@
 # 最新の再開位置
 
+## Windows 再開位置 2026-12-27（ad78a56からの探索・UI修正）
+最新差分は git log -1 で確認。通常探索の一括実行と右欄スクロールを検証済み。次は ./python.cmd display_probe.py で標準機体左側の分離部品を確認し、import_season.py の配置と元資料を照合。物理寸法の推定変更は禁止。
+MOTION＋runner.cpp は 5e5ed2d6、承認版42cce79eと不一致。承認版がある環境で ./python.cmd tools/quality_gate.py --scope e2e --trusted-motion を再試験し工具離脱・接触を比較。異常22発生版、別PC、動画、原寸CAD未確認。
+
 ## 現在の再開ポイント（2026-12-27 ハーネス整備）
 基準main: 6ac9eece392d。新しい開発入口はAGENTS、仕様索引docs/15、品質ゲートdocs/16、UI規約docs/17。下の記録は旧履歴。
 - portable 4ゲート成功（Linux）。Windows/MSVC/GUI/GPU/実機は今回未実施。新しいUIトークンの確認は静的のみ。
