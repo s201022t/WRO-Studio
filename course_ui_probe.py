@@ -30,7 +30,9 @@ def wait(timeout=65):
 def check(name,points,start=None):
     from control_probe import original,snapshot,folder
     click('フィールド')
-    click(name)
+    if name=='合成フォーク搬送': s.open_season(ROOT/'examples/fork.wproject')
+    elif name=='工具搬送例': s.open_season(ROOT/'local-data/delivery.wproject')
+    else: click(name)
     if start:
         click('配置をシャッフル')
         click('配置を直接編集')
@@ -50,7 +52,7 @@ def check(name,points,start=None):
     click('経路')
     if points:
         while s.m['targets']: click('最後の点を削除')
-        if not s.edit.get(): click('クリックで目標追加')
+        assert s.edit.get()
         from dots import apply_points
         apply_points(s,[dict(id='via',name='経由',source='manual',x=points[0][0],y=points[0][1])])
         for xy in points:
@@ -110,7 +112,9 @@ def check(name,points,start=None):
 def compare_carry(name):
     from control_probe import original,snapshot,folder
     click('フィールド')
-    click(name)
+    if name=='合成フォーク搬送': s.open_season(ROOT/'examples/fork.wproject')
+    elif name=='工具搬送例': s.open_season(ROOT/'local-data/delivery.wproject')
+    else: click(name)
     click('経路')
     click('経路検索')
     wait()

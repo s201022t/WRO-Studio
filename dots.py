@@ -7,6 +7,9 @@ from tkinter import ttk, simpledialog, messagebox, filedialog
 from pathlib import Path
 from math import isfinite
 from threading import Event
+from hashlib import sha256
+from tempfile import NamedTemporaryFile
+import os
 from line_network import topology
 
 
@@ -26,14 +29,50 @@ def validate(points,field,targets):
             raise ValueError('固定ドットと経路点が一致しません')
 
 
-def apply_points(s,points):
-    validate(points,s.world.field,[])
+def map_key(field):
+    return field['id']+'@'+'x'.join(map(str,field['size_mm']))
+
+
+def profile_path(directory,field):
+    return directory/(sha256(map_key(field).encode()).hexdigest()+'.json')
+
+
+def save_profile(directory,field,points):
+    validate(points,field,[])
+    directory.mkdir(parents=True,exist_ok=True)
+    path=profile_path(directory,field)
+    tmp=None
+    try:
+        with NamedTemporaryFile(mode='w',encoding='utf8',dir=directory,delete=False) as out:
+            tmp=Path(out.name)
+            json.dump(dict(version=1,mapKey=map_key(field),points=points),out,ensure_ascii=False)
+        os.replace(tmp,path)
+    finally:
+        if tmp is not None: tmp.unlink(missing_ok=True)
+
+
+def load_profile(directory,field):
+    raw=json.loads(profile_path(directory,field).read_text(encoding='utf8'))
+    if raw['version']!=1 or raw['mapKey']!=map_key(field):
+        raise ValueError('固定ドットのマップが一致しません')
+    validate(raw['points'],field,[])
+    return raw['points']
+
+
+def bind_points(m,points):
     by={p['id']:p for p in points}
-    for target in s.m['targets']:
+    for target in m['targets']:
         p=by.get(target.get('pointId'))
         if p: target['xy_mm']=[p['x'],p['y']]
         else: target.pop('pointId',None)
-    s.m['fixedPoints']=points
+    m['fixedPoints']=points
+
+
+def apply_points(s,points):
+    validate(points,s.world.field,[])
+    directory=getattr(s,'dot_directory',None)
+    if directory is not None: save_profile(directory,s.world.field,points)
+    bind_points(s.m,points)
     s.invalidate()
     s.draw()
 
@@ -60,26 +99,24 @@ def snap(s,event):
 
 
 def marker(s,x,y):
-    name=simpledialog.askstring('固定ドット','名前',initialvalue='点'+str(len(s.m.get('fixedPoints',[]))+1))
+    name='点'+str(len(s.m.get('fixedPoints',[]))+1)
     if name:
         apply_points(s,s.m.get('fixedPoints',[])+[dict(id=uuid4().hex,name=name[:100],x=x,y=y,source='manual')])
+        s.status.set('固定ドットを保存しました')
 
 
 def manager(s):
     if s.running: return
-    window=tk.Toplevel(s.root)
-    window.title('固定ドット　経路に追加すると座標が連動します')
-    window.transient(s.root)
-    window.grab_set()
+    window=s.open_details('固定ドット')
     field=s.world.field
-    key=field['id']+'@'+'x'.join(map(str,field['size_mm']))
-    rows=tk.Listbox(window,width=60,height=14,exportselection=False)
+    key=map_key(field)
+    rows=tk.Listbox(window,width=28,height=10,exportselection=False)
     rows.pack(fill='both',expand=True,padx=ui.space(8),pady=ui.space(8))
     def refresh(index=0):
         rows.delete(0,'end')
         for p in s.m.get('fixedPoints',[]):
             label={'manual':'手動','slot':'配置','line':'ライン'}[p['source']]
-            rows.insert('end',f"{'○' if p.get('hidden') else '●'} {label}  {p['name']}   {p['x']:.2f}, {p['y']:.2f} mm")
+            rows.insert('end',f"{'○' if p.get('hidden') else '●'} {label}  {p['name']}")
         if rows.size():
             index=min(index,rows.size()-1)
             rows.selection_set(index)
@@ -88,16 +125,20 @@ def manager(s):
         points=[dict(p) for p in s.m.get('fixedPoints',[])]
         i=rows.curselection()[0] if rows.curselection() else 0
         p=points[i] if points else None
-        if action=='配置・ラインを取得':
-            known={q['id'] for q in points}
-            for o in field['objects']:
-                name='slot-'+o['id']
-                x,y=o['pose'][:2]
-                if name not in known and all(0<=v<=m for v,m in zip((x,y),field['size_mm'])):
-                    points.append(dict(id=name,name=o['id'],source='slot',x=x,y=y))
-            for q in topology(field,s.world.reflectance,Event())['points']:
+        if action=='ライン点を更新':
+            from line_network import known_network
+            network=known_network(field)
+            if network is None: network=topology(field,s.world.reflectance,Event())
+            old={q['id']:q for q in points if q['source']=='line'}
+            points=[q for q in points if q['source']!='line']
+            for q in network['points']:
                 name='line-'+q['id']
-                if name not in known: points.append(dict(q,id=name,name='交点・端点 '+q['id']))
+                previous=old.get(name,{})
+                points.append(dict(q,id=name,name=previous.get('name',q.get('name','ライン '+q['id'])),
+                                   hidden=previous.get('hidden',False)))
+        elif action=='自動点を非表示':
+            for q in points:
+                if q['source']!='manual': q['hidden']=True
         elif action=='読込':
             path=filedialog.askopenfilename(parent=window,filetypes=[('JSON','*.json')])
             if not path: return
@@ -124,11 +165,10 @@ def manager(s):
         elif not p: return
         elif action=='経路へ':
             target_at(s,p['x'],p['y'],p)
-            window.destroy()
+            s.close_details()
             return
         elif action=='表示切替': p['hidden']=not p.get('hidden')
         elif action=='削除':
-            if p['source']!='manual': raise ValueError('自動点は表示切替で隠せます')
             points.pop(i)
         if action in ('新規','編集'):
             name=simpledialog.askstring('固定ドット','名前',initialvalue=p['name'],parent=window)
@@ -143,7 +183,7 @@ def manager(s):
     def handle(label):
         try: act(label)
         except Exception as e: messagebox.showerror('固定ドット',str(e)[:180],parent=window)
-    for labels in [('経路へ','新規','編集','削除','表示切替'),('配置・ラインを取得','読込','保存')]:
+    for labels in [('経路へ','編集','削除'),('表示切替','自動点を非表示'),('ライン点を更新',),('読込','保存')]:
         bar=ttk.Frame(window)
         bar.pack(pady=ui.space(4))
         for text in labels: ttk.Button(bar,text=text,command=lambda t=text:handle(t)).pack(side='left',padx=ui.space(4))

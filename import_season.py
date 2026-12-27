@@ -143,19 +143,19 @@ def machine():
     return encode_package(m,assets)
 
 
-def project(level):
+def project(level,robot_file=None):
     from packages import replace_asset
     m,a,_=read_package(ROOT/'examples/demo.wproject')
     m['assets']=[]
     a={}
     m.pop('calibration')
     m['id']='season-'+level
-    m['name']='2026 '+level.title()+' ・ CAD検証'
+    m['name']='WRO 2026 '+level.title() if robot_file else '2026 '+level.title()+' ・ CAD検証'
     m['dataStatus']='provisional'
-    m['targets']=[dict(id='approach',xy_mm=[480,186.8] if level=='senior' else [650,573],yaw_rad=0,mode='straight',stop=True)]
-    for key,f in [('robot','season.wrobot'),('field',level+'.wfield')]:
+    m['targets']=[] if robot_file else [dict(id='approach',xy_mm=[480,186.8] if level=='senior' else [650,573],yaw_rad=0,mode='straight',stop=True)]
+    for key,f in [('robot',robot_file or OUT/'season.wrobot'),('field',OUT/(level+'.wfield'))]:
         m.pop(key)
-        m,a=replace_asset(m,a,key,(OUT/f).read_bytes())
+        m,a=replace_asset(m,a,key,Path(f).read_bytes())
     m.pop('source')
     m,a=replace_asset(m,a,'source',b'#include "motion.h"\nstruct MyProgram: ml::Program {void runMyProgram(){tank(100,5);}};')
     return encode_package(m,a)
@@ -173,6 +173,15 @@ def delivery():
         dict(id='release',xy_mm=[628,145],mode='reverse',stop=True,yaw_rad=pi,
              delivery=dict(id='s26_34',xy=[600,85],radius=60))])
     return encode_package(m,a)
+
+
+def prepare_senior():
+    # 既存プロジェクトは変更しない。初回だけ必要なSenior資産を生成。
+    OUT.mkdir(exist_ok=True)
+    if (OUT/'senior.wproject').exists(): return
+    prepare_display('senior')
+    if not (OUT/'senior.wfield').exists(): save_new(OUT/'senior.wfield',field('senior'))
+    save_new(OUT/'senior.wproject',project('senior',ROOT/'examples/wro-sample.wrobot'))
 
 
 def prepare():

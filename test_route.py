@@ -24,7 +24,7 @@ class Routes(unittest.TestCase):
             if 'variants' in payload: raise TimeoutError
             return _solve(payload,stop)
         with patch('route._solve',side_effect=slow):
-            self.assertEqual(candidates(*args),plans)
+            with self.assertRaisesRegex(ValueError,'時間上限'): candidates(*args)
         self.assertIn(self.route(450,250),plans)
         args[-1].set()
         with self.assertRaises(InterruptedError): candidates(*args)

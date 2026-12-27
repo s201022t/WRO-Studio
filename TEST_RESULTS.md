@@ -1,5 +1,8 @@
 # 試験台帳
 
+## 2026-12-27 ユーザー指摘の直接修正（Linux / 51fb08a基準）
+固定ドットのディスク保存・空リスト・別コース分離試験、V7 Senior 54接続点/52直線の全中点を公式PDFの反射率で確認する試験が成功。Python構文確認、git diff --check。実コース88物体と新設計例のNode探索4目標 (513,279), (513,693), (914,693), (480,186.8) は各約0.95/3.73/1.66/1.15秒。LinuxではSTL頂点をNumPyで直接読み取って既存寸法検査を実行し、Pythonセンサー検査関数はソースから直接読み込んだ（Windows Job Object、MuJoCo、Tk未使用）。4目標全て、従来のライン一括検査は不成立、区間分割後に既存のセンサー判定を満たすライン区間を確認。実コースの候補生成・C++・Windows GUI/物理統合を成功と主張しない。test_user_regressions.py の test_real_senior_line はWindowsで未実施。走行時間、異常22、別PC、UI全体再設計、新機体の走行は未検証。
+
 ## 2026-12-27 走行時間優先（e1ffeaf＋差分）
 Windows 10 19045、Python 3.12.10。./python.cmd tools/quality_gate.py --scope route --scope ui --scope visual --scope core --scope portable の .build/quality/20261227T072851423352Z で10ゲート成功。経路21件、物理25件、安全6件、UI11件。visual 2件は自動判定BLOCKED、独立目視で16枚の一致を確認。UIログにpoll残留があり、終了時キャンセルと候補一覧の速度表示を追加。--scope drive --scope ui を20261227T073043543388Zで再試験し全3ゲート成功。speed-choice.pngで10%のS字通過を確認、5%選択も試験。./python.cmd -m unittest test_season tools.test_quality_gate は19件成功。
 

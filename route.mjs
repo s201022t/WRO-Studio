@@ -1,7 +1,7 @@
 import {pathToFileURL} from 'node:url';
 import {existsSync} from "node:fs";
 const engine="./legacy/diffdrive-cad/competition/engine.mjs";
-const {defaultProject,initialState,search,rect,world,safe,wrap}=await import(existsSync(new URL(engine,import.meta.url))?engine:"./portable.mjs");
+const {defaultProject,initialState,search,rect,world,safe,wrap,withSearchBudget}=await import(existsSync(new URL(engine,import.meta.url))?engine:"./portable.mjs");
 import {readFileSync} from 'node:fs';
 
 import {bend} from './bends.mjs';
@@ -41,7 +41,7 @@ export function project({robot,field,targets,network}) {
   }
   for(const wheel of robot.wheels) include(wheel.pose,wheel.diameter_mm.value,wheel.width_mm.value);
   Object.assign(p.robot,{body:rect(2*radiusY,front+rear).map(q=>({...q,y:q.y+(front-rear)/2})),margin:5,track:robot.track_mm.value,
-    motions:[],routeStrategy:'legacy',maxSpeed:1200,drive:5,turn:5});
+    motions:[],routeStrategy:network?'balanced':'legacy',maxSpeed:1200,drive:5,turn:5});
   p.objects=field.objects.map(o=>{
     if(o.pose[3]||o.pose[4]) throw Error('未対応の障害物です');
     const [x,y,,,,a]=o.pose;
@@ -76,7 +76,7 @@ function route({robot,field,targets,strategy,network}) {
     const heading=goal.yaw_rad==null?null:Math.PI/2-goal.yaw_rad;
     const direction=({auto:'auto',straight:'forward',reverse:'backward',line:'forward'})[goal.mode];
     const curved=strategy==='bend' && goal.mode==='auto' ? bend(p,state,{x,y},heading,safe,wrap) : null;
-    const mode=strategy==='graph' && goal.mode==='auto'?'graph':'tank';
+    const mode=goal.mode==='auto' && strategy==='graph'?'graph':goal.mode==='auto' && strategy==='auto' && network?'auto':'tank';
     const r=curved ?? search(p,state,{x,y},{mode,heading,direction});
     if(r.cmds.some(c=>c.kind==='tank' && (direction==='forward' && c.value<0 ||
         direction==='backward' && c.value>0))) throw Error('指定した進行方向に対応できません');
@@ -139,7 +139,7 @@ function route({robot,field,targets,strategy,network}) {
 if (pathToFileURL(process.argv[1]).href===import.meta.url) try {
   const request=JSON.parse(readFileSync(0,'utf8'));
   const result=request.variants ? request.variants.map(variant=>{
-    try { return {commands:route({...request,...variant})}; }
+    try { return {commands:withSearchBudget?withSearchBudget(1250,()=>route({...request,...variant})):route({...request,...variant})}; }
     catch(error) { return {error:error.message}; }
   }) : route(request);
   console.log(JSON.stringify(result));

@@ -10,7 +10,7 @@ packages probe records route scene studio viewport winjob world test_dots test_e
 test_share test_route test_season test_ui test_world""".split()
 files="""sample.cpp start.cmd setup.cmd python.cmd environment.cmd season.cmd requirements.txt
 route.mjs portable.mjs bends.mjs runner.cpp hal/archive.cpp hal/Arduino.h hal/CS.h
-hal/CytronMotorDriver.h docs/09_USAGE.md docs/03_DATA_FORMAT.md docs/05_VIDEO_CALIBRATION.md docs/11_SEASON.md docs/12_AI.md docs/13_LICENSES.md examples/fork.wproject""".split()
+hal/CytronMotorDriver.h docs/09_USAGE.md docs/03_DATA_FORMAT.md docs/05_VIDEO_CALIBRATION.md docs/11_SEASON.md docs/12_AI.md docs/13_LICENSES.md examples/fork.wproject examples/wro-sample.wrobot""".split()
 files += [x+'.py' for x in modules]
 for name,ext in zip('robot field calibration run project'.split(),'wrobot wfield wcal wrun wproject'.split()):
     files.extend(['schemas/'+name+'.schema.json','examples/demo.'+ext])

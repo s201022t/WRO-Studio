@@ -48,6 +48,11 @@ def playback_timer():
 class Studio:
     def __init__(self, root,restore=True):
         self.root = root
+        self.dot_directory=ROOT/'local-data/fixed-dots' if restore else None
+        self.detail_panel=None
+        if restore:
+            from import_season import prepare_senior
+            if (ROOT/'references/wro-official/2026/senior').is_dir(): prepare_senior()
         root.title('WRO Studio')
         root.geometry(f'{min(1080,root.winfo_screenwidth()-36)}x{min(680,root.winfo_screenheight()-115)}')
         self.events = queue.Queue()
@@ -161,8 +166,7 @@ class Studio:
         button(sim,'実行ログ',self.show_log)
         button(sim,'走行結果を保存',self.export_run)
         button(sim,'採点の内訳',self.show_score)
-        ttk.Checkbutton(routebar,text='クリックで目標追加',variable=self.edit).pack(anchor='w')
-        ttk.Label(routebar,text='右クリックで点を編集',foreground=ui.MUTED).pack(anchor='w',pady=ui.space(4))
+        ttk.Label(routebar,text='クリック：目標追加\nドラッグ：移動\n右クリック：編集',foreground=ui.MUTED).pack(anchor='w',pady=ui.space(4))
         self.place_dot=False
         self.drag_target=None
         button(routebar,'固定ドット一覧',lambda:dots.manager(self))
@@ -194,9 +198,9 @@ class Studio:
         button(robot,'補正の比較',self.compare)
         button(robot,'補正を書き出す',lambda:self.export_file('calibration','wcal'))
         ttk.Checkbutton(robot,text='走行時に補正を試用',variable=self.correct).pack(anchor='w',pady=ui.space(8))
-        for level in ('senior','junior','delivery'):
+        for level in ('senior','junior'):
             path=ROOT/'local-data'/(level+'.wproject')
-            if path.exists(): button(field,'工具搬送例' if level=='delivery' else level.title()+' 2026 機体付き',lambda p=path:self.open_season(p))
+            if path.exists(): button(field,level.title()+' 2026 機体付き',lambda p=path:self.open_season(p))
         button(field,'フィールドを開く',lambda:self.import_file('field','wfield'))
         button(field,'寸法と開始位置',self.field_settings)
         button(field,'配置をシャッフル',self.shuffle)
@@ -204,7 +208,6 @@ class Studio:
         button(field,'物体モデルを追加',self.add_model)
         button(field,'物体を移動',self.move_item)
         button(field,'フィールドを書き出す',lambda:self.export_file('field','wfield'))
-        button(field,'合成フォーク搬送',lambda:self.open_season(ROOT/'examples/fork.wproject'))
         self.canvas=tk.Canvas(root,bg='#e7edf1',highlightthickness=0)
         self.canvas.pack(fill='both',expand=True)
         self.switch()
@@ -217,11 +220,18 @@ class Studio:
             if folder.is_absolute() and folder.drive and len(folder.drive)==2 and folder.is_dir():
                 self.folder=folder
             path=Path(prefs['project'])
-            if len(path.drive)!=2 or not path.is_absolute(): raise ValueError
+            if not path.is_absolute() or path.parent.resolve()==(ROOT/'examples').resolve() or path.stem=='delivery': raise ValueError
+            saved,_,_=read_package(path,'project')
+            if saved['id'] in ('demo-project','fork-carry','senior-tool'): raise ValueError
             self.load(path)
         except Exception:
             local=ROOT/'local-data/senior.wproject'
-            self.load(local if restore and local.exists() else ROOT/'examples/demo.wproject')
+            if restore and not local.exists():
+                path=filedialog.askopenfilename(parent=root,title='Seniorのプロジェクトを開く',filetypes=[('WRO Studio','*.wproject')])
+                if not path: raise ValueError('Seniorのプロジェクトがありません。リポジトリ版の start.cmd から起動してください。')
+                self.load(path)
+                self.remember()
+            else: self.load(local if restore else ROOT/'examples/demo.wproject')
         self.canvas.bind('<Double-Button-2>',lambda e:self.home())
         self.canvas.bind('<Shift-Button-1>',self.orbit_start)
         self.canvas.bind('<Shift-B1-Motion>',self.orbit)
@@ -248,7 +258,24 @@ class Studio:
                 self.poll_id=None
         root.bind('<Destroy>',cancel_poll,add='+')
 
+    def close_details(self):
+        if self.detail_panel is not None and self.detail_panel.winfo_exists(): self.detail_panel.destroy()
+        self.detail_panel=None
+
+    def open_details(self,title):
+        self.close_details()
+        panel=ttk.Frame(self.panelbox,padding=ui.space(8))
+        self.detail_panel=panel
+        panel.pack(fill='x',before=self.panels[self.mode.get()])
+        header=ttk.Frame(panel)
+        header.pack(fill='x')
+        ttk.Label(header,text=title,wraplength=180,font=ui.SECTION).pack(side='left')
+        ttk.Button(header,text='閉じる',command=self.close_details).pack(side='right')
+        self.options.yview_moveto(0)
+        return panel
+
     def switch(self):
+        self.close_details()
         for panel in self.panels.values(): panel.pack_forget()
         self.panels[self.mode.get()].pack()
         self.options.yview_moveto(0)
@@ -266,7 +293,7 @@ class Studio:
             else:
                 self.zoom,self.pan,self.angle,self.tilt,view=self.previous_camera
                 self.view.set(view)
-        if self.mode.get()!='経路': self.edit.set(False)
+        self.edit.set(self.mode.get()=='経路')
         if hasattr(self,'world'): self.draw()
 
     def load(self,path):
@@ -296,10 +323,9 @@ class Studio:
 
     def library(self,parent,key):
         ext='.w'+key
-        files=[ROOT/'examples'/('demo'+ext)]
-        files.extend(sorted((ROOT/'local-data').glob('*'+ext)))
-        files.append(ROOT/'examples/fork.wproject')
-        labels=[('合成デモ' if p.stem=='demo' else 'フォーク搬送' if p.stem=='fork' else
+        files=sorted((ROOT/'local-data').glob('*'+ext))
+        if key=='robot': files.insert(0,ROOT/'examples/wro-sample.wrobot')
+        labels=[('WRO 2輪・4センサー' if p.stem=='wro-sample' else
                  'BLB 2026 原寸CAD' if p.stem=='season-original-mm' else
                  'Blaze Logic Berry 2026' if p.stem=='season' else
                  p.stem.title()+' 2026' if p.stem in ('senior','junior') else p.stem) for p in files]
@@ -648,6 +674,18 @@ class Studio:
             visuals['official_frame']=load_mesh(assets['frame.stl'],'stl')
         fit=json.loads(robot_assets['fit.json']) if r['id']=='blb-season-2026' and 'fit.json' in robot_assets else None
         if fit is not None and not isinstance(fit,dict): raise ValueError('CADの寸法情報が不正です')
+        if self.dot_directory is not None:
+            try:
+                points=dots.load_profile(self.dot_directory,f)
+            except FileNotFoundError:
+                points=m.get('fixedPoints')
+                if points is None:
+                    from line_network import known_network
+                    network=known_network(f)
+                    if network: points=[dict(q,id='line-'+q['id']) for q in network['points']]
+                if points is not None: dots.save_profile(self.dot_directory,f,points)
+            if points is not None: dots.bind_points(m,points)
+        self.close_details()
         self.m,self.assets,self.world,self.photo = m,a,world,photo
         world.seed=m['seed']
         self.cal = cal
@@ -687,7 +725,7 @@ class Studio:
         self.frame_size=None
         self.cached = None
         self.invalidate()
-        self.program.set(first_run.LABEL if m['id']=='demo-project' else 'MOTION program.h')
+        self.program.set(first_run.LABEL if m['id']=='demo-project' or r['id']=='wro-sample-2wd' else 'MOTION program.h')
         self.title.set('合成デモ' if m['id']=='demo-project' and m['name']=='合成デモ project' else m['name'])
         self.details.set(f"機体\n{r['name']}\n\nフィールド\n{f['name']}\n{w:g} × {h:g} mm")
         if self.fit: self.details.set(self.details.get()+'\nCADと衝突寸法は未整合')
@@ -1009,7 +1047,8 @@ class Studio:
         if not xy: return
         if self.place_dot:
             self.place_dot=False
-            return dots.marker(self,*xy)
+            try: return dots.marker(self,*xy)
+            except (OSError,ValueError) as e: return self.status.set('固定ドットの保存失敗：'+str(e))
         self.drag_target=dots.nearest(self,event.x,event.y,self.m['targets'],lambda t:t['xy_mm'])
         if self.drag_target is None: dots.target_at(self,*xy,dots.snap(self,event))
 
@@ -1039,10 +1078,7 @@ class Studio:
     def configure_motions(self):
         if self.running: return
         from route import MOTIONS
-        dialog=tk.Toplevel(self.root)
-        dialog.transient(self.root)
-        dialog.title('経路検索で使う動作')
-        dialog.grab_set()
+        dialog=self.open_details('使用する動作')
         enabled=self.m.get('motions',MOTIONS)
         options={key:tk.BooleanVar(value=key in enabled) for key in MOTIONS}
         for key,label in MOTIONS.items():
@@ -1051,13 +1087,14 @@ class Studio:
             motions=[key for key,option in options.items() if option.get()]
             if not motions: return messagebox.showerror('設定','1つ以上選んでください',parent=dialog)
             self.m['motions']=motions
-            dialog.destroy()
+            self.close_details()
             self.invalidate()
             self.draw()
         ttk.Button(dialog,text='適用',command=apply).pack(fill='x',padx=ui.space(8),pady=ui.space(8))
 
     def search_route(self):
         if self.running: return
+        if not self.m['targets']: return self.status.set('コース上で目標をクリックしてください')
         self.invalidate()
         self.reset()
         self.stop.clear()
@@ -1096,12 +1133,16 @@ class Studio:
         except Exception as e: messagebox.showerror('生成失敗',str(e))
 
     def show_text(self,title,body):
-        window=tk.Toplevel(self.root)
-        window.title(title)
-        box=tk.Text(window,width=90,height=28,wrap='char')
+        window=self.open_details(title)
+        box=tk.Text(window,width=32,height=14,wrap='char')
         box.pack(fill='both',expand=True)
         box.insert('1.0',body)
         box.configure(state='disabled')
+        def copy():
+            self.root.clipboard_clear()
+            self.root.clipboard_append(body)
+            self.status.set('コピーしました')
+        ttk.Button(window,text='コピー',command=copy).pack(fill='x')
 
     def show_log(self):
         if not self.diagnostic: return self.status.set('実行ログはまだありません')
@@ -1277,7 +1318,7 @@ class Studio:
                 labels=[]
                 for i,cs in enumerate(pose):
                     speed=max((c.get('percent',5) for c in cs if c['kind']!='arm'),default=0)
-                    labels.append(f'候補{i+1}  {len(cs)}動作'+(f'  最大{speed}%' if speed else ''))
+                    labels.append(f'候補{i+1}｜ライン{sum(c["kind"]=="line" for c in cs)}'+(f'｜{speed}%' if speed else ''))
                 self.choice.configure(values=labels)
                 self.choice.current(0)
                 self.select_candidate()
@@ -1486,6 +1527,10 @@ if __name__ == '__main__':
         try: ctypes.windll.user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))
         except AttributeError: pass
     root = tk.Tk()
-    Studio(root)
+    try: Studio(root)
+    except Exception as e:
+        messagebox.showerror('起動できません',str(e),parent=root)
+        root.destroy()
+        raise
     if sys.platform=='win32': root.state('zoomed')
     root.mainloop()

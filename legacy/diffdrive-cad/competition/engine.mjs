@@ -8,6 +8,7 @@ export const round=n=>Math.round(n*1000000)/1000000;
 // including all via points and arm candidates, by a shared wall-clock budget.
 let deadline=Infinity;
 class SearchTimeout extends Error {constructor(){super('経路探索の時間上限に達しました。経由点や機体外形を確認してください。');this.name='SearchTimeout';}}
+export function withSearchBudget(ms,fn){const previous=deadline;deadline=Math.min(previous,performance.now()+ms);try{return fn();}finally{deadline=previous;}}
 function checkBudget(){if(performance.now()>deadline)throw new SearchTimeout();}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), EPS=1e-7;
 export const rect=(w,h)=>[{x:-w/2,y:-h/2},{x:w/2,y:-h/2},{x:w/2,y:h/2},{x:-w/2,y:h/2}];

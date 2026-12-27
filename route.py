@@ -23,17 +23,22 @@ def _solve(payload,stop):
         return json.loads(data)
 
 
-def _validate(commands,robot,field,stop,sample):
+def _validate(commands,robot,field,stop,sample,split_lines=False):
     from math import hypot,ceil
     x,y=field['startPose'][:2]
+    validated=[]
     for cmd in commands:
         dx,dy=cmd['x']-x,cmd['y']-y
-        if cmd['kind']=='line':
+        if cmd['kind']!='line':
+            validated.append(cmd)
+        else:
             if len(robot['lineSensors'])!=4: raise ValueError('現行ラインAPIは4ch専用です')
             if sample is None: raise ValueError('ラインの反射率が必要です')
             distance=hypot(dx,dy)
+            if distance<=0: raise ValueError('ライン長が不正です')
             steps=ceil(distance/2)
             sensors=sorted(robot['lineSensors'],key=lambda a:a['channel'])
+            valid=[]
             for i in range(steps+1):
                 if stop.is_set(): raise InterruptedError('停止しました')
                 readings=[]
@@ -45,10 +50,33 @@ def _validate(commands,robot,field,stop,sample):
                     readings.append(sum(sample(px+a,py+b) for a,b in
                         [(0,0),(radius,0),(-radius,0),(0,radius),(0,-radius)])/5)
                 left,right=readings[1:3]
-                if min(readings[0],readings[3])<.5 or left+right>1.72 or max(left,right)<.5:
-                    raise ValueError('中央で連続追従できるラインを確認できません')
+                valid.append(min(readings[0],readings[3])>=.5 and left+right<=1.72 and max(left,right)>=.5)
+            if all(valid):
+                validated.append(cmd)
+            elif not split_lines or any(c.get('through') for c in commands):
+                raise ValueError('中央で連続追従できるラインを確認できません')
+            else:
+                # 交差点などの不適合区間だけ、同一の衝突検査済み軌跡をtankで通過する。
+                # line判定を緩めない。明示的なline指定と連続動作の意味も変更しない。
+                spans=[]
+                for i in range(steps):
+                    trace=valid[i] and valid[i+1]
+                    if spans and spans[-1][2]==trace: spans[-1]=(spans[-1][0],i+1,trace)
+                    else: spans.append((i,i+1,trace))
+                merged=[]
+                for a,b,trace in spans:
+                    trace=trace and (b-a)*distance/steps>=35
+                    if merged and merged[-1][2]==trace: merged[-1]=(merged[-1][0],b,trace)
+                    else: merged.append((a,b,trace))
+                for a,b,trace in merged:
+                    fraction=(b-a)/steps
+                    validated.append(dict(cmd,kind='line' if trace else 'tank',
+                        value=cmd['value']*fraction,seconds=cmd['seconds']*fraction+.07,
+                        x=x+dx*b/steps,y=y+dy*b/steps))
         x,y=cmd['x'],cmd['y']
-    return commands
+    if sum(2 if c['kind']=='shift' else 1 for c in validated)>32:
+        raise ValueError('動作数が32件を超えます。目標を分割してください')
+    return validated
 
 
 def carry_trials(robot,field,targets,stop,sample):
@@ -242,28 +270,26 @@ def candidates(robot,field,targets,stop,sample=None,enabled=None):
     if any(t['mode']=='auto' for t in targets):
         modes.append('bend')
         if sample is not None:
-            from line_network import topology
-            network=topology(field,sample,stop)
-            if network['lines']: modes.append('graph')
+            from line_network import topology,known_network
+            network=known_network(field) or topology(field,sample,stop)
+            if network['lines'] and (enabled is None or 'line' in enabled): modes.insert(0,'graph')
     variants=[]
     for mode in modes:
         if mode!='auto' and not any(t['mode']=='auto' for t in targets):
             break
         variant=[dict(t,mode=mode) if t['mode']=='auto' and mode in ('straight','reverse') else t for t in targets]
-        variants.append(dict(targets=variant,strategy=mode,network=network if mode=='graph' else None))
+        variants.append(dict(targets=variant,strategy=mode,network=network if mode in ('graph','auto') else None))
     # 通常は一度の起動で比較。遅い戦略があっても他の候補を失わない。
     try:
         rows=_solve(dict(robot=robot,field=field,variants=variants),stop)
     except TimeoutError:
-        rows=[None]*len(variants)
+        raise ValueError('経路検索が時間上限に達しました。目標を分割してください') from None
     for variant,row in zip(variants,rows,strict=True):
         if stop.is_set(): raise InterruptedError('停止しました')
         try:
-            if row is None:
-                commands=search(robot,field,stop=stop,sample=sample,**variant)
-            else:
-                if 'error' in row: raise ValueError(row['error'])
-                commands=_validate(row['commands'],robot,field,stop,sample)
+            if 'error' in row: raise ValueError(row['error'])
+            commands=_validate(row['commands'],robot,field,stop,sample,
+                               split_lines=variant['strategy'] in ('auto','graph') and all(t['mode']=='auto' for t in targets))
         except (ValueError,TimeoutError) as e:
             errors.append(str(e))
             continue
@@ -281,8 +307,13 @@ def candidates(robot,field,targets,stop,sample=None,enabled=None):
                 variant=_profile(plan,max(170,robot['track_mm']['value']),speed)
                 if variant: profiles.append(variant)
         if not profiles: raise ValueError('1動作の予測時間が30秒を超えます。目標を分割してください')
-        profiles.sort(key=lambda plan:sum(c['seconds'] for c in plan))
-        return restrict(profiles,MOTIONS if enabled is None else enabled)
+        # V7同様、最大2.5秒の範囲でライン追従を使う候補を優先。予測値は変更しない。
+        profiles.sort(key=lambda plan:sum(c['seconds'] for c in plan)-min(2.5,.3*sum(c['seconds'] for c in plan if c['kind']=='line')))
+        profiles=restrict(profiles,MOTIONS if enabled is None else enabled)
+        # ライン固定点を選んだ場合は、成立したライン候補を最初に提示する。
+        if any(t.get('pointId','').startswith('line-graph-') for t in targets):
+            profiles.sort(key=lambda plan:not any(c['kind']=='line' for c in plan))
+        return profiles
     original=sorted(results.values(),key=lambda cmds:sum(c['seconds'] for c in cmds))
     for trial in (*push_trials(robot,field,targets,stop,sample,original[0]),
                   *contact_trials(robot,field,targets,stop,sample),

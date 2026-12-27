@@ -41,3 +41,42 @@ def topology(field,sample,stop):
                 a,b=[node(c,z) if transposed else node(z,c) for z in (u,v)]
                 edges.append(dict(a=a,b=b,nodeA=a['id'],nodeB=b['id'],enabled=True))
     return dict(points=list(points.values()),lines=edges)
+
+
+def known_network(field):
+    """V7の既存グラフと同じ原点・寸法を使う。ライン外の印刷模様は再抽出しない。"""
+    from pathlib import Path
+    import json
+    names={'senior-2026':'WRO2026Senior_ed8a2918.png.graph.json',
+           'junior-2026':'WRO2026Junior_19082739.png.graph.json'}
+    name=names.get(field.get('profile'))
+    if not name or field['size_mm']!=[2362,1143]: return None
+    path=Path(__file__).parent/'legacy/diffdrive-cad/competition'/name
+    if not path.is_file(): return None
+    raw=json.loads(path.read_text(encoding='utf8'))
+    if [raw['widthMm'],raw['heightMm']]!=field['size_mm']: return None
+    nodes={n['id']:dict(id='graph-'+n['id'],x=n['xMm'],y=n['yMm'],source='line',
+                       name={'junction':'交差点','corner':'曲がり角','endpoint':'ライン終端'}[n['kind']]+' '+n['id'])
+           for n in raw['nodes']}
+    edges=[e for e in raw['edges'] if e['isStraight'] and len(e['points'])==2 and e['lengthMm']>=35]
+    # V7 map-graph.mjs と同じ軸合わせ（座標の誤差を4.5mm以内でまとめる）。
+    for axis,other in [('x','y'),('y','x')]:
+        groups={key:key for key in nodes}
+        def root(key):
+            while groups[key]!=key: key=groups[key]
+            return key
+        for e in edges:
+            a,b=nodes[e['a']],nodes[e['b']]
+            if abs(a[axis]-b[axis])<=4.5 and abs(a[other]-b[other])>=35:
+                groups[root(e['a'])]=root(e['b'])
+        components={}
+        for key,node in nodes.items(): components.setdefault(root(key),[]).append(node)
+        for ns in components.values():
+            values=sorted(n[axis] for n in ns)
+            if values[-1]-values[0]<=8:
+                for n in ns: n[axis]=values[len(values)//2]
+    lines=[dict(a=dict(x=nodes[e['a']]['x'],y=nodes[e['a']]['y']),
+                b=dict(x=nodes[e['b']]['x'],y=nodes[e['b']]['y']),
+                nodeA=nodes[e['a']]['id'],nodeB=nodes[e['b']]['id'],enabled=True) for e in edges]
+    connected={l[k] for l in lines for k in ('nodeA','nodeB')}
+    return dict(points=[n for n in nodes.values() if n['id'] in connected],lines=lines)
