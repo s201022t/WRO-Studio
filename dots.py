@@ -1,4 +1,5 @@
 """固定ドットは座標の参照元。経路点は訪問順と動作を持つ。"""
+import design_tokens as ui
 import json
 from uuid import uuid4
 import tkinter as tk
@@ -73,7 +74,7 @@ def manager(s):
     field=s.world.field
     key=field['id']+'@'+'x'.join(map(str,field['size_mm']))
     rows=tk.Listbox(window,width=60,height=14,exportselection=False)
-    rows.pack(fill='both',expand=True,padx=10,pady=8)
+    rows.pack(fill='both',expand=True,padx=ui.space(8),pady=ui.space(8))
     def refresh(index=0):
         rows.delete(0,'end')
         for p in s.m.get('fixedPoints',[]):
@@ -144,6 +145,6 @@ def manager(s):
         except Exception as e: messagebox.showerror('固定ドット',str(e)[:180],parent=window)
     for labels in [('経路へ','新規','編集','削除','表示切替'),('配置・ラインを取得','読込','保存')]:
         bar=ttk.Frame(window)
-        bar.pack(pady=4)
-        for text in labels: ttk.Button(bar,text=text,command=lambda t=text:handle(t)).pack(side='left',padx=2)
+        bar.pack(pady=ui.space(4))
+        for text in labels: ttk.Button(bar,text=text,command=lambda t=text:handle(t)).pack(side='left',padx=ui.space(4))
     refresh()

@@ -1,4 +1,8 @@
 # 試験台帳
+
+## 2026-12-27 ハーネス整備（基準 6ac9eece392d、作業差分込み）
+Linux / Python 3.12.16 / Node 24.24.0。`python tools/quality_gate.py --scope portable` 終了0、harness/schema/packages/V7の4ゲートPASS。その他scopeはWindows/ライブラリ不足でBLOCKED（終了2）。実UI・GPU・MSVC・MOTION・実機・CIは未確認。静的デザイン検査は余白と指定色のコントラストに限定。独立レビュー未実施。ログはローカル `.build/quality/`。
+
 現段階でアプリの試験は未実施。tools/validate_examples.pyはパッケージ形式の合成サンプル検証でありアプリ合格ではない。
 実装時は A01〜A25 / 実行日時 / OS・版 / コマンド / 期待値 / 実測 / PASS・FAIL・未実施 / 証拠ファイルを追記する。
 

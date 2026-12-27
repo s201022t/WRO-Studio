@@ -1,3 +1,4 @@
+import design_tokens as ui
 import environment
 import dots
 import first_run
@@ -74,32 +75,32 @@ class Studio:
         self.details=tk.StringVar()
         style=ttk.Style()
         style.theme_use('clam')
-        style.configure('.',font=('Yu Gothic UI',10),background='#f8fafc',foreground='#203648')
-        style.configure('TButton',padding=(8,5),borderwidth=0,background='#e6edf3')
-        style.map('TButton',background=[('active','#d3e6ea')])
-        style.configure('Main.TButton',background='#08695f',foreground='white')
-        style.map('Main.TButton',background=[('active','#09524b')])
-        style.configure('Nav.TRadiobutton',indicatorrelief='flat',padding=(8,12),background='#183448',foreground='#d7e3ef')
+        style.configure('.',font=ui.BODY,background=ui.SURFACE,foreground=ui.TEXT)
+        style.configure('TButton',padding=ui.space(8,4),borderwidth=0,background=ui.CONTROL)
+        style.map('TButton',background=[('active',ui.CONTROL_HOVER)])
+        style.configure('Main.TButton',background=ui.PRIMARY,foreground='white')
+        style.map('Main.TButton',background=[('active',ui.PRIMARY_HOVER)])
+        style.configure('Nav.TRadiobutton',indicatorrelief='flat',padding=ui.space(8,12),background=ui.NAV,foreground=ui.NAV_TEXT)
         style.layout('Nav.TRadiobutton',[('Radiobutton.padding',{'sticky':'nswe','children':[
             ('Radiobutton.label',{'sticky':'w'})]})])
-        style.map('Nav.TRadiobutton',background=[('selected','#0e736b'),('active','#29526a')],foreground=[('selected','white')])
-        bar=ttk.Frame(root,padding=(14,10))
+        style.map('Nav.TRadiobutton',background=[('selected',ui.NAV_ACTIVE),('active',ui.NAV_HOVER)],foreground=[('selected','white')])
+        bar=ttk.Frame(root,padding=ui.space(16,8))
         bar.pack(fill='x')
-        ttk.Label(bar,text='WRO Studio',font=('Segoe UI',14,'bold'),foreground='#08695f').pack(side='left')
-        ttk.Label(bar,textvariable=self.title,width=21).pack(side='left',padx=18)
+        ttk.Label(bar,text='WRO Studio',font=ui.TITLE,foreground=ui.PRIMARY).pack(side='left')
+        ttk.Label(bar,textvariable=self.title,width=21).pack(side='left',padx=ui.space(16))
         ttk.Checkbutton(bar,text='立体表示',variable=self.view,command=self.draw).pack(side='right')
         for label,cmd in [('別名保存',self.save),('開く',self.open)]:
-            ttk.Button(bar,text=label,command=cmd).pack(side='right',padx=5)
-        controls=ttk.Frame(root,padding=(12,10))
+            ttk.Button(bar,text=label,command=cmd).pack(side='right',padx=ui.space(4))
+        controls=ttk.Frame(root,padding=ui.space(12,8))
         controls.pack(side='bottom',fill='x')
         for label,cmd in [('実行',self.run_selected),('停止',self.stop.set),('リセット',self.reset)]:
-            ttk.Button(controls,text=label,command=cmd,style='Main.TButton' if label=='実行' else 'TButton').pack(side='left',padx=3)
-        ttk.Label(controls,textvariable=self.status).pack(side='left',padx=10)
-        left=tk.Frame(root,bg='#183448',pady=12)
+            ttk.Button(controls,text=label,command=cmd,style='Main.TButton' if label=='実行' else 'TButton').pack(side='left',padx=ui.space(4))
+        ttk.Label(controls,textvariable=self.status).pack(side='left',padx=ui.space(8))
+        left=tk.Frame(root,bg=ui.NAV,pady=ui.space(12))
         left.pack(side='left',fill='y')
         sidebar=ttk.Frame(root)
         sidebar.pack(side='right',fill='y')
-        self.options=tk.Canvas(sidebar,highlightthickness=0,width=200,bg='#f8fafc',yscrollincrement=15)
+        self.options=tk.Canvas(sidebar,highlightthickness=0,width=200,bg=ui.SURFACE,yscrollincrement=15)
         scroll=ttk.Scrollbar(sidebar,command=self.options.yview)
         self.options.configure(yscrollcommand=scroll.set)
         scroll.pack(side='right',fill='y')
@@ -113,18 +114,18 @@ class Studio:
         for title in ('シミュレーション','経路','機体','フィールド'):
             ttk.Radiobutton(left,text=title,value=title,variable=self.mode,style='Nav.TRadiobutton',
                             command=self.switch).pack(fill='x')
-            panel=ttk.Frame(self.panelbox,padding=12)
+            panel=ttk.Frame(self.panelbox,padding=ui.space(12))
             self.panels[title]=panel
-            ttk.Label(panel,text=title,font=('Yu Gothic UI',12,'bold')).pack(anchor='w',pady=(0,12))
+            ttk.Label(panel,text=title,font=ui.SECTION).pack(anchor='w',pady=ui.space(0,12))
         sim,routebar,robot,field=self.panels.values()
         def button(parent,label,cmd,main=False):
-            ttk.Button(parent,text=label,command=cmd,style='Main.TButton' if main else 'TButton').pack(fill='x',pady=3)
-        ttk.Label(sim,textvariable=self.details,wraplength=168,justify='left').pack(anchor='w',pady=(0,12))
+            ttk.Button(parent,text=label,command=cmd,style='Main.TButton' if main else 'TButton').pack(fill='x',pady=ui.space(4))
+        ttk.Label(sim,textvariable=self.details,wraplength=168,justify='left').pack(anchor='w',pady=ui.space(0,12))
         self.program=tk.StringVar(value='MOTION program.h')
         self.selector=ttk.Combobox(sim,values=[first_run.LABEL,'MOTION program.h','検索した経路','外部C++'],textvariable=self.program,state='readonly',width=19)
-        self.selector.pack(fill='x',pady=4)
-        ttk.Label(left,text='実行対象',background='#183448',foreground='#9ed4cd').pack(pady=(30,2))
-        ttk.Label(left,textvariable=self.program,background='#183448',foreground='white',wraplength=94).pack(padx=5)
+        self.selector.pack(fill='x',pady=ui.space(4))
+        ttk.Label(left,text='実行対象',background=ui.NAV,foreground='#9ed4cd').pack(pady=ui.space(32,4))
+        ttk.Label(left,textvariable=self.program,background=ui.NAV,foreground='white',wraplength=94).pack(padx=ui.space(4))
         button(sim,'制御フォルダー',self.choose)
         button(sim,'VS Code で開く',self.open_code)
         advanced=ttk.Menubutton(sim,text='詳細・実行環境')
@@ -133,14 +134,14 @@ class Studio:
         menu.add_command(label='参考ZIPを選択',command=self.select_archive)
         menu.add_command(label='環境情報',command=lambda:messagebox.showinfo('実行環境',environment.report()+'\n'+self.render_info))
         menu.add_command(label='比較した走行を開く',command=self.compare_runs)
-        advanced.pack(fill='x',pady=4)
+        advanced.pack(fill='x',pady=ui.space(4))
         button(sim,'外部C++を実行',self.external_run)
         self.diagnostic=None
         button(sim,'実行ログ',self.show_log)
         button(sim,'走行結果を保存',self.export_run)
         button(sim,'採点の内訳',self.show_score)
         ttk.Checkbutton(routebar,text='クリックで目標追加',variable=self.edit).pack(anchor='w')
-        ttk.Label(routebar,text='右クリックで点を編集',foreground='#587384').pack(anchor='w',pady=5)
+        ttk.Label(routebar,text='右クリックで点を編集',foreground=ui.MUTED).pack(anchor='w',pady=ui.space(4))
         self.place_dot=False
         self.drag_target=None
         button(routebar,'固定ドット一覧',lambda:dots.manager(self))
@@ -149,9 +150,9 @@ class Studio:
         button(routebar,'最後の点を削除',self.remove)
         button(routebar,'経路検索',self.search_route,True)
         self.choice=ttk.Combobox(routebar,width=17,state='readonly')
-        self.choice.pack(fill='x',pady=(12,3))
+        self.choice.pack(fill='x',pady=ui.space(12,4))
         self.choice.bind('<<ComboboxSelected>>',self.select_candidate)
-        ttk.Label(routebar,textvariable=self.estimate,wraplength=165).pack(anchor='w',pady=4)
+        ttk.Label(routebar,textvariable=self.estimate,wraplength=165).pack(anchor='w',pady=ui.space(4))
         button(routebar,'動作と生成コード',self.preview_route)
         button(routebar,'候補の走行比較',self.compare_routes)
         button(routebar,'生成して実行',self.generated_run,True)
@@ -166,12 +167,12 @@ class Studio:
         button(robot,'機体寸法',self.dimensions)
         button(robot,'構成・測定条件',self.robot_info)
         button(robot,'機体を書き出す',lambda:self.export_file('robot','wrobot'))
-        ttk.Separator(robot).pack(fill='x',pady=10)
+        ttk.Separator(robot).pack(fill='x',pady=ui.space(8))
         button(robot,'補正を開く',lambda:self.import_file('calibration','wcal'))
         button(robot,'試用履歴から選ぶ',self.cal_history)
         button(robot,'補正の比較',self.compare)
         button(robot,'補正を書き出す',lambda:self.export_file('calibration','wcal'))
-        ttk.Checkbutton(robot,text='走行時に補正を試用',variable=self.correct).pack(anchor='w',pady=6)
+        ttk.Checkbutton(robot,text='走行時に補正を試用',variable=self.correct).pack(anchor='w',pady=ui.space(8))
         for level in ('senior','junior','delivery'):
             path=ROOT/'local-data'/(level+'.wproject')
             if path.exists(): button(field,'工具搬送例' if level=='delivery' else level.title()+' 2026 機体付き',lambda p=path:self.open_season(p))
@@ -278,7 +279,7 @@ class Studio:
                  p.stem.title()+' 2026' if p.stem in ('senior','junior') else p.stem) for p in files]
         picker=ttk.Combobox(parent,values=labels,state='readonly',width=20)
         picker.set('登録機体を選択' if key=='robot' else 'コースだけを選択')
-        picker.pack(fill='x',pady=4)
+        picker.pack(fill='x',pady=ui.space(4))
         def select(event):
             if self.running: return
             self.import_file(key,ext,files[picker.current()])
@@ -1018,7 +1019,7 @@ class Studio:
         enabled=self.m.get('motions',MOTIONS)
         options={key:tk.BooleanVar(value=key in enabled) for key in MOTIONS}
         for key,label in MOTIONS.items():
-            ttk.Checkbutton(dialog,text=f'{label}　{key}',variable=options[key]).pack(anchor='w',padx=14,pady=4)
+            ttk.Checkbutton(dialog,text=f'{label}　{key}',variable=options[key]).pack(anchor='w',padx=ui.space(16),pady=ui.space(4))
         def apply():
             motions=[key for key,option in options.items() if option.get()]
             if not motions: return messagebox.showerror('設定','1つ以上選んでください',parent=dialog)
@@ -1026,7 +1027,7 @@ class Studio:
             dialog.destroy()
             self.invalidate()
             self.draw()
-        ttk.Button(dialog,text='適用',command=apply).pack(fill='x',padx=10,pady=10)
+        ttk.Button(dialog,text='適用',command=apply).pack(fill='x',padx=ui.space(8),pady=ui.space(8))
 
     def search_route(self):
         if self.running: return
@@ -1362,7 +1363,7 @@ class Studio:
             canvas.create_image(cx,cy,image=self.texture)
         if preview:
             if not reuse:
-                canvas.create_text(18,18,text=self.world.robot['name'],anchor='nw',font=('Yu Gothic UI',13,'bold'),fill='#123947')
+                canvas.create_text(18,18,text=self.world.robot['name'],anchor='nw',font=ui.TITLE,fill='#123947')
                 canvas.create_text(18,height-22,text='Shift＋ドラッグで回転　ホイールで拡大　中央ボタンで移動',anchor='w',fill='#335465')
                 if self.bounds_report:
                     part,b=max(self.bounds_report.items(),key=lambda item:max(item[1]['outside_mm']))

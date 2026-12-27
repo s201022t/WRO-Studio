@@ -1,5 +1,9 @@
 # 受入確認表
 
+## 2026-12-27 開発ハーネス監査（アプリの再受入ではない）
+Linuxでportable 4ゲートPASS。Windows UI、MOTION、Senior/Junior、GPU・配布・実機は今回再検証不可。REWORK-A02/A03/A04/A05/A09/A10/A15/A16は新たにPASSとしない。現行route.pyはbend候補をsynthetic機体に限定し、cpp()は通常速度5%を生成する。これらはソースで確認した制約であり、速さや実機対応の改善は未実施。次の試験はdocs/16とSESSION_HANDOFF冒頭。
+
+
 Windows x64、Python 3.12、MSVC 14.28、Node.js 24.22.3。合成デモ、WRO2027 d43dae1。数値と試験失敗は TEST_RESULTS.md を参照。合成試験の結果は実機精度を保証しません。
 
 |試験|確認内容|残件|

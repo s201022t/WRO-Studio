@@ -1,5 +1,13 @@
 # 最新の再開位置
 
+## 現在の再開ポイント（2026-12-27 ハーネス整備）
+基準main: 6ac9eece392d。新しい開発入口はAGENTS、仕様索引docs/15、品質ゲートdocs/16、UI規約docs/17。下の記録は旧履歴。
+- portable 4ゲート成功（Linux）。Windows/MSVC/GUI/GPU/実機は今回未実施。新しいUIトークンの確認は静的のみ。
+- 次: Windowsで `python.cmd tools/quality_gate.py --scope ui --scope visual`。次に `--scope route`、信頼済み制御版・公式ローカルデータがあるPCで `--scope e2e --trusted-motion`、`--scope performance`。不足条件はBLOCKED。
+- 優先修正: 異常22の別PC再現、一般経路の時間・ライン/カーブ利用・工具離脱、サンプル機体の改善。固定回帰の成功を一般化しない。
+- リモートと自分の差分を確認して通常push。独立レビューは未実施。
+
+
 main。git rev-parse --show-toplevel、git status -sb、git ls-remote origin refs/heads/main で照合する。以下の旧記録は時系列の履歴。最新の受入判定は docs/10_ACCEPTANCE_STATUS.md の「統合改修の受入再判定」。
 
 最新アプリは f263b9d。配布版 dist/WRO-Studio-ec7ba2cd802c34fd.zip は同一PCで展開確認済み。Gitに資料・画像・ZIPは含めない。試験は ./python.cmd を使用。

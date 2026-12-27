@@ -1,0 +1,595 @@
+{
+  "gates": [
+    {
+      "id": "harness",
+      "scopes": [
+        "portable"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "tools.test_quality_gate",
+        "tools.test_design_tokens"
+      ],
+      "acceptance": [
+        "DEV-HARNESS"
+      ],
+      "timeout": 120,
+      "unittest": true
+    },
+    {
+      "id": "schemas",
+      "scopes": [
+        "portable",
+        "data"
+      ],
+      "command": [
+        "{python}",
+        "tools/validate_examples.py"
+      ],
+      "acceptance": [
+        "BASE-A01",
+        "BASE-A03",
+        "BASE-A04",
+        "BASE-A17"
+      ],
+      "timeout": 120,
+      "modules": [
+        "jsonschema"
+      ]
+    },
+    {
+      "id": "packages",
+      "scopes": [
+        "portable",
+        "data"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "-v",
+        "test_packages"
+      ],
+      "acceptance": [
+        "BASE-A03",
+        "BASE-A04",
+        "REWORK-A14"
+      ],
+      "timeout": 120,
+      "modules": [
+        "jsonschema"
+      ],
+      "unittest": true
+    },
+    {
+      "id": "v7",
+      "scopes": [
+        "portable",
+        "route"
+      ],
+      "command": [
+        "node",
+        "--test",
+        "legacy/diffdrive-cad/tests/v7.test.mjs"
+      ],
+      "acceptance": [
+        "REWORK-A04"
+      ],
+      "timeout": 120,
+      "executables": [
+        "node"
+      ]
+    },
+    {
+      "id": "physics",
+      "scopes": [
+        "core"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "-v",
+        "test_world",
+        "test_cad",
+        "test_share",
+        "test_diagnostics"
+      ],
+      "acceptance": [
+        "BASE-A02",
+        "BASE-A08",
+        "BASE-A09",
+        "BASE-A10",
+        "BASE-A11",
+        "BASE-A17",
+        "BASE-A24",
+        "REWORK-A02"
+      ],
+      "timeout": 120,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP"
+      ],
+      "unittest": true
+    },
+    {
+      "id": "route",
+      "scopes": [
+        "core",
+        "route"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "-v",
+        "test_route",
+        "test_season.Paths"
+      ],
+      "acceptance": [
+        "BASE-A14",
+        "BASE-A15",
+        "REWORK-A04"
+      ],
+      "timeout": 240,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP"
+      ],
+      "windows": true,
+      "executables": [
+        "node"
+      ],
+      "unittest": true
+    },
+    {
+      "id": "route-metrics",
+      "scopes": [
+        "route"
+      ],
+      "command": [
+        "{python}",
+        "tools/route_metrics_probe.py"
+      ],
+      "acceptance": [
+        "REWORK-A04",
+        "REWORK-A05"
+      ],
+      "timeout": 180,
+      "windows": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP"
+      ],
+      "executables": [
+        "node"
+      ]
+    },
+    {
+      "id": "windows-safety",
+      "scopes": [
+        "core"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "-v",
+        "test_environment",
+        "test_job",
+        "test_example.Example.test_no_compiler"
+      ],
+      "acceptance": [
+        "BASE-A07",
+        "REWORK-A13"
+      ],
+      "timeout": 120,
+      "windows": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP"
+      ],
+      "unittest": true
+    },
+    {
+      "id": "ui",
+      "scopes": [
+        "ui"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "-v",
+        "test_ui",
+        "test_dots",
+        "test_example.Example.test_window"
+      ],
+      "acceptance": [
+        "BASE-A12",
+        "BASE-A13",
+        "BASE-A20",
+        "REWORK-A01",
+        "REWORK-A04",
+        "REWORK-A08",
+        "REWORK-A10",
+        "REWORK-A11",
+        "REWORK-A12"
+      ],
+      "timeout": 120,
+      "windows": true,
+      "tk": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP",
+        "moderngl"
+      ],
+      "unittest": true
+    },
+    {
+      "id": "layout",
+      "scopes": [
+        "ui",
+        "visual"
+      ],
+      "command": [
+        "{python}",
+        "layout_probe.py"
+      ],
+      "acceptance": [
+        "BASE-A20",
+        "REWORK-A08"
+      ],
+      "timeout": 120,
+      "windows": true,
+      "tk": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP",
+        "moderngl"
+      ]
+    },
+    {
+      "id": "screenshots",
+      "scopes": [
+        "visual"
+      ],
+      "command": [
+        "{python}",
+        "tools/visual_probe.py"
+      ],
+      "acceptance": [
+        "BASE-A20",
+        "REWORK-A08",
+        "REWORK-A09",
+        "REWORK-A10"
+      ],
+      "timeout": 120,
+      "windows": true,
+      "tk": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP",
+        "moderngl"
+      ],
+      "visual_review": true
+    },
+    {
+      "id": "course-data",
+      "scopes": [
+        "e2e"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "-v",
+        "test_season"
+      ],
+      "acceptance": [
+        "BASE-A19",
+        "REWORK-A06",
+        "REWORK-A07",
+        "REWORK-A11"
+      ],
+      "timeout": 240,
+      "windows": true,
+      "files": [
+        "local-data/senior.wproject",
+        "local-data/junior.wfield"
+      ],
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP"
+      ],
+      "executables": [
+        "node"
+      ],
+      "unittest": true
+    },
+    {
+      "id": "course-normal",
+      "scopes": [
+        "e2e"
+      ],
+      "command": [
+        "{python}",
+        "course_ui_probe.py"
+      ],
+      "acceptance": [
+        "BASE-A05",
+        "BASE-A16",
+        "REWORK-A02",
+        "REWORK-A03",
+        "REWORK-A05",
+        "REWORK-A13"
+      ],
+      "timeout": 600,
+      "windows": true,
+      "tk": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP",
+        "moderngl"
+      ],
+      "executables": [
+        "node"
+      ],
+      "files": [
+        "local-data/senior.wproject",
+        "local-data/junior.wfield"
+      ],
+      "trusted_motion": true
+    },
+    {
+      "id": "course-changed",
+      "scopes": [
+        "e2e"
+      ],
+      "command": [
+        "{python}",
+        "course_ui_probe.py",
+        "--changed"
+      ],
+      "acceptance": [
+        "BASE-A05",
+        "BASE-A16",
+        "REWORK-A02",
+        "REWORK-A03",
+        "REWORK-A05",
+        "REWORK-A13"
+      ],
+      "timeout": 600,
+      "windows": true,
+      "tk": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP",
+        "moderngl"
+      ],
+      "executables": [
+        "node"
+      ],
+      "files": [
+        "local-data/senior.wproject",
+        "local-data/junior.wfield"
+      ],
+      "trusted_motion": true
+    },
+    {
+      "id": "course-carry",
+      "scopes": [
+        "e2e"
+      ],
+      "command": [
+        "{python}",
+        "course_ui_probe.py",
+        "--carry"
+      ],
+      "acceptance": [
+        "BASE-A05",
+        "BASE-A16",
+        "REWORK-A02",
+        "REWORK-A03",
+        "REWORK-A05",
+        "REWORK-A13"
+      ],
+      "timeout": 600,
+      "windows": true,
+      "tk": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP",
+        "moderngl"
+      ],
+      "executables": [
+        "node"
+      ],
+      "files": [
+        "local-data/senior.wproject",
+        "local-data/junior.wfield"
+      ],
+      "trusted_motion": true
+    },
+    {
+      "id": "fixed-regression",
+      "scopes": [
+        "e2e"
+      ],
+      "command": [
+        "{python}",
+        "integrated_probe.py",
+        "--live",
+        "--delivery",
+        "--timing"
+      ],
+      "acceptance": [
+        "BASE-A16",
+        "REWORK-A05"
+      ],
+      "timeout": 240,
+      "windows": true,
+      "tk": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP",
+        "moderngl"
+      ],
+      "executables": [
+        "node"
+      ],
+      "files": [
+        "local-data/delivery.wproject"
+      ],
+      "trusted_motion": true
+    },
+    {
+      "id": "mat-compare",
+      "scopes": [
+        "visual"
+      ],
+      "command": [
+        "{python}",
+        "display_probe.py"
+      ],
+      "acceptance": [
+        "REWORK-A09",
+        "REWORK-A10"
+      ],
+      "timeout": 180,
+      "windows": true,
+      "tk": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP",
+        "moderngl"
+      ],
+      "files": [
+        "local-data/senior.wproject",
+        "local-data/junior.wfield"
+      ],
+      "trusted_motion": true,
+      "visual_review": true
+    },
+    {
+      "id": "fps-senior",
+      "scopes": [
+        "performance"
+      ],
+      "command": [
+        "{python}",
+        "visible_benchmark.py",
+        "--senior"
+      ],
+      "acceptance": [
+        "BASE-A13",
+        "BASE-A21",
+        "REWORK-A09"
+      ],
+      "timeout": 210,
+      "windows": true,
+      "tk": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP",
+        "moderngl"
+      ],
+      "files": [
+        "local-data/senior.wproject"
+      ],
+      "fps": {
+        "2D": 60,
+        "3D": 30
+      }
+    },
+    {
+      "id": "release",
+      "scopes": [
+        "release"
+      ],
+      "command": [
+        "{python}",
+        "build_release.py",
+        "--test"
+      ],
+      "acceptance": [
+        "REWORK-A15",
+        "BASE-A25"
+      ],
+      "timeout": 600,
+      "windows": true,
+      "tk": true,
+      "modules": [
+        "numpy",
+        "mujoco",
+        "PIL",
+        "jsonschema",
+        "trimesh",
+        "OCP",
+        "moderngl"
+      ],
+      "executables": [
+        "node"
+      ],
+      "unittest": true
+    }
+  ]
+}
