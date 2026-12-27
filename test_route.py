@@ -121,6 +121,45 @@ class Routes(unittest.TestCase):
         for invalid in (dict(release,percent=15),dict(release,kind='line')):
             with self.assertRaises(ValueError): generate([invalid])
 
+    def test_normal_bends_and_speed(self):
+        from math import pi
+        from route import candidates,cpp
+        w=self.world
+        w.robot['dataStatus']='provisional'
+        for kind,xy,yaw,end in [('curve',[450,450],pi/2,[450,650]),
+                                ('shift',[650,350],0,[850,350])]:
+            goals=[dict(mode='auto',xy_mm=xy,yaw_rad=yaw,stop=False),
+                   dict(mode='auto',xy_mm=end,yaw_rad=yaw,stop=True)]
+            plans=candidates(w.robot,w.field,goals,Event())
+            fast,slow=[p for p in plans if p[0]['kind']==kind]
+            self.assertIn(', 10); pass();',cpp(fast))
+            self.assertIn(', 5); pass();',cpp(slow))
+            self.assertLess(sum(c['seconds'] for c in fast),sum(c['seconds'] for c in slow))
+            self.assertEqual(cpp(fast).count('stop();'),1)
+            goals[0]['stop']=True
+            plans=candidates(w.robot,w.field,goals,Event())
+            self.assertTrue(any(p[0]['kind']==kind for p in plans))
+            self.assertTrue(all('pass();' not in cpp(p) for p in plans))
+
+    def test_invalid_joins(self):
+        from route import cpp
+        for a,b in [('line','tank'),('curve','spin'),('shift','arm'),('spin','curve')]:
+            with self.assertRaises(ValueError):
+                cpp([dict(kind=a,value=200,second=45,through=True),dict(kind=b,value=90)])
+        for values in ((-100,-100),(100,-100)):
+            with self.assertRaises(ValueError):
+                cpp([dict(kind='tank',value=values[0],through=True),dict(kind='tank',value=values[1])])
+
+    def test_line_pass_and_limits(self):
+        from route import candidates,cpp
+        w=self.world
+        goals=[dict(xy_mm=[x,250],mode='line',yaw_rad=0,stop=x==450) for x in (350,450)]
+        plans=candidates(w.robot,w.field,goals,Event(),lambda x,y:.5 if abs(y-250)<=20 else 1)
+        self.assertEqual(len(plans),1)
+        self.assertIn('line(100.00000000, 5); pass();',cpp(plans[0]))
+        with self.assertRaises(ValueError):
+            candidates(w.robot,w.field,goals,Event(),lambda x,y:1)
+
     def test_filter(self):
         from route import restrict
         a=[dict(kind='tank',through=True),dict(kind='tank')]

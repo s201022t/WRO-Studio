@@ -1,5 +1,8 @@
 # 最新の再開位置
 
+## 走行時間優先（e1ffeafからの差分）
+git log -1 と TEST_RESULTS 冒頭を参照。./python.cmd tools/quality_gate.py --scope drive で通常機体とV7の予測比較。優先は同じ6経路を承認済みMOTIONで5/10%試走し、成立・終点差・接触を確認して時間を比較すること。5e5ed2d6と42cce79eの不一致が続く間は実行しない。別PCの異常22も未再現。次の独立項目はA10左側の部品照合。
+
 ## Windows 再開位置 2026-12-27（ad78a56からの探索・UI修正）
 最新差分は git log -1 で確認。通常探索の一括実行と右欄スクロールを検証済み。次は ./python.cmd display_probe.py で標準機体左側の分離部品を確認し、import_season.py の配置と元資料を照合。物理寸法の推定変更は禁止。
 MOTION＋runner.cpp は 5e5ed2d6、承認版42cce79eと不一致。承認版がある環境で ./python.cmd tools/quality_gate.py --scope e2e --trusted-motion を再試験し工具離脱・接触を比較。異常22発生版、別PC、動画、原寸CAD未確認。

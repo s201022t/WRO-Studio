@@ -28,6 +28,43 @@ class Window(unittest.TestCase):
             self.assertGreaterEqual(y,0)
             self.assertLessEqual(y+button.winfo_height(),s.options.winfo_height())
 
+    def test_speed_choice(self):
+        import course_ui_probe as probe
+        from route import cpp
+        root=tk.Tk()
+        self.addCleanup(root.destroy)
+        from unittest.mock import patch
+        s=Studio(root,False)
+        bindings=patch.multiple(probe,root=root,s=s,create=True)
+        bindings.start()
+        self.addCleanup(bindings.stop)
+        s.mode.set('経路')
+        s.switch()
+        root.update()
+        s.m['targets']=[dict(mode='auto',xy_mm=[650,350],yaw_rad=0,stop=False),
+                        dict(mode='auto',xy_mm=[850,350],yaw_rad=0,stop=True)]
+        probe.click('経路検索')
+        probe.wait()
+        self.assertIn('最大10%',s.choice.get())
+        self.assertIn('最大10%',s.estimate.get())
+        import os
+        if os.getenv('WRO_QUALITY_OUTPUT'):
+            from PIL import ImageGrab
+            from pathlib import Path
+            root.lift()
+            root.update()
+            x,y=root.winfo_rootx(),root.winfo_rooty()
+            ImageGrab.grab(bbox=(x,y,x+root.winfo_width(),y+root.winfo_height())).save(
+                Path(os.environ['WRO_QUALITY_OUTPUT'])/'speed-choice.png')
+        self.assertIn('shift(',cpp(s.commands))
+        self.assertIn('pass();',cpp(s.commands))
+        s.choice.current(1)
+        s.choice.event_generate('<<ComboboxSelected>>')
+        root.update()
+        self.assertIn('最大5%',s.choice.get())
+        self.assertNotIn('最大10%',s.estimate.get())
+        self.assertIn(', 5); pass();',cpp(s.commands))
+
     def test_views(self):
         root = tk.Tk()
         root.withdraw()

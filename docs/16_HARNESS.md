@@ -12,6 +12,7 @@
 | portable | `--scope portable` | ハーネス、schema、データ、V7。高速・GUI不要 |
 | data | `--scope data` | パッケージ互換・安全 |
 | route | `--scope route` | V7＋現行カーブ・ライン・停止・障害物・搬送候補、合成候補の検索時間・予測・動作種ログ |
+| drive | `--scope drive` | ローカルのseason.wrobotでV7と通常探索を比較。合成路、予測のみ。V7の前進境界は旋回・後進の有無で判定し、通過実績を意味しない |
 | core | `--scope core` | 物理/CAD/センサー/経路/Windows安全 |
 | ui | `--scope ui` | 実Tk操作、固定ドット、サンプル走行、レイアウト |
 | e2e | `--scope e2e --trusted-motion` | 公式ローカルデータ・MSVC・検証済み固定MOTION版。任意開始姿勢・通常/搬送、固定回帰は別 |

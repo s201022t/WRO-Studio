@@ -305,6 +305,16 @@
       "visual_review": true
     },
     {
+      "id": "drive-compare",
+      "scopes": ["drive"],
+      "command": ["{python}", "tools/drive_compare.py"],
+      "acceptance": ["REWORK-A04", "REWORK-A05"],
+      "timeout": 120,
+      "windows": true,
+      "files": ["local-data/season.wrobot", "legacy/diffdrive-cad/competition/engine.mjs"],
+      "modules": ["numpy", "mujoco", "PIL", "jsonschema"]
+    },
+    {
       "id": "course-data",
       "scopes": [
         "e2e"

@@ -184,7 +184,7 @@ def push_trials(robot,field,targets,stop,sample,base):
             yield cmds
 
 
-MOTIONS={'tank':'直進・後進','spin':'旋回','curve':'円弧','shift':'S字移動','line':'ライン直進','arm':'アーム','pass':'連続直進'}
+MOTIONS={'tank':'直進・後進','spin':'旋回','curve':'円弧','shift':'S字移動','line':'ライン直進','arm':'アーム','pass':'連続移動'}
 
 
 def restrict(plans,enabled):
@@ -201,13 +201,46 @@ def restrict(plans,enabled):
     return valid
 
 
+def _profile(plan,track,percent):
+    """外輪の五次軌道から算出。連結の伸縮・制御偏差・電圧制約は未校正。"""
+    from math import atan2,radians,sqrt,pi
+    result=[]
+    for command in plan:
+        c=command.copy()
+        kind,value=c['kind'],c['value']
+        speed=5 if kind=='line' else percent
+        count=1
+        degrees=0
+        length=abs(value)
+        if kind=='spin':
+            length=0
+            degrees=abs(value)
+        elif kind=='curve':
+            degrees=abs(c['second'])
+            length=value*radians(degrees)
+        elif kind=='shift':
+            lateral=abs(c['second'])
+            angle=2*atan2(lateral,value)
+            degrees=angle*180/pi
+            length=angle*(value*value+lateral*lateral)/(4*lateral)
+            count=2
+        outer=length+track*radians(degrees)/2
+        seconds=max(.2,1.875*outer/(12*speed),sqrt(5.774*outer/2500),
+                    (60*outer/30000)**(1/3),1.875*degrees/900)
+        if seconds>30: return None
+        c['seconds']=count*seconds+(0 if c.get('through') else .07)
+        if speed!=5: c['percent']=speed
+        result.append(c)
+    return result
+
+
 def candidates(robot,field,targets,stop,sample=None,enabled=None):
     results={}
     errors=[]
     modes=['auto','straight','reverse']
     network=None
     if any(t['mode']=='auto' for t in targets):
-        if robot['dataStatus']=='synthetic': modes.append('bend')
+        modes.append('bend')
         if sample is not None:
             from line_network import topology
             network=topology(field,sample,stop)
@@ -240,6 +273,16 @@ def candidates(robot,field,targets,stop,sample=None,enabled=None):
         trials=list(contact_trials(robot,field,targets,stop,sample))+list(carry_trials(robot,field,targets,stop,sample))
         if trials: return restrict(trials,MOTIONS if enabled is None else enabled)
         raise ValueError(errors[0])
+    if not any(t.get('arm') or t.get('pushId') or t.get('delivery') for t in targets):
+        profiles=[]
+        for plan in results.values():
+            for speed in (5,10):
+                if speed==10 and all(c['kind']=='line' for c in plan): continue
+                variant=_profile(plan,max(170,robot['track_mm']['value']),speed)
+                if variant: profiles.append(variant)
+        if not profiles: raise ValueError('1動作の予測時間が30秒を超えます。目標を分割してください')
+        profiles.sort(key=lambda plan:sum(c['seconds'] for c in plan))
+        return restrict(profiles,MOTIONS if enabled is None else enabled)
     original=sorted(results.values(),key=lambda cmds:sum(c['seconds'] for c in cmds))
     for trial in (*push_trials(robot,field,targets,stop,sample,original[0]),
                   *contact_trials(robot,field,targets,stop,sample),
@@ -252,23 +295,27 @@ def candidates(robot,field,targets,stop,sample=None,enabled=None):
 def cpp(commands):
     lines = ['#pragma once','#include "motion.h"','struct MyProgram : ml::Program {',
              '    void runMyProgram() {']
-    for c in commands:
+    for i,c in enumerate(commands):
+        if c.get('through'):
+            pair=commands[i:i+2]
+            if (len(pair)!=2 or any(q['kind'] not in ('tank','curve','shift','line') or q['value']<=0 for q in pair)
+                    or (c['kind']=='line' and pair[1]['kind']!='line')):
+                raise ValueError('連続移動の接続が不正です')
         if c['kind']=='arm':
             channel,pulse,duration=c['value'],c['second'],round(c['seconds']*1000)
             if not (1<=channel<=4 and 1000<=pulse<=2000 and 40<=duration<=5000):
                 raise ValueError('サーボ設定が範囲外です')
             lines.append("        arm(%d, %d, %d);"%(channel,pulse,duration))
             continue
-        if c['kind'] in ('curve','shift'):
-            lines.append("        %s(%.8f, %.8f, 5); stop();" % (c['kind'],c['value'],c['second']))
-            continue
-        if c['kind'] not in ('spin','tank','line'):
+        if c['kind'] not in ('spin','tank','line','curve','shift'):
             raise ValueError('未確認の制御命令')
         percent=c.get('percent',5)
         if percent!=5 and (percent!=10 or c['kind']=='line'):
             raise ValueError('未確認の速度指令')
         policy='pass' if c.get('through') else 'stop'
-        lines.append("        %s(%.8f, %d); %s();" % (c['kind'],c['value'],percent,policy))
+        args="%.8f"%c['value']
+        if c['kind'] in ('curve','shift'): args+=", %.8f"%c['second']
+        lines.append(f"        {c['kind']}({args}, {percent}); {policy}();")
     lines.extend(['    }','};',''])
     return '\n'.join(lines)
 

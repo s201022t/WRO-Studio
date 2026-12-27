@@ -241,7 +241,12 @@ class Studio:
         ttk.Button(bar,text='90°',width=5,command=self.rotate_view).pack(side='right')
         self.canvas.bind('<Configure>',self.draw)
         root.protocol('WM_DELETE_WINDOW',self.close)
-        root.after(20,self.poll)
+        self.poll_id=root.after(20,self.poll)
+        def cancel_poll(event):
+            if event.widget is root and self.poll_id:
+                root.after_cancel(self.poll_id)
+                self.poll_id=None
+        root.bind('<Destroy>',cancel_poll,add='+')
 
     def switch(self):
         for panel in self.panels.values(): panel.pack_forget()
@@ -807,6 +812,7 @@ class Studio:
         self.program.set('検索した経路')
         if self.ranked: self.status.set(self.ranked[idx][4])
         label=self.commands[0].get('approach','補償試走')+' ' if self.commands[0].get('compensated') else ''
+        if any(c.get('percent')==10 for c in self.commands): label+='最大10%・試用 '
         self.estimate.set(label+'予測 %.2f 秒（未校正）' % sum(c['seconds'] for c in self.commands))
         self.draw()
 
@@ -955,7 +961,7 @@ class Studio:
         if target is self.m['targets'][-1]:
             menu.add_command(label='搬送物の位置で判定',command=delivery)
         menu.add_command(label='車体の位置で判定',command=lambda:(target.pop('delivery',None),self.invalidate(),self.draw()))
-        menu.add_command(label='停止点にする' if not target['stop'] else '同方向に通過する',
+        menu.add_command(label='停止点にする' if not target['stop'] else '前進で通過する',
                          command=lambda:(target.update(stop=not target['stop']),self.invalidate(),self.draw()))
         menu.add_command(label='向きの指定',command=heading)
         menu.add_command(label='向きを自由にする',command=lambda:(target.update(yaw_rad=None),self.invalidate(),self.draw()))
@@ -1268,7 +1274,11 @@ class Studio:
                     self.reset()
                     continue
                 self.results=pose
-                self.choice.configure(values=[f'候補 {i+1}　{len(cs)} 動作' for i,cs in enumerate(pose)])
+                labels=[]
+                for i,cs in enumerate(pose):
+                    speed=max((c.get('percent',5) for c in cs if c['kind']!='arm'),default=0)
+                    labels.append(f'候補{i+1}  {len(cs)}動作'+(f'  最大{speed}%' if speed else ''))
+                self.choice.configure(values=labels)
                 self.choice.current(0)
                 self.select_candidate()
                 self.status.set(f'経路探索 {self.search_seconds:.3f} 秒')
@@ -1294,7 +1304,7 @@ class Studio:
                     self.reset_pending = False
                     self.reset()
                 elif len(msg)>80: messagebox.showerror('実行失敗',msg)
-        self.root.after(1 if self.running else 40,self.poll)
+        self.poll_id=self.root.after(1 if self.running else 40,self.poll)
 
     def draw(self,*_):
         canvas = self.canvas

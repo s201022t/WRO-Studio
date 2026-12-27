@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 import {existsSync} from "node:fs";
 const engine="./legacy/diffdrive-cad/competition/engine.mjs";
 const {defaultProject,initialState,search,rect,world,safe,wrap}=await import(existsSync(new URL(engine,import.meta.url))?engine:"./portable.mjs");
@@ -5,7 +6,7 @@ import {readFileSync} from 'node:fs';
 
 import {bend} from './bends.mjs';
 
-function route({robot,field,targets,strategy,network}) {
+export function project({robot,field,targets,network}) {
   const p=defaultProject();
   const [w,h]=field.size_mm;
   p.map={w,h};
@@ -46,6 +47,11 @@ function route({robot,field,targets,strategy,network}) {
     const [x,y,,,,a]=o.pose;
     return {id:o.id,poly:rect(...o.shape.size_mm).map(q=>world({x,y,t:-a},q))};
   });
+  return {p,front,rear,radiusY};
+}
+
+function route({robot,field,targets,strategy,network}) {
+  let {p,front,rear,radiusY}=project({robot,field,targets,network});
   const movable=new Set(field.objects.filter(o=>o.dynamic).map(o=>o.id));
   const release=goal=>{
     if(!goal?.pushId) return;
@@ -91,8 +97,8 @@ function route({robot,field,targets,strategy,network}) {
     }
     if(goal.stop===false) {
       const last=commands.at(-1);
-      if(goal.arm || goal.pushId || goal.delivery || !r.cmds.length || last.kind!=='tank')
-        throw Error('通過点には動作のない直進区間を指定してください');
+      if(goal.arm || goal.pushId || goal.delivery || !r.cmds.length || !['tank','curve','shift','line'].includes(last.kind))
+        throw Error('通過点には前進して連結できる区間を指定してください');
       last.through=true;
     }
     if(goal.arm) {
@@ -116,8 +122,9 @@ function route({robot,field,targets,strategy,network}) {
   if(!commands.length||commands.reduce((n,c)=>n+(c.kind==='shift'?2:1),0)>32) throw Error('動作数が1〜32件の範囲外です');
   commands.forEach((c,i)=>{
     const next=commands[i+1];
-    if(c.through && (next?.kind!=='tank' || next.value*c.value<=0))
-      throw Error('通過点の次は同方向の直進が必要です');
+    const forward=q=>q && (['curve','shift','line'].includes(q.kind) || (q.kind==='tank' && q.value>0));
+    if(c.through && (!forward(c) || !forward(next) || (c.kind==='line' && next.kind!=='line')))
+      throw Error('通過点では前進同士、ラインからはライン同士のみ連結できます');
   });
   return commands.map(({kind,value,seconds,to,second,samples,through})=>{
     if(!['spin','tank','line','curve','shift','arm'].includes(kind)||!Number.isFinite(value)||!value||
@@ -129,7 +136,7 @@ function route({robot,field,targets,strategy,network}) {
     return {kind,value,seconds,second,samples,through,x:to.x,y:to.y};
   });
 }
-try {
+if (pathToFileURL(process.argv[1]).href===import.meta.url) try {
   const request=JSON.parse(readFileSync(0,'utf8'));
   const result=request.variants ? request.variants.map(variant=>{
     try { return {commands:route({...request,...variant})}; }
